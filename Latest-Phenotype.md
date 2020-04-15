@@ -27,7 +27,7 @@ Conversion notes:
 
 The University of North Carolina at Chapel Hill is planning to validate this draft phenotype through chart review. Results of this validation effort will be made public once complete. Other sites are also encouraged to validate against patient charts, especially because there may be regional differences in phenotype performance.
 
-**#####################################################################################################################**
+**################################**
 
 **Phenotype Rules**
 
@@ -66,7 +66,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 
 **A patient should only be in one category at any given point in time but may move between categories. (E.g., a patient could be a “suspected positive” on Monday when their test is sent out and move to “lab-confirmed positive” by Friday when their test result comes back.)**
 
-**#####################################################################################################################**
+**################################**
 
 **Labs**
 
