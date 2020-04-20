@@ -17,7 +17,7 @@ Conversion notes:
 ----->
 
 
-**Covid-19 Phenotype Documentation, Version 1.1 (Last updated 4/14/2020)**
+**Covid-19 Phenotype Documentation, Version 1.2 (Last updated 4/20/2020)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
 
@@ -47,7 +47,7 @@ The University of North Carolina at Chapel Hill is planning to validate this dra
 
 _Note: _If patient has _both _a negative and a positive result within the timeframe of a single “run” of the phenotype, consider them a “lab-confirmed positive” case for the purpose of the phenotype, though both results will appear in the data for use in downstream analytics.
 
-**To identify “suspected positive” cases [GOAL: ~50% of patients in this category should actually have covid]:**
+**To identify “suspected positive” cases:**
 
 
 
@@ -56,11 +56,11 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
     *   **OR **Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
     *   **OR **One or more of the HCPCS/CPT codes in the HCPCS/CPT table below, without an accompanying result record (may be waiting on result return) 
 
-**To identify “possible positive” cases [GOAL: ~15% of patients in this category should actually have covid]:**
+**To identify “possible positive” cases:**
 
 
 
-*   Patient must _not _be in the “lab-confirmed positive,” “lab-confirmed negative,” or “suspected positive” category and must have two or more different “weak positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED), _in the same encounter_.
+*   Patient must _not _be in the “lab-confirmed positive,” “lab-confirmed negative,” or “suspected positive” category and must have two or more different “weak positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED), _in the same encounter OR on the same date_.
 
 **If a control group is needed, members of that group should not qualify for any of the above.**
 
