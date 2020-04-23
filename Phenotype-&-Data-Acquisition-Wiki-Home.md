@@ -20,7 +20,7 @@ Conversion notes:
 
 For a persistent link to the latest phenotype, click [here](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Latest-Phenotype). 
 
-You can also get to any previous (deprecated) versions of the phenotype by using the navigation menu on the right side. \
+You can also get to any previous (deprecated) versions of the phenotype by using the navigation menu on the right side. 
 
 
 Detailed documentation for using the code in this repo is coming soon.
