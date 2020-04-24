@@ -1,0 +1,854 @@
+<!----- Conversion time: 3.463 seconds.
+
+
+Using this Markdown file:
+
+1. Cut and paste this output into your source file.
+2. See the notes and action items below regarding this conversion run.
+3. Check the rendered output (headings, lists, code blocks, tables) for proper
+   formatting and use a linkchecker before you publish this page.
+
+Conversion notes:
+
+* Docs to Markdown version 1.0β22
+* Wed Apr 15 2020 11:37:09 GMT-0700 (PDT)
+* Source doc: CovidPhenotype_Version_1_1
+* Tables are currently converted to HTML tables.
+----->
+
+
+**Covid-19 Phenotype Documentation, Version 1.2 (Last updated 4/20/2020)**
+
+**Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
+
+**This phenotype will capture patients in four “tiers”:** “lab-confirmed positive,” “lab-confirmed negative,” “probable positive,” and “possible positive.”
+
+**Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
+
+The University of North Carolina at Chapel Hill is planning to validate this draft phenotype through chart review. Results of this validation effort will be made public once complete. Other sites are also encouraged to validate against patient charts, especially because there may be regional differences in phenotype performance.
+
+**################################**
+
+**Phenotype Rules**
+
+**Demographics and date criteria: **No age or demographic restrictions; use 1/1/2020 as the start date.
+
+**To identify “lab-confirmed positive cases”:**
+
+
+
+*   Patient must have clear positive result from one or more of the labs listed in the Labs table, below.
+
+**To identify “lab-confirmed negative cases”:**
+
+
+
+*   Patient must have a clear negative result from one or more of the labs listed in the Labs table, below.
+
+_Note: _If patient has _both _a negative and a positive result within the timeframe of a single “run” of the phenotype, consider them a “lab-confirmed positive” case for the purpose of the phenotype, though both results will appear in the data for use in downstream analytics.
+
+**To identify “suspected positive” cases:**
+
+
+
+*   Patient must _not_ be in the “lab-confirmed positive” or “lab-confirmed negative” categories and must have one or more of the following:
+    *   One or more of the “strong positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED)
+    *   **OR **Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
+    *   **OR **One or more of the HCPCS/CPT codes in the HCPCS/CPT table below, without an accompanying result record (may be waiting on result return) 
+
+**To identify “possible positive” cases:**
+
+
+
+*   Patient must _not _be in the “lab-confirmed positive,” “lab-confirmed negative,” or “suspected positive” category and must have two or more different “weak positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED), _in the same encounter OR on the same date_.
+
+**If a control group is needed, members of that group should not qualify for any of the above.**
+
+**A patient should only be in one category at any given point in time but may move between categories. (E.g., a patient could be a “suspected positive” on Monday when their test is sent out and move to “lab-confirmed positive” by Friday when their test result comes back.)**
+
+**################################**
+
+**Labs**
+
+
+<table>
+  <tr>
+   <td><strong>LOINC Code</strong>
+   </td>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Provenance</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>94307-6
+   </td>
+   <td>SARS-CoV-2 N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94308-4
+   </td>
+   <td>SARS-CoV-2 N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94309-2
+   </td>
+   <td>SARS-CoV-2 RNA, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94310-0
+   </td>
+   <td>SARS-like CoV N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94311-8
+   </td>
+   <td>SARS-CoV-2 N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94312-6
+   </td>
+   <td>SARS-CoV-2 N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94313-4
+   </td>
+   <td>SARS-like CoV N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94314-2
+   </td>
+   <td>SARS-CoV-2 RdRp gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94315-9
+   </td>
+   <td>SARS-CoV-2 E gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94316-7
+   </td>
+   <td>SARS-CoV-2 N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94500-6
+   </td>
+   <td>SARS-CoV-2 RNA, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94502-2
+   </td>
+   <td>SARS-related CoV, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94505-5
+   </td>
+   <td>SARS-CoV-2 IgG, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94506-3
+   </td>
+   <td>SARS-CoV-2 IgM, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94507-1
+   </td>
+   <td>SARS-CoV-2 IgG, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94508-9
+   </td>
+   <td>SARS-CoV-2 IgM, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94509-7
+   </td>
+   <td>SARS-CoV-2 E gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94510-5
+   </td>
+   <td>SARS-CoV-2 N gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94511-3
+   </td>
+   <td>SARS-CoV-2 ORF1ab region, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94532-9
+   </td>
+   <td>SARS-related CoV + MERS, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94533-7
+   </td>
+   <td>SARS-CoV-2 N gene, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94534-5
+   </td>
+   <td>SARS-CoV-2 RdRp gene, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94547-7
+   </td>
+   <td>SARS-CoV-2 IgG + IgM, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94558-4
+   </td>
+   <td>SARS-CoV-2 Ag, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94559-2
+   </td>
+   <td>SARS-CoV-2 ORF1ab region, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94562-6
+   </td>
+   <td>SARS-CoV-2 IgA, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94563-4
+   </td>
+   <td>SARS-CoV-2 IgG, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94564-2
+   </td>
+   <td>SARS-CoV-2 IgM, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94565-9
+   </td>
+   <td>SARS-CoV-2 RNA, nasopharyngeal specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94639-2
+   </td>
+   <td>SARS-CoV-2 ORF1ab region, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94640-0
+   </td>
+   <td>SARS-CoV-2 S gene, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94641-8
+   </td>
+   <td>SARS-CoV-2 S gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94642-6
+   </td>
+   <td>SARS-CoV-2 S gene, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94643-4
+   </td>
+   <td>SARS-CoV-2 S gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94644-2
+   </td>
+   <td>SARS-CoV-2 ORF1ab region, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94645-9
+   </td>
+   <td>SARS-CoV-2 RdRp gene, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94646-7
+   </td>
+   <td>SARS-CoV-2 RdRp gene, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94647-5
+   </td>
+   <td>SARS-related CoV, unspecified specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94660-8
+   </td>
+   <td>SARS-CoV-2 RNA, serum/plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>94661-6
+   </td>
+   <td>SARS-CoV-2 antibody interpretation
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>NULL*
+   </td>
+   <td>Upper(Name) LIKE ‘%COVID-19%’
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+*****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
+
+**Diagnosis Codes**
+
+
+<table>
+  <tr>
+   <td><strong>ICD-10-CM Code</strong>
+   </td>
+   <td><strong>Diagnosis Name</strong>
+   </td>
+   <td><strong>Provenance (if known)</strong>
+   </td>
+   <td><strong>Confidence Level</strong>
+   </td>
+   <td><strong>Notes</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>B97.21
+   </td>
+   <td>SARS-associated coronavirus as the cause of diseases classified elsewhere
+   </td>
+   <td>PCORnet 
+   </td>
+   <td>Strong positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>B97.29
+   </td>
+   <td>Other coronavirus as the cause of diseases classified elsewhere
+   </td>
+   <td>PCORnet; CDC coding guidance 2/2/2020
+   </td>
+   <td>Strong positive prior to 4/1/2020; weak positive after 4/1/2020
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>U07.1
+   </td>
+   <td>2019-nCoV acute respiratory disease
+   </td>
+   <td>PCORnet slide deck; <a href="https://www.who.int/classifications/icd/covid19/en/">https://www.who.int/classifications/icd/covid19/en/</a>
+   </td>
+   <td>Strong positive
+   </td>
+   <td>Code effective as of 4/1/2020
+   </td>
+  </tr>
+  <tr>
+   <td>Z20.828
+   </td>
+   <td>Contact with and (suspected) exposure to other viral communicable diseases
+   </td>
+   <td>
+   </td>
+   <td>Weak positive
+   </td>
+   <td>Exposure only
+   </td>
+  </tr>
+  <tr>
+   <td>B34.2
+   </td>
+   <td>Coronavirus infection, unspecified
+   </td>
+   <td>
+   </td>
+   <td>Weak positive
+   </td>
+   <td>CDC 2/2/2020 guidance specifically says NOT to use this code; however, likely appears in EHR code “pick lists” for covid
+   </td>
+  </tr>
+  <tr>
+   <td>R50*
+   </td>
+   <td>Fever
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>R05*
+   </td>
+   <td>Cough
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>R06.0*
+   </td>
+   <td>Dyspnea
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J12*; J18*
+   </td>
+   <td>Pneumonia
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J20*; J40*
+   </td>
+   <td>Bronchitis (acute or nonspecified)
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J21*
+   </td>
+   <td>Acute bronchiolitis
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J96*
+   </td>
+   <td>Respiratory failure
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J22*
+   </td>
+   <td>Unspecified acute lower respiratory infection
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J06.9
+   </td>
+   <td>Acute upper respiratory infection, unspecified
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J98.8
+   </td>
+   <td>Other specified respiratory disorders
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>J80*
+   </td>
+   <td>Acute respiratory distress syndrome
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>R43.0
+   </td>
+   <td>Anosmia
+   </td>
+   <td>
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+  <tr>
+   <td>R43.2
+   </td>
+   <td>Parageusia
+   </td>
+   <td>
+   </td>
+   <td>Weak positive
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+
+
+**HCPCS/CPT Codes**
+
+
+<table>
+  <tr>
+   <td><strong>HCPCS/CPT Code</strong>
+   </td>
+   <td><strong>CPT Name</strong>
+   </td>
+   <td><strong>Provenance</strong>
+   </td>
+   <td><strong>Notes</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>U0001
+   </td>
+   <td>Coronavirus testing using the Centers for Disease Control and Prevention (CDC) 2019 Novel Coronavirus Real Time RT-PCR Diagnostic Test Panel
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Effective date 2/4/2020
+   </td>
+  </tr>
+  <tr>
+   <td>U0002
+   </td>
+   <td>Validated non-CDC laboratory tests for SARS-CoV-2/2019-nCoV (COVID-19)
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Effective date 2/4/2020
+   </td>
+  </tr>
+  <tr>
+   <td>87635
+   </td>
+   <td>Infectious agent detection by nucleic acid (DNA or RNA); severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) (Coronavirus disease [COVID-19]), amplified probe technique.
+   </td>
+   <td>PCORnet
+   </td>
+   <td>Effective date 3/13/2020
+   </td>
+  </tr>
+  <tr>
+   <td>86318
+   </td>
+   <td>Infectious agent antibody
+   </td>
+   <td>American Medical Association
+   </td>
+   <td>Effective date 4/10/2020
+   </td>
+  </tr>
+  <tr>
+   <td>86328
+   </td>
+   <td>IA NFCT AB SARSCOV2 COVID19
+   </td>
+   <td>American Medical Association
+   </td>
+   <td>Effective date 4/10/2020
+   </td>
+  </tr>
+  <tr>
+   <td>86769
+   </td>
+   <td>SARS-COV-2 COVID-19 ANTIBODY
+   </td>
+   <td>American Medical Association
+   </td>
+   <td>Effective date 4/10/2020
+   </td>
+  </tr>
+</table>
+
+
+**SNOMED codes**
+
+
+<table>
+  <tr>
+   <td><strong>SNOMED Code</strong>
+   </td>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Provenance</strong>
+   </td>
+   <td><strong>Confidence Level</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>840539006 
+   </td>
+   <td>Disease caused by 2019 novel coronavirus (disorder)
+   </td>
+   <td>OHDSI 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+  <tr>
+   <td>840544004 
+   </td>
+   <td>Suspected disease caused by 2019 novel coronavirus (situation)
+   </td>
+   <td>OHDSI 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+</table>
+
+
+**OMOP-only codes (“emergency codes” used as placeholders; only applies to OMOP)**
+
+
+<table>
+  <tr>
+   <td><strong>OMOP Concept Code</strong>
+   </td>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Provenance</strong>
+   </td>
+   <td><strong>Confidence Level</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>756023
+   </td>
+   <td>Acute bronchitis caused by severe acute respiratory syndrome coronavirus 2
+   </td>
+   <td><a href="https://github.com/OHDSI/Covid-19/wiki/Release">https://github.com/OHDSI/Covid-19/wiki/Release</a> 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+  <tr>
+   <td>756031
+   </td>
+   <td>Bronchitis caused by severe acute respiratory syndrome coronavirus 2
+   </td>
+   <td><a href="https://github.com/OHDSI/Covid-19/wiki/Release">https://github.com/OHDSI/Covid-19/wiki/Release</a> 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+  <tr>
+   <td>756039
+   </td>
+   <td>Respiratory infection caused by severe acute respiratory syndrome coronavirus 2
+   </td>
+   <td><a href="https://github.com/OHDSI/Covid-19/wiki/Release">https://github.com/OHDSI/Covid-19/wiki/Release</a> 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+  <tr>
+   <td>756044
+   </td>
+   <td>Acute respiratory distress syndrome (ARDS) caused by severe acute respiratory syndrome coronavirus 2
+   </td>
+   <td><a href="https://github.com/OHDSI/Covid-19/wiki/Release">https://github.com/OHDSI/Covid-19/wiki/Release</a> 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+  <tr>
+   <td>756061
+   </td>
+   <td>Asymptomatic infection caused by severe acute respiratory syndrome coronavirus 2
+   </td>
+   <td><a href="https://github.com/OHDSI/Covid-19/wiki/Release">https://github.com/OHDSI/Covid-19/wiki/Release</a> 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+  <tr>
+   <td>756081
+   </td>
+   <td>Infection of lower respiratory tract caused by severe acute respiratory syndrome coronavirus 2
+   </td>
+   <td><a href="https://github.com/OHDSI/Covid-19/wiki/Release">https://github.com/OHDSI/Covid-19/wiki/Release</a> 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+  <tr>
+   <td>37310285
+   </td>
+   <td>Pneumonia caused by 2019 novel coronavirus
+   </td>
+   <td><a href="https://github.com/OHDSI/Covid-19/wiki/Release">https://github.com/OHDSI/Covid-19/wiki/Release</a> 
+   </td>
+   <td>Strong positive
+   </td>
+  </tr>
+</table>
+
+
+
+<!-- Docs to Markdown version 1.0β22 -->
+
