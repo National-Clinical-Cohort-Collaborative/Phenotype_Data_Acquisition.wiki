@@ -1,4 +1,4 @@
-<!----- Conversion time: 3.463 seconds.
+<!----- Conversion time: 3.668 seconds.
 
 
 Using this Markdown file:
@@ -11,27 +11,48 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β22
-* Wed Apr 15 2020 11:37:09 GMT-0700 (PDT)
-* Source doc: CovidPhenotype_Version_1_1
+* Fri Apr 24 2020 12:24:58 GMT-0700 (PDT)
+* Source doc: CovidPhenotype_MarkdownVersion
 * Tables are currently converted to HTML tables.
 ----->
 
 
-**Covid-19 Phenotype Documentation, Version 1.2 (Last updated 4/20/2020)**
+**Covid-19 Phenotype Documentation, Version 1.3 (Last updated 4/24/2020)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
 
-**This phenotype will capture patients in four “tiers”:** “lab-confirmed positive,” “lab-confirmed negative,” “probable positive,” and “possible positive.”
+**This phenotype will capture patients in four “tiers”:** “lab-confirmed positive,” “lab-confirmed negative,” “suspected positive,” and “possible positive.”
 
 **Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
 
 The University of North Carolina at Chapel Hill is planning to validate this draft phenotype through chart review. Results of this validation effort will be made public once complete. Other sites are also encouraged to validate against patient charts, especially because there may be regional differences in phenotype performance.
 
-**################################**
+**#####################################################################################################################**
 
-**Phenotype Rules**
+**Phenotype Inclusion Criteria:**
 
-**Demographics and date criteria: **No age or demographic restrictions; use 1/1/2020 as the start date.
+
+
+*   No age or demographic restrictions.
+*   Use 1/1/2020 as the start date.
+*   Patient must have:
+    *   **ONE **or more of the lab tests in the Labs table (below), regardless of result
+
+        **OR**
+
+    *   **ONE **or more of the HCPCS/CPT codes in the HCPCS/CPT table (below)
+
+        **OR**
+
+    *   **ONE **or more of the “Strong Positive” diagnosis codes from the ICD-10 or SNOMED tables (below)
+
+        **OR**
+
+    *   **TWO **or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_.
+
+**#####################################################################################################################**
+
+**Phenotype Categories for Downstream Analytics and Data Quality Checking:**
 
 **To identify “lab-confirmed positive cases”:**
 
@@ -62,11 +83,9 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 
 *   Patient must _not _be in the “lab-confirmed positive,” “lab-confirmed negative,” or “suspected positive” category and must have two or more different “weak positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED), _in the same encounter OR on the same date_.
 
-**If a control group is needed, members of that group should not qualify for any of the above.**
-
 **A patient should only be in one category at any given point in time but may move between categories. (E.g., a patient could be a “suspected positive” on Monday when their test is sent out and move to “lab-confirmed positive” by Friday when their test result comes back.)**
 
-**################################**
+**#####################################################################################################################**
 
 **Labs**
 
@@ -436,7 +455,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
    <td>PCORnet 
    </td>
-   <td>Strong positive
+   <td>Strong positive prior to 4/1/2020; weak positive after 4/1/2020
    </td>
    <td>
    </td>
@@ -759,6 +778,96 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    <td>Strong positive
    </td>
   </tr>
+  <tr>
+   <td>840546002
+   </td>
+   <td>Exposure to severe acute respiratory syndrome coronavirus 2 (event)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>103001002
+   </td>
+   <td>Feeling feverish (finding)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>11833005
+   </td>
+   <td>Dry cough (finding)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>267036007
+   </td>
+   <td>Dyspnea (finding)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>28743005
+   </td>
+   <td>Productive cough (finding)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>36955009
+   </td>
+   <td>Loss of taste (finding)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>426000000
+   </td>
+   <td>Fever greater than 100.4 Fahrenheit
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>44169009
+   </td>
+   <td>Loss of sense of smell (finding)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
+  <tr>
+   <td>49727002
+   </td>
+   <td>Cough (finding)
+   </td>
+   <td>NIH VSAC
+   </td>
+   <td>Weak positive
+   </td>
+  </tr>
 </table>
 
 
@@ -849,6 +958,12 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
+**Changelog (from previous version):**
+
+
+
+*   Reformated, to separate inclusion criteria from clinical categories. No logic change for coders.
+*   Added new SNOMED codes. Coders, please add to phenotype code.
+*   Added new logic to make B97.21 weak ON OR AFTER 4/1/2020. Coders, please add to phenotype code.
 
 <!-- Docs to Markdown version 1.0β22 -->
-
