@@ -3,3 +3,9 @@ Welcome to the Phenotype and Data Acquisition Wiki!
 For a persistent link to the latest phenotype, click the "Latest Phenotype" link in the navigation menu on the right side. You can use the same menu to look up documentation for your data model, as well as get to any previous (deprecated) versions of the phenotype.
 
 If you have comments on the phenotype, the phenotype code, the extraction code, the documentation, or anything else in this workstream, please open a GitHub Issue. We are actively working issues, and will get back to you shortly!
+
+Looking for documentation?
+[PCORnet documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-PCORnet-Data-Model)
+OMOP documentation (coming soon!)
+TriNetX documentation (coming soon!)
+ACT documentation (coming soon!)
