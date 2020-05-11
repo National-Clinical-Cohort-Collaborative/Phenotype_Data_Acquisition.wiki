@@ -207,12 +207,3 @@ Please review the content of this table with your TriNetX representative to ensu
 
 [GUIDANCE TO COME]
 
-**Sample Submission: DIAGNOSIS table, 4 rows of data**
-
-
-```
-"DIAGNOSISID"|"PATID"|"ENCOUNTERID"|"ENC_TYPE"|"ADMIT_DATE"|"PROVIDERID"|"DX"|"DX_TYPE"|"DX_DATE"|"DX_SOURCE"|"DX_ORIGIN"|"PDX"|"DX_POA"|"RAW_DX"|"RAW_DX_TYPE"|"RAW_DX_SOURCE"|"RAW_PDX"|"RAW_DX_POA"
-"101"|"1234"|"999"|"AV"|"2014-07-10 15:00:00"|"121"|"959.7"|"09"|""|"AD"|"OD"|"NI"|"NI"|""|""|""|""|""
-"102"|"1234"|"888"|"AV"|"2014-10-20 17:00:00"|"121"|"375.15"|"09"|""|"DI"|"BI"|"NI"|"NI"|""|""|""|""|""
-"103"|"1234"|"777"|"AV"|"2015-09-24 11:00:00"|"131"|"053.29"|"09"|""|"DI"|"BI"|"NI"|"NI"|""|""|""|""|""
-"104"|"2345"|"666"|"AV"|"2015-08-10 10:00:00"|"141"|"V45.89"|"09"|""|"DI"|"BI"|"NI"|"NI"|""|""|""|""|""
