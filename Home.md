@@ -12,4 +12,4 @@ OMOP documentation (coming soon!)
 
 [TriNetX Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-TriNetX-Data-Model)
 
-ACT documentation (coming soon!)
+[ACT Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-ACT-Data-Model)
