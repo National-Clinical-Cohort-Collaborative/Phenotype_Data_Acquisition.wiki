@@ -8,7 +8,7 @@ If you have comments on the phenotype, the phenotype code, the extraction code, 
 
 [PCORnet documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-PCORnet-Data-Model)
 
-OMOP documentation (coming soon!)
+[OMOP documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-OMOP-Data-Model)
 
 [TriNetX Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-TriNetX-Data-Model)
 
