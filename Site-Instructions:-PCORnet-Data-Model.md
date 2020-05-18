@@ -217,7 +217,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 If you are not using our Python extract script, you will need to ensure that your extracted files meet our specifications.
 1. Data files: Each SQL statement in the extraction script has an "OUTPUT_FILE" tag in a comment above it. Please ensure your files use these file names. Files will be pipe-delimited, and all fields will be quoted with double-quotes, regardless of type. Ensure the first row of each file is a header row with the column names.
-2. Directory structure: Extract files into a directory with the following naming convention: site_cdm_version_date (Ex: unc_pcornet_51_05042020). Inside that directory, the DATA_COUNTS and MANIFEST extracts should be at the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES." 
+2. Directory structure: Extract files into a directory with the following naming convention: site_cdm_version_date (Ex: unc_pcornet_51_05042020). Inside that directory, the DATA_COUNTS and MANIFEST extracts should be at the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES." Zip up the parent directory and transmit!
 
 **If you’re using a local phenotype…**
 
