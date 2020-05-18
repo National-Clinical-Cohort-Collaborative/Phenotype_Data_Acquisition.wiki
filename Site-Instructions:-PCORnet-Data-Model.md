@@ -79,7 +79,7 @@ The following is the process for submitting data to N3C.
     *   The naming convention for each extract file should be: {table name}.csv. (Ex: DEMOGRAPHIC.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
     *   **Note: **We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
 6. Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: {site}_{cdm}_{version, no punctuation}_{date}.zip (Ex: unc_pcornet_51_05042020.zip).
- *   **Note**: If you do not use our Python script to generate your extract, please review the exact file format specifications in the "File Specs" section below.
+    *   **Note**: If you do not use our Python script to generate your extract, please review the exact file format specifications in the "File Specs" section below.
 7. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 **Important Notes**
