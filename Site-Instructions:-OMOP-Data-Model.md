@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: OMOP Data Model**
 
-Version: 1.0 (Last updated 5/13/2020)
+Version: 1.1 (Last updated 5/18/2020)
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit covid patient data to N3C.
 
@@ -57,9 +57,13 @@ N3C is designed to accept a HIPAA limited dataset, which can include 5-digit ZIP
 
 **4. _Refresh the N3C subset of your CDM 2-3 times per week._**
 
-Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. Your ETL team should utilize ATHENA to understand when new OMOP vocabulary mappings will be released. At a minimum, vocabularies should be updated at least once a month. Failure to update OMOP vocabularies may result in missing concepts and underreporting of case counts. 
+Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. Your ETL team should utilize ATHENA to understand when new OMOP vocabulary mappings will be released. At a minimum, vocabularies should be updated at least once a month. While you may choose to update your CDM at a more frequent rate (such as nightly), it is okay to update the vocabularies on a less frequent basis. It is unlikely that the OMOP vocabulary will be updated more frequently than every other week. It is at the site's discretion on what the cadence. Failure to update OMOP vocabularies may result in missing concepts and underreporting of case counts.
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
+
+**5. _Ensure your ERA tables are populated._**
+
+The OMOP CDM stores verbatim data from the source across various clinical domains, such as records for conditions, drugs, procedures, and measurements. In addition, to assist the analyst, the CDM also provides some derived tables, based on commonly used analytic procedures. For example, the [Condition_era table](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_ERA) is derived from the Condition_occurrence table and both the [Drug_era](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_ERA) and [Dose_era](https://github.com/OHDSI/CommonDataModel/wiki/DOSE_ERA) tables are derived from the [Drug_exposure](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_EXPOSURE) table. An era is defined as a span of time when a patient is assumed to have a given condition or exposure to a particular active ingredient. For network research, such as the N3C Program, it is essential to populate ERA tables such that downstream analytical methods/tools can utilize this information (e.g. ERA tables are required for using [FeatureExtraction](https://github.com/OHDSI/FeatureExtraction)). It is suggested to run ERA scripts at the time of your latest ETL. If processing time is limited, you may choose to omit the Dose_era tables. The N3C Extract Scripts are written to consume ERA tables directly from the CDM holders. It is our belief that the derivation process should happen as close to the source as possible. We appreciate your assistance in populating these tables for network studies.
 
 **Data Submission Process Overview**
 
