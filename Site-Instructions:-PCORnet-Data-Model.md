@@ -61,7 +61,8 @@ If this rate of refresh is not feasible for your site, we will happily work with
 
 **Data Submission Process Overview**
 
-The following is the process for submitting data to N3C. 
+The following is the process for submitting data to N3C. Sites may choose from two approaches: 
+
 *	**Preferred Approach**: All sites are strongly encouraged to use the PythonExporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the PythonExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
@@ -79,6 +80,7 @@ If your CDM contains any HIPAA identifiers except dates and zip code, please rem
 
 
 **_Preferred Approach: PythonExporter_**
+
 Please attempt to run the PythonExporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the PythonExporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
 
 The PythonExporter will: 
@@ -92,9 +94,10 @@ Preparing to run the PythonExporter.
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
 4. Adjust the extract SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) 
-5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter [readme] (https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/blob/master/ExtractScripts/PythonExporter/README.MD) for further instructions.
+5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
 
 **_Alternative Approach: SQL Scripts_**
+
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
@@ -103,13 +106,12 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
 4. Before you run the extract script, adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
-5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.
+5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
     *   All data, regardless of data type, should be enclosed in double quotes.
     *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
-	*	Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for demographic should be  DEMOGRAPHIC.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
-A sample of the expected format can be found at the end of this document.
-   **Note:** We suggest scripting this step so that these extracts run automatically.
+    *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for demographic should be  DEMOGRAPHIC.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
+    *   **Note**: We suggest scripting this step so that these extracts run automatically.
 6. Create directory structure as follows: 
 	*	Name directory as follows: site_cdm_date (Ex: unc_pcornet_05042020).
 	*	Create subdirectory entitled "DATAFILES". 
