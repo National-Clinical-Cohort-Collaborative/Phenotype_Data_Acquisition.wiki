@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: ACT Data Model**
 
-Version: 1.0 (Last updated 5/11/2020)
+Version: 2.0 (Last updated 5/20/2020)
 
 The following documentation is intended for sites that plan to use the ACT Ontology Version 2.0.1 (CDM) to transmit covid patient data to N3C.
 
@@ -63,26 +63,14 @@ If this rate of refresh is not feasible for your site, we will happily work with
 
 **Data Submission Process Overview**
 
-The following is the process for submitting data to N3C. 
+The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
+*	**Preferred Approach**: All sites are strongly encouraged to use the PythonExporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
+*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the PythonExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
+_If you are interested in using the PythonExporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
 
-1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_VX_X_act_oracle.sql”)
-    *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
-2. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
-3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
-    *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
-4. Before you run the extract script, adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
-5. Run the extract scripts one at a time, dumping the output of each statement to individual pipe-delimited (“|”) CSV files. A sample of the expected format can be found at the end of this document.
-    *   The first row should contain the names of the column headers. 
-    *   All data, regardless of data type, should be enclosed in double quotes.
-    *   The naming convention for each extract file should be: {table name}.csv. (Ex: PATIENT_DIMENSION.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
-    *   **Note:** We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
-6. Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_version_date.zip (Ex: unc_act_201_05042020.zip).
-    *   **Note**: If you do not use our Python script to generate your extract, please review the exact file format specifications in the "File Specs" section below.
-7. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
-
-**Important Notes**
+**_Important Notes_**
 
 Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require you to update the scripts you’re using.
 
@@ -91,6 +79,47 @@ Each time you run the scripts, you will re-run the entire cohort, and export all
 PATIENT_NUM must remain consistently associated with the same patient over time and across refreshes. 
 
 If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATIENT_NUM is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate OBSERVATION_FACT.PROVIDER_ID, replace it with a non-public ID.  
+
+**_Preferred Approach: PythonExporter_**
+
+Please attempt to run the PythonExporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the PythonExporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
+
+The PythonExporter will: 
+1. Create the covid phenotype table.
+2. Export data from the CDM in a compliant format. 
+3. Create a zip file with compliant directory structure and naming conventions. 
+4. SFTP the zip file to N3C SFTP server and place in site folder. (Connection information will be provided by NCATS.)
+
+Preparing to run the PythonExporter. 
+1. If not already installed, please download and install the latest version of Python (3.0 or higher).
+2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
+    *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
+3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+4. Adjust the extract SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) 
+5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+
+**_Alternative Approach: SQL Scripts_**
+
+Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
+
+1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
+    *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
+2. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
+3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+    *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
+4. Before you run the extract script, adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
+5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.A sample of the expected format can be found at the end of this document.
+    *   The first row should contain the names of the column headers. 
+    *   All data, regardless of data type, should be enclosed in double quotes.
+    *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
+    *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for visit_dimension should be  VISIT_DIMENSION.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
+6. Create directory structure as follows: 
+	*	Name directory as follows: site_cdm_date (Ex: unc_act_05042020).
+	*	Create subdirectory entitled "DATAFILES". 
+7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
+8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_date.zip (Ex: unc_act_05042020.zip).
+9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
+
 
 **The Manifest Table**
 
@@ -212,18 +241,23 @@ With each data payload, we need a table containing information about the sending
 
 Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
-**File Specs**
-
-If you are not using our Python extract script, you will need to ensure that your extracted files meet our specifications.
-1. Data files: Each SQL statement in the extraction script has an "OUTPUT_FILE" tag in a comment above it. Please ensure your files use these file names. Files will be pipe-delimited, and all fields will be quoted with double-quotes, regardless of type. Ensure the first row of each file is a header row with the column names.
-2. Directory structure: Extract files into a directory with the following naming convention: site_cdm_version, no punctuation_date (Ex: unc_act_201_05042020). Inside that directory, the DATA_COUNTS and MANIFEST extracts should be at the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES." Zip up the parent directory and transmit!
-
 **If you’re using a local phenotype…**
 
 [GUIDANCE TO COME]
 
-**Sample Submission: OBSERVATION_FACT table, 4 rows of data**
+**Example of Required Directory Structure**
 
+**_Parent Directory_**
+
+![Screenshot of Example Parent Directory](https://imgur.com/P1OZSfT.png)
+
+
+**_Sub-Directory_**
+
+![Screenshot of Example Sub-Directory](https://imgur.com/APOLgBs.png)
+
+
+**Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
 
 ```
 "ENCOUNTER_NUM","PATIENT_NUM","CONCEPT_CD","PROVIDER_ID","START_DATE","END_DATE","MODIFIER_CD","INSTANCE_NUM","VALTYPE_CD","LOCATION_CD","TVAL_CHAR","NVAL_NUM","VALUEFLAG_CD","UNITS_CD","UPDATE_DATE","DOWNLOAD_DATE","IMPORT_DATE","SOURCESYSTEM_CD","UPLOAD_ID"
