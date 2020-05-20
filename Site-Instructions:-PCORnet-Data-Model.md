@@ -243,6 +243,18 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 [GUIDANCE TO COME]
 
+**Example of Required Directory Structure**
+
+**_Parent Directory_**
+
+![Screenshot of Example Parent Directory](https://imgur.com/CsxPXQS.png)
+
+
+**_Sub-Directory_**
+
+![Screenshot of Example Sub-Directory](https://imgur.com/MnIawk2.png)
+
+
 **Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
 ```
 "DIAGNOSISID"|"PATID"|"ENCOUNTERID"|"ENC_TYPE"|"ADMIT_DATE"|"PROVIDERID"|"DX"|"DX_TYPE"|"DX_DATE"|"DX_SOURCE"|"DX_ORIGIN"|"PDX"|"DX_POA"|"RAW_DX"|"RAW_DX_TYPE"|"RAW_DX_SOURCE"|"RAW_PDX"|"RAW_DX_POA"
