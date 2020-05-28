@@ -112,7 +112,7 @@ With each data payload, we need a table containing information about the sending
    </td>
    <td>Unique abbreviation for your site; will be provided by N3C
    </td>
-   <td>“OHDSI”
+   <td>“Tufts”
    </td>
    <td>Static
    </td>
