@@ -78,7 +78,7 @@ The following is the process for submitting data to N3C.
     *   All data, regardless of data type, should be enclosed in double quotes.
     *   The naming convention for each extract file should be: {table name}.csv. (Ex: OBSERVATION_PERIOD.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
     *   **Note:** We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
-4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_version_date.zip (Ex: tohdsi_omop_531_0132020.zip).
+4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: tufts_omop_20200504.zip).
 5. You may use the OhdsiSharing function to SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 **Important Notes**
