@@ -114,10 +114,10 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
     *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
     *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for visit_dimension should be  VISIT_DIMENSION.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
 6. Create directory structure as follows: 
-	*	Name directory as follows: site_cdm_date (Ex: unc_act_05042020).
+	*	Name directory as follows: site_cdm_yyyymmdd (Ex: unc_act_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
 7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
-8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_date.zip (Ex: unc_act_05042020.zip).
+8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: unc_act_20200504.zip).
 9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 
