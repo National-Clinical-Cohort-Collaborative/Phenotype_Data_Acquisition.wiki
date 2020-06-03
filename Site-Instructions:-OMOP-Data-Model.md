@@ -76,9 +76,9 @@ The following is the process for submitting data to N3C.
 3. Note: you will need to adjust the SQL for the MANIFEST table to fit your site. This will require modifying the SQL statement before you `Build` the R library. (See “The Manifest Table” section below for details.) The extract scripts will generate one at a time, dumping the output of each statement to individual pipe-delimited (“|”) CSV files. A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
     *   All data, regardless of data type, should be enclosed in double quotes.
-    *   The naming convention for each extract file should be: {table name}.csv. (Ex: OBSERVATION_PERIOD.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
+    *   The naming convention for each extract file should be: {table name}.CSV. (Ex: OBSERVATION_PERIOD.CSV.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
     *   **Note:** We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
-4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: tufts_omop_20200504.zip).
+4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: TUFTS_OMOP_20200504.ZIP).
 5. You may use the OhdsiSharing function to SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 **Important Notes**
@@ -216,7 +216,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 If you are not using our Python extract script, you will need to ensure that your extracted files meet our specifications.
 1. Data files: Each SQL statement in the extraction script has an "OUTPUT_FILE" tag in a comment above it. Please ensure your files use these file names. Files will be pipe-delimited, and all fields will be quoted with double-quotes, regardless of type. Ensure the first row of each file is a header row with the column names.
-2. Directory structure: Extract files into a directory with the following naming convention: site_cdm_version, no punctuation_date (Ex: tohdsi_omop_531_0132020). Inside that directory, the DATA_COUNTS and MANIFEST extracts should be at the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES." Zip up the parent directory and transmit!
+2. Directory structure: Extract files into a directory with the following naming convention: site_cdm_version, no punctuation_date (Ex: TUFTS_OMOP_531_0132020). Inside that directory, the DATA_COUNTS and MANIFEST extracts should be at the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES." Zip up the parent directory and transmit!
 
 **If you’re using a local phenotype…**
 
