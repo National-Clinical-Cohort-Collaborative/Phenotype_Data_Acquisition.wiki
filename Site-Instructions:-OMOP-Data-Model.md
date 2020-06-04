@@ -76,9 +76,9 @@ The following is the process for submitting data to N3C.
 3. Note: you will need to adjust the SQL for the MANIFEST table to fit your site. This will require modifying the SQL statement before you `Build` the R library. (See “The Manifest Table” section below for details.) The extract scripts will generate one at a time, dumping the output of each statement to individual pipe-delimited (“|”) CSV files. A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
     *   All data, regardless of data type, should be enclosed in double quotes.
-    *   The naming convention for each extract file should be: {table name}.CSV. (Ex: OBSERVATION_PERIOD.CSV.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
+    *   The naming convention for each extract file should be: {table name}.csv. (Ex: OBSERVATION_PERIOD.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
     *   **Note:** We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
-4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: TUFTS_OMOP_20200504.ZIP).
+4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: TUFTS_OMOP_20200504.zip).
 5. You may use the OhdsiSharing function to SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 **Important Notes**
@@ -118,6 +118,17 @@ With each data payload, we need a table containing information about the sending
    </td>
   </tr>
   <tr>
+   <td>SITE_NAME
+   </td>
+   <td>Full name of your site
+   </td>
+   <td>“Tufts University”
+   </td>
+   <td>Static
+   </td>
+  </tr>
+  <tr>
+  <tr>
    <td>CONTACT_NAME
    </td>
    <td>Full name of N3C technical contact at your site 
@@ -155,6 +166,16 @@ With each data payload, we need a table containing information about the sending
    <td>“5.3.1”
    </td>
    <td>Static
+   </td>
+  </tr>
+  <tr>
+   <td>VOCABULARY_VERSION
+   </td>
+   <td>Version of OMOP vocabulary in use for this data pull.
+   </td>
+   <td>"v5.0 19-MAY-20"
+   </td>
+   <td>Will change if you update your vocabulary tables at your site
    </td>
   </tr>
   <tr>
