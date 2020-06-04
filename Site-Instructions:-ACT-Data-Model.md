@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: ACT Data Model**
 
-Version: 2.0 (Last updated 5/20/2020)
+Last updated 5/20/2020
 
 The following documentation is intended for sites that plan to use the ACT Ontology Version 2.0.1 (CDM) to transmit covid patient data to N3C.
 
