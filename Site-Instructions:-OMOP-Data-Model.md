@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: OMOP Data Model**
 
-Version: 1.3 (Last updated 5/28/2020)
+Version: 1.4 (Last updated 6/4/2020)
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit covid patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
