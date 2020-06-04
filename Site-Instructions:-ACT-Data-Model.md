@@ -112,12 +112,12 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
     *   The first row should contain the names of the column headers. 
     *   All data, regardless of data type, should be enclosed in double quotes.
     *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
-    *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for visit_dimension should be  VISIT_DIMENSION.CSV, and the extract file for the MANIFEST table should be MANIFEST.CSV. 
+    *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for visit_dimension should be  VISIT_DIMENSION.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
 6. Create directory structure as follows: 
 	*	Name directory as follows: site_cdm_yyyymmdd (Ex: UNC_ACT_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
 7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
-8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: UNC_ACT_20200504.ZIP).
+8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: UNC_ACT_20200504.zip).
 9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 
@@ -260,8 +260,8 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 **Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
 
 ```
-"ENCOUNTER_NUM","PATIENT_NUM","CONCEPT_CD","PROVIDER_ID","START_DATE","END_DATE","MODIFIER_CD","INSTANCE_NUM","VALTYPE_CD","LOCATION_CD","TVAL_CHAR","NVAL_NUM","VALUEFLAG_CD","UNITS_CD","UPDATE_DATE","DOWNLOAD_DATE","IMPORT_DATE","SOURCESYSTEM_CD","UPLOAD_ID"
-4004424,4987,"CPT4:45380","","2010-04-28 15:00:00",,"@","1","T","HOSP1","","","","","2020-05-08 12:00:00","2020-05-08 12:00:00","2020-05-08 12:00:00","EDW","20180612"
-3931399,9203,"CPT4:58563","","2016-05-10 12:00:00",,"@","1","T","HOSP2","","","","","2020-05-08 12:00:00","2020-05-08 12:00:00","2020-05-08 12:00:00","EDW","20180612"
-3931399,9203,"CPT4:11200","","2016-05-10 15:00:00",,"@","1","T","HOSP2","","","","","2020-05-08 12:00:00","2020-05-08 12:00:00","2020-05-08 12:00:00","EDW","20180612"
-3931357,9203,"CPT4:43239","","2014-06-12 15:00:00","2014-06-13 11:00:00","@","1","T","HOSP1","","","","","2020-05-08 12:00:00","2020-05-08 12:00:00","2020-05-08 12:00:00","EDW","20180612"
+"ENCOUNTER_NUM"|"PATIENT_NUM"|"CONCEPT_CD"|"PROVIDER_ID"|"START_DATE"|"END_DATE"|"MODIFIER_CD"|"INSTANCE_NUM"|"VALTYPE_CD"|"LOCATION_CD"|"TVAL_CHAR"|"NVAL_NUM"|"VALUEFLAG_CD"|"UNITS_CD"|"UPDATE_DATE"|"DOWNLOAD_DATE"|"IMPORT_DATE"|"SOURCESYSTEM_CD"|"UPLOAD_ID"
+4004424|4987|"CPT4:45380"|""|"2010-04-28 15:00:00"||"@"|"1"|"T"|"HOSP1"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
+3931399|9203|"CPT4:58563"|""|"2016-05-10 12:00:00"||"@"|"1"|"T"|"HOSP2"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
+3931399|9203|"CPT4:11200"|""|"2016-05-10 15:00:00"||"@"|"1"|"T"|"HOSP2"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
+3931357|9203|"CPT4:43239"|""|"2014-06-12 15:00:00"|"2014-06-13 11:00:00"|"@"|"1"|"T"|"HOSP1"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
