@@ -201,7 +201,7 @@ With each data payload, we need a table containing information about the sending
    </td>
    <td>Leave null, only applies to OMOP
    </td>
-   <td>_null_
+   <td>null
    </td>
    <td>Static
    </td>
