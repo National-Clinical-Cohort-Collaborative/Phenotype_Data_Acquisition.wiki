@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: ACT Data Model**
 
-Last updated 5/20/2020
+Last updated 6/4/2020
 
 The following documentation is intended for sites that plan to use the ACT Ontology Version 2.0.1 (CDM) to transmit covid patient data to N3C.
 
@@ -148,6 +148,16 @@ With each data payload, we need a table containing information about the sending
    </td>
   </tr>
   <tr>
+   <td>SITE_NAME
+   </td>
+   <td>Full name of your site
+   </td>
+   <td>“University of North Carolina at Chapel Hill”
+   </td>
+   <td>Static
+   </td>
+  </tr>
+  <tr>
    <td>CONTACT_NAME
    </td>
    <td>Full name of N3C technical contact at your site 
@@ -183,6 +193,16 @@ With each data payload, we need a table containing information about the sending
    <td>Numbered version of your chosen CDM
    </td>
    <td>“5.1”
+   </td>
+   <td>Static
+   </td>
+  </tr>
+  <tr>
+   <td>VOCABULARY_VERSION
+   </td>
+   <td>Leave null, only applies to OMOP
+   </td>
+   <td>null
    </td>
    <td>Static
    </td>
