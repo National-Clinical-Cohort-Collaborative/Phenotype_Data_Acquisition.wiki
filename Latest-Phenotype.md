@@ -1,9 +1,9 @@
 <!-----
-NEW: Your output is on the clipboard!
+Copy and paste the converted output.
 
 NEW: Check the "Suppress top comment" option to remove this info from the output.
 
-Conversion time: 7.144 seconds.
+Conversion time: 4.88 seconds.
 
 
 Using this Markdown file:
@@ -15,14 +15,14 @@ Using this Markdown file:
 
 Conversion notes:
 
-* Docs to Markdown version 1.0β24
-* Fri May 22 2020 14:28:13 GMT-0700 (PDT)
+* Docs to Markdown version 1.0β25
+* Fri Jun 05 2020 13:24:47 GMT-0700 (PDT)
 * Source doc: CovidPhenotype_MarkdownVersion
 * Tables are currently converted to HTML tables.
 ----->
 
 
-**Covid-19 Phenotype Documentation, Version 1.5 (Last updated 5/22/2020)**
+**Covid-19 Phenotype Documentation, Version 1.6 (Last updated 6/5/2020)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
 
@@ -465,7 +465,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94745-7**
+   <td>94745-7
    </td>
    <td>SARS-CoV-2 RNA, respiratory specimen
    </td>
@@ -473,7 +473,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94746-5**
+   <td>94746-5
    </td>
    <td>SARS-CoV-2 RNA, unspecified specimen
    </td>
@@ -481,7 +481,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94756-4**
+   <td>94756-4
    </td>
    <td>SARS-CoV-2 N gene, respiratory specimen
    </td>
@@ -489,7 +489,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94757-2**
+   <td>94757-2
    </td>
    <td>SARS-CoV-2 N gene, respiratory specimen
    </td>
@@ -521,7 +521,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94761-4**
+   <td>94761-4
    </td>
    <td>SARS-CoV-2 IgG Ab, DBS
    </td>
@@ -601,7 +601,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94822-4**
+   <td>94822-4
    </td>
    <td>SARS-CoV-2 RNA, saliva
    </td>
@@ -609,7 +609,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94845-5**
+   <td>94845-5
    </td>
    <td>SARS-CoV-2 RNA, saliva
    </td>
@@ -617,7 +617,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95125-1**
+   <td>95125-1
    </td>
    <td>SARS-CoV-2 RNA, serum or plasma
    </td>
@@ -625,9 +625,41 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95209-3**
+   <td>95209-3
    </td>
    <td>SARS-CoV-2 RNA, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95406-5**
+   </td>
+   <td>SARS-CoV-2 RNA, nose
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95409-9**
+   </td>
+   <td>SARS-CoV-2 N gene, nose
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95410-7**
+   </td>
+   <td>SARS-CoV-2 neutralizing antibody, serum
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95411-5**
+   </td>
+   <td>SARS-CoV-2 neutralizing antibody, serum
    </td>
    <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
    </td>
