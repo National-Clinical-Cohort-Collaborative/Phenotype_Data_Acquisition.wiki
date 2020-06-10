@@ -30,14 +30,24 @@ The following documentation is intended for sites that plan to use the PCORnet c
 
 The most important thing to know: **We are here to help!** If you need support during any part of the phenotyping, data extraction, or data submission process, please put in a GitHub Issue. We are committed to responding to these issues within one business day.
 
-**Governance Prerequisites for Running Data Scripts**
+## Contents
+* [Governance Prerequisites](#governance)
+* [Technical Requirements and Recommendations](#tech_req)
+* [Data Submission Process Overview](#data_submission)
+    * [Preferred Approach: Exporter](#preferred)
+    * [Alternative Approach: SQL Scripts](#alternative)
+	* [The Manifest Table](#manifest)
+	* [Examples](#examples)
+
+
+## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
 
 Before running these scripts and transmitting data, ensure that the following steps have been taken at your site:
 
 1. A Data Transfer Agreement (DTA) has been fully executed between your site and NCATS.
 2. An IRB has been submitted and approved at your site, relying on the approved Johns Hopkins IRB for N3C.
 
-**Technical Requirements and Recommendations prior to Running Data Scripts**
+## Technical Requirements and Recommendations prior to Running Data Scripts <a name="tech_req"></a>
 
 In order for our scripts to run properly, the person running them will need enough access to your CDM database to issue a CREATE TABLE statement. If this is not possible at your site, please put in a GitHub Issue, and we will assist.
 
@@ -59,7 +69,7 @@ Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
 
-**Data Submission Process Overview**
+## Data Submission Process Overview <a name="data_submission"></a>
 
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
@@ -79,7 +89,7 @@ PATID must remain consistently associated with the same patient over time and ac
 If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATID is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.  
 
 
-**_Preferred Approach: PythonExporter_**
+### Preferred Approach: PythonExporter <a name="preferred"></a>
 
 Please attempt to run the PythonExporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the PythonExporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
 
@@ -96,7 +106,7 @@ Preparing to run the PythonExporter.
 4. Adjust the extract SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) 
 5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
 
-**_Alternative Approach: SQL Scripts_**
+### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
@@ -120,7 +130,7 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 
-**The Manifest Table**
+### The Manifest Table <a name="manifest"></a>
 
 With each data payload, we need a table containing information about the sending site, as well as some metadata about the extract. The table below defines the fields we are requesting that each site provide.
 
@@ -265,6 +275,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 [GUIDANCE TO COME]
 
+### Examples <a name="examples"></a>
 **Example of Required Directory Structure**
 
 **_Parent Directory_**
