@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: PCORnet Data Model**
 
-Last updated 6/10/2020
+Last updated 6/4/2020
 
 The following documentation is intended for sites that plan to use the PCORnet common data model (v 5.1) (CDM) to transmit covid patient data to N3C.
 
@@ -280,12 +280,12 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 **_Parent Directory_**
 
-![Screenshot of Example Parent Directory](https://imgur.com/CsxPXQS.png)
+![Screenshot of Example Parent Directory](https://imgur.com/E9Luca2.png)
 
 
 **_Sub-Directory_**
 
-![Screenshot of Example Sub-Directory](https://imgur.com/MnIawk2.png)
+![Screenshot of Example Sub-Directory](https://imgur.com/U74mWub.png)
 
 
 **Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
