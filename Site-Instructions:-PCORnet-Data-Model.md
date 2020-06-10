@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: PCORnet Data Model**
 
-Last updated 6/4/2020
+Last updated 6/10/2020
 
 The following documentation is intended for sites that plan to use the PCORnet common data model (v 5.1) (CDM) to transmit covid patient data to N3C.
 
