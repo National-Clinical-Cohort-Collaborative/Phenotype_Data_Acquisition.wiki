@@ -115,7 +115,9 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 2. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
 3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
-4. Before you run the extract script, adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
+4. Before you run the extract script, you will need to make the following adjustments: 
+	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
+	* Replace @cdmDatabaseSchema and @resultsDatabaseSchema with your local schema details. 
 5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
     *   All data, regardless of data type, should be enclosed in double quotes.
