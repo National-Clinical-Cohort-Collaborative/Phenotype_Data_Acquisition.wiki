@@ -48,7 +48,7 @@ Before running these scripts and transmitting data, ensure that the following st
 
 
 1. A Data Transfer Agreement (DTA) has been fully executed between your site and NCATS.
-2. An IRB has been submitted and approved at your site, relying on the approved Johns Hopkins IRB for N3C.
+2. An IRB has been submitted and approved at your site. Your site may choose to rely on the approved Johns Hopkins IRB for N3C or submit for local IRB approval.
 
 ## Technical Requirements and Recommendations prior to Running Data Scripts <a name="tech_req"></a>
 
