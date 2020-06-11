@@ -24,13 +24,24 @@ Conversion notes:
 
 **Site Instructions: OMOP Data Model**
 
-Version: 1.4 (Last updated 6/4/2020)
+Last updated 6/11/2020
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit covid patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
 The most important thing to know: **We are here to help!** If you need support during any part of the phenotyping, data extraction, or data submission process, please put in a GitHub Issue. We are committed to responding to these issues within one business day.
 
-**Governance Prerequisites for Running Data Scripts**
+
+## Contents
+* [Governance Prerequisites](#governance)
+* [Technical Requirements and Recommendations](#tech_req)
+* [Data Submission Process Overview](#data_submission)
+    * [Preferred Approach: Exporter](#preferred)
+    * [Alternative Approach: SQL Scripts](#alternative)
+	* [The Manifest Table](#manifest)
+	* [Examples](#examples)
+* [Using a Local Phenotype](#local_phenotype)
+
+## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
 
 Before running these scripts and transmitting data, ensure that the following steps have been taken at your site:
 
@@ -39,7 +50,7 @@ Before running these scripts and transmitting data, ensure that the following st
 1. A Data Transfer Agreement (DTA) has been fully executed between your site and NCATS.
 2. An IRB has been submitted and approved at your site, relying on the approved Johns Hopkins IRB for N3C.
 
-**Technical Requirements and Recommendations prior to Running Data Scripts**
+## Technical Requirements and Recommendations prior to Running Data Scripts <a name="tech_req"></a>
 
 In order for our scripts to run properly, the person running them will need enough access to your CDM database to issue a CREATE TABLE statement. If this is not possible at your site, please put in a GitHub Issue, and we will assist.
 
@@ -65,21 +76,12 @@ If this rate of refresh is not feasible for your site, we will happily work with
 
 The OMOP CDM stores verbatim data from the source across various clinical domains, such as records for conditions, drugs, procedures, and measurements. In addition, to assist the analyst, the CDM also provides some derived tables, based on commonly used analytic procedures. For example, the [Condition_era](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_ERA) table is derived from the [Condition_occurrence](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_OCCURRENCE) table and both the [Drug_era](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_ERA) and [Dose_era](https://github.com/OHDSI/CommonDataModel/wiki/DOSE_ERA) tables are derived from the [Drug_exposure](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_EXPOSURE) table. An era is defined as a span of time when a patient is assumed to have a given condition or exposure to a particular active ingredient. For network research, such as the N3C Program, it is essential to populate ERA tables such that downstream analytical methods/tools can utilize this information (e.g. ERA tables are required for using [FeatureExtraction](https://github.com/OHDSI/FeatureExtraction)). It is suggested to run ERA scripts at the time of your latest ETL. If processing time is limited, you may choose to omit the Dose_era tables. The N3C Extract Scripts are written to consume ERA tables directly from the CDM holders. It is our belief that the derivation process should happen as close to the source as possible. If you need assistance populating your ERA tables, please reach out. There are [scripts available from the OHDSI community](https://github.com/OHDSI/CommonDataModel/tree/master/CodeExcerpts/DerivedTables). We appreciate your assistance in populating these tables for network studies.
 
-**Data Submission Process Overview**
+## Data Submission Process Overview <a name="data_submission"></a>
 
-The following is the process for submitting data to N3C. 
+The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
-
-
-1. In this GitHub repository, we have prepared a R library to: 1) run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.) and  2) generate the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables. The benefit of this approach is that you do not have to translate the SQL for your local dialect of SQL. A function called [SqlRender](https://cran.r-project.org/web/packages/SqlRender/index.html) will do this for you.
-2. To install the library, you can navigate to the [README.md](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/blob/master/Exporters/OMOPExporter/README.MD) instructions.
-3. Note: you will need to adjust the SQL for the MANIFEST table to fit your site. This will require modifying the SQL statement before you `Build` the R library. (See “The Manifest Table” section below for details.) The extract scripts will generate one at a time, dumping the output of each statement to individual pipe-delimited (“|”) CSV files. A sample of the expected format can be found at the end of this document.
-    *   The first row should contain the names of the column headers. 
-    *   All data, regardless of data type, should be enclosed in double quotes.
-    *   The naming convention for each extract file should be: {table name}.csv. (Ex: OBSERVATION_PERIOD.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
-    *   **Note:** We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
-4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: TUFTS_OMOP_20200504.zip).
-5. You may use the OhdsiSharing function to SFTP the zip file to the destination server. Connection information will be provided by NCATS.
+*	**Preferred Approach**: All sites are strongly encouraged to use the OMOP Exporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
+*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the OMOPExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
 **Important Notes**
 
@@ -91,7 +93,53 @@ PERSON_ID must remain consistently associated with the same patient over time an
 
 If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PERSON_ID  is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.  
 
-**The Manifest Table**
+### Preferred Approach: OMOP Exporter <a name="preferred"></a>
+
+Please attempt to run the OMOP Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the OMOPExporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
+
+The OMOP Exporter will: 
+1. Run the phenotype script.
+2. Run extract script, one at a time. 
+3. Extract results to individual files using our directory structure, naming conventions, file format. 
+4. Zip extract.
+5. (Coming soon) SFTP extract to N3C. (Connection information will be provided by NCATS.)
+
+**Running the R OMOP Exporter**
+1. In this GitHub repository, we have prepared a R library to: 1) run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.) and  2) generate the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables. The benefit of this approach is that you do not have to translate the SQL for your local dialect of SQL. A function called [SqlRender](https://cran.r-project.org/web/packages/SqlRender/index.html) will do this for you.
+2. To install the library, you can navigate to the [README.md](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/blob/master/Exporters/OMOPExporter/README.MD) instructions.
+3. Note: you will need to adjust the SQL for the MANIFEST table to fit your site. This will require modifying the SQL statement before you `Build` the R library. (See “The Manifest Table” section below for details.) The extract scripts will generate one at a time, dumping the output of each statement to individual pipe-delimited (“|”) CSV files. A sample of the expected format can be found at the end of this document.
+    *   The first row should contain the names of the column headers. 
+    *   All data, regardless of data type, should be enclosed in double quotes.
+    *   The naming convention for each extract file should be: {table name}.csv. (Ex: OBSERVATION_PERIOD.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
+    *   **Note:** We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
+4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: TUFTS_OMOP_20200504.zip).
+5. You may use the OhdsiSharing function to SFTP the zip file to the destination server. Connection information will be provided by NCATS.
+
+
+
+### Alternative Approach: SQL Scripts <a name="alternative"></a>
+
+Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
+
+1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
+    *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
+2. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
+3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+    *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
+4. Before you run the extract script, adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
+5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.A sample of the expected format can be found at the end of this document.
+    *   The first row should contain the names of the column headers. 
+    *   All data, regardless of data type, should be enclosed in double quotes.
+    *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
+    *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for condition_occurrence should be  CONDITION_OCCURRENCE.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
+6. Create directory structure as follows: 
+	*	Name directory as follows: site_cdm_yyyymmdd (Ex: UNC_OMOP_20200504).
+	*	Create subdirectory entitled "DATAFILES". 
+7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
+8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: UNC_OMOP_20200504.zip).
+9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
+
+### The Manifest Table <a name="manifest"></a>
 
 With each data payload, we need a table containing information about the sending site, as well as some metadata about the extract. The table below defines the fields we are requesting that each site provide.
 
@@ -233,19 +281,25 @@ With each data payload, we need a table containing information about the sending
 
 Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
-**File Specs**
+### Examples <a name="examples"></a>
+**Example of Required Directory Structure**
 
-If you are not using our Python extract script, you will need to ensure that your extracted files meet our specifications.
-1. Data files: Each SQL statement in the extraction script has an "OUTPUT_FILE" tag in a comment above it. Please ensure your files use these file names. Files will be pipe-delimited, and all fields will be quoted with double-quotes, regardless of type. Ensure the first row of each file is a header row with the column names.
-2. Directory structure: Extract files into a directory with the following naming convention: site_cdm_version, no punctuation_date (Ex: TUFTS_OMOP_531_0132020). Inside that directory, the DATA_COUNTS and MANIFEST extracts should be at the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES." Zip up the parent directory and transmit!
+**_Parent Directory_**
 
-**If you’re using a local phenotype…**
-
-The OHDSI community suggests you begin with documenting your local phenotype definition using ATLAS. If you do not have a local ATLAS instance, you may utilize the public ATLAS (atlas-covid19.ohdsi.org) to access the latest vocabularies, inclusive of newly loaded LOINC codes. Through the use of a common framework like ATLAS, you can easily share a JSON specification of your phenotype algorithm and numerous forms of SQL which can be inventoried and cataloged in the N3C Phenotype Library for fully transparent, reproducible analyses. Your ATLAS definition should be run in your local SQL dialect such that a local phenotype script should end in creation of a N3C_COHORT table which can then be consumed by the Extract table and Python scripts.
-
-**Sample Submission: OBSERVATION_PERIOD  table, 4 rows of data**
+![Screenshot of Example Parent Directory](https://imgur.com/68YwCGU.png)
 
 
+**_Sub-Directory_**
+
+![Screenshot of Example Sub-Directory](https://imgur.com/ubrdNwA.png)
+
+
+**Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
 ```
 "OBSERVATAION_PERIOD_ID"|"PERSON_ID"|"OBSERVATION_PERIOD_START_DATE"|"OBSERVATION_PERIOD_END_DATE"|"PERIOD_TYPE_CONCEPT_ID"|
 "1"|"1"|"2008-01-03"|"2010-11-05"|"44814722"|"2"|"2"|"2008-10-04"|"2010-11-01"|"44814722"|"3"|"3"|"2008-01-19"|"2010-10-10"|"44814722"|"4"|"4"|"2009-06-24"|"2010-08-10"|"44814722"|
+```
+
+## Using a Local Phenotype <a name="local_phenotype"></a>
+
+The OHDSI community suggests you begin with documenting your local phenotype definition using ATLAS. If you do not have a local ATLAS instance, you may utilize the public ATLAS (atlas-covid19.ohdsi.org) to access the latest vocabularies, inclusive of newly loaded LOINC codes. Through the use of a common framework like ATLAS, you can easily share a JSON specification of your phenotype algorithm and numerous forms of SQL which can be inventoried and cataloged in the N3C Phenotype Library for fully transparent, reproducible analyses. Your ATLAS definition should be run in your local SQL dialect such that a local phenotype script should end in creation of a N3C_COHORT table which can then be consumed by the Extract table and Python scripts.
