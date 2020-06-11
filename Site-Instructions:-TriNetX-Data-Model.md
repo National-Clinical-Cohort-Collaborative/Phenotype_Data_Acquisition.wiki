@@ -24,22 +24,29 @@ Conversion notes:
 
 **Site Instructions: TriNetX Data Model**
 
-Version: 1.0 (Last updated 5/11/2020)
+Last updated 6/11/2020
 
 The following documentation is intended for sites that plan to use TriNetX to transmit COVID-19 patient data to N3C.
 
 The most important thing to know: **We are here to help!** If you need support from the N3C team during any part of the phenotyping, data extraction, or data submission process, please put in a GitHub Issue. We are committed to responding to these issues within one business day.
 
-**Governance Prerequisites for Running Data Scripts**
+## Contents
+* [Governance Prerequisites](#governance)
+* [Technical Requirements and Recommendations](#tech_req)
+* [Data Submission Process Overview](#data_submission)
+	* [The Manifest Table](#manifest)
+
+
+## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
 
 Before running these scripts and transmitting data, ensure that the following steps have been taken at your site:
 
 
 
 1. A Data Transfer Agreement (DTA) has been fully executed between your site and NCATS.
-2. An IRB has been submitted and approved at your site, relying on the approved Johns Hopkins IRB for N3C.
+2. An IRB has been submitted and approved at your site. Your site may choose to rely on the approved Johns Hopkins IRB for N3C or submit for local IRB approval.
 
-**Technical Requirements and Recommendations prior to Running Data Scripts**
+## Technical Requirements and Recommendations prior to Running Data Scripts <a name="tech_req"></a>
 
 Your TriNetX representative will execute Phenotyping and Extraction scripts on your behalf and make the data available for you to download from the TriNetX appliance. If you have issues with the process, please contact us via e-mail at [N3C@trinetx.com](mailto:N3C@trinetx.com) and we will assist.
 
@@ -60,8 +67,7 @@ N3C is designed to accept a HIPAA limited dataset, which can include actual (not
 Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary to refresh the entirety of your data that often, if you are able to limit the refresh to the N3C subset. 
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
-
-**Data Submission Process Overview**
+## Data Submission Process Overview <a name="data_submission"></a>
 
 The following is the process for submitting data to N3C. 
 
@@ -82,7 +88,7 @@ Your patient IDs must remain consistently associated with the same patient over 
 
 If your data contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, a synthetic identifier should be used for patient ID. Additionally, if you use National Provider Identifier (NPI) to populate provider ID, replace it with a non-public ID.  
 
-**The Manifest Table**
+### The Manifest Table <a name="manifest"></a>
 
 With each data payload, we need a table containing information about the sending site, as well as some metadata about the extract. The table below defines the fields we are requesting that each site provide.
 
