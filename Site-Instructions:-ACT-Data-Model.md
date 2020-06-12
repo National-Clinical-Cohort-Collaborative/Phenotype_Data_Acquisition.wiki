@@ -61,7 +61,7 @@ In order to provide the richest data to N3C, we highly recommend loading at leas
 
 **_2. Load COVID-related labs with qualitative results, if not already doing so._**
 
-We also highly recommend loading at least a subset of labs with qualitative results into your CDM database, if you are not already. If you are not able to load _all _ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to the ACT COVID CONCEPT_CDs, it is okay to leave this blank and just include the raw data in OBSERVATION_FACT.TVAL_CHAR. ACT has provided guidance on mapping COVID qualitative results, available in https://github.com/shyamvis/covid-phenotyping/blob/master/codes.md
+We also highly recommend loading at least a subset of labs with qualitative results into your CDM database, if you are not already. If you are not able to load _all_ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to the ACT COVID CONCEPT_CDs, it is okay to leave this blank and just include the raw data in OBSERVATION_FACT.TVAL_CHAR. ACT has provided guidance on mapping COVID qualitative results, available in https://github.com/shyamvis/covid-phenotyping/blob/master/codes.md
 
 **_3. Load the PATIENT_DIMENSION.ZIP_CD field, if not already doing so._**
 
