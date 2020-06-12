@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: PCORnet Data Model**
 
-Last updated 6/11/2020
+Last updated 6/12/2020
 
 The following documentation is intended for sites that plan to use the PCORnet common data model (v 5.1) (CDM) to transmit covid patient data to N3C.
 
@@ -38,6 +38,8 @@ The most important thing to know: **We are here to help!** If you need support d
     * [Alternative Approach: SQL Scripts](#alternative)
 	* [The Manifest Table](#manifest)
 	* [Examples](#examples)
+* [Using PCORnet's Phenotype](#pcornet_phenotype)
+* [Using a Local Phenotype](#local_phenotype)
 
 
 ## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
@@ -73,10 +75,10 @@ If this rate of refresh is not feasible for your site, we will happily work with
 
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
-*	**Preferred Approach**: All sites are strongly encouraged to use the PythonExporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
-*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the PythonExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
+*	**Preferred Approach**: All sites are strongly encouraged to use the Python Exporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
+*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-_If you are interested in using the PythonExporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
+_If you are interested in using the Python Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
 
 **_Important Notes_** 
 
@@ -89,17 +91,18 @@ PATID must remain consistently associated with the same patient over time and ac
 If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATID is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.  
 
 
-### Preferred Approach: PythonExporter <a name="preferred"></a>
+### Preferred Approach: Python Exporter <a name="preferred"></a>
 
-Please attempt to run the PythonExporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the PythonExporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
+Please attempt to run the Python Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the Python Exporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
 
-The PythonExporter will: 
-1. Create the covid phenotype table.
-2. Export data from the CDM in a compliant format. 
-3. Create a zip file with compliant directory structure and naming conventions. 
-4. SFTP the zip file to N3C SFTP server and place in site folder. (Connection information will be provided by NCATS.)
+The Python Exporter will: 
+1. Run phenotype script.
+2. Run extract script, one at a time. 
+3. Extract results to individual files using our directory structure, naming conventions, file format. 
+4. Zip extract. 
+5. SFTP extract to N3C. (Connection information will be provided by NCATS.)
 
-Preparing to run the PythonExporter. 
+Preparing to run the Python Exporter. 
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
@@ -125,10 +128,10 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
     *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for demographic should be  DEMOGRAPHIC.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
     *   **Note**: We suggest scripting this step so that these extracts run automatically.
 6. Create directory structure as follows: 
-	*	Name directory as follows: site_cdm_yyyymmdd (Ex: UNC_PCORNET_20200504).
+	*	Name directory as follows: SITE_CDM_yyyymmdd (Ex: UNC_PCORNET_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
 7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
-8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: UNC_PCORNET_20200504.zip).
+8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: SITE_CDM_yyyymmdd.zip (Ex: UNC_PCORNET_20200504.zip).
 9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 
@@ -273,9 +276,6 @@ With each data payload, we need a table containing information about the sending
 
 Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically.
  
-**If you’re using a local phenotype…**
-
-[GUIDANCE TO COME]
 
 ### Examples <a name="examples"></a>
 **Example of Required Directory Structure**
@@ -297,3 +297,12 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 "102"|"1234"|"888"|"AV"|"2014-10-20 17:00:00"|"121"|"375.15"|"09"|""|"DI"|"BI"|"NI"|"NI"|""|""|""|""|""
 "103"|"1234"|"777"|"AV"|"2015-09-24 11:00:00"|"131"|"053.29"|"09"|""|"DI"|"BI"|"NI"|"NI"|""|""|""|""|""
 "104"|"2345"|"666"|"AV"|"2015-08-10 10:00:00"|"141"|"V45.89"|"09"|""|"DI"|"BI"|"NI"|"NI"|""|""|""|""|""
+```
+
+## Using PCORnet’s Phenotype <a name="pcornet_phenotype"></a>
+
+We know many PCORnet sites will use their PCORnet COVID CDM as the source data for N3C. This is entirely acceptable and a great way to coordinate efforts. However, if this is your plan, we ask your site to make a modification to the ETL that populates your PCORnet COVID CDM. While the PCORnet COVID phenotype and N3C phenotype have many similarities, we have noticed differences in our LOINC lists. Therefore, we ask you to _supplement the PCORnet LOINC list with the N3C LOINC list and update this list over time_. The full LOINC list is always available in the [Latest Phenotype](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Latest-Phenotype). If your site will not be able to support this, please let us know by submitting a GitHub Issue or attending Office Hours. 
+
+## Using a Local Phenotype <a name="local_phenotype"></a>
+
+We recognize that some sites are already supporting COVID datamarts based on local phenotypes. We want to work with these sites to allow them to contribute data to N3C while also supporting the data consistency and transparency N3C strives for. If your site plans to use a local phenotype, please submit a GitHub Issue to let us know or talk to us about it during Office Hours. After we learn more about your local phenotype, we can advise how to proceed. 
