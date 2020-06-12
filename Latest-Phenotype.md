@@ -66,7 +66,7 @@ The University of North Carolina at Chapel Hill is planning to validate this dra
 
     *   **TWO **or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_.
 
----
+
 
 ## Phenotype Categories for Downstream Analytics and Data Quality Checking: <a name="categories"></a>
 
