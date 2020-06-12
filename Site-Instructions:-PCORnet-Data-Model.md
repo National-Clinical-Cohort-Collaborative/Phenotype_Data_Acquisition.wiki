@@ -59,7 +59,7 @@ In order to provide the richest data to N3C, we highly recommend loading at leas
 
 **_2. Load COVID-related labs with qualitative results, if not already doing so._**
 
-We also highly recommend loading at least a subset of labs with qualitative results into your CDM database, if you are not already. If you are not able to load _all _labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to the PCORnet LAB_RESULT_CM.RESULT_QUAL value set, it is okay to leave this blank and just include the raw data in LAB_RESULT_CM.RAW_RESULT. PCORnet has provided guidance on mapping COVID qualitative results, available in [PCORnet’s iMeetCentra](https://pcornet.imeetcentral.com/p/aQAAAAAEGOUK)l.
+We also highly recommend loading at least a subset of labs with qualitative results into your CDM database, if you are not already. If you are not able to load _all_ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to the PCORnet LAB_RESULT_CM.RESULT_QUAL value set, it is okay to leave this blank and just include the raw data in LAB_RESULT_CM.RAW_RESULT. PCORnet has provided guidance on mapping COVID qualitative results, available in [PCORnet’s iMeetCentra](https://pcornet.imeetcentral.com/p/aQAAAAAEGOUK)l.
 
 **_3. Load the LDS_ADDRESS_HISTORY table, if not already doing so._**
 
