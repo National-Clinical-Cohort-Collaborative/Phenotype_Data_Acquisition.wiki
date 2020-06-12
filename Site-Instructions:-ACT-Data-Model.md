@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: ACT Data Model**
 
-Last updated 6/11/2020
+Last updated 6/12/2020
 
 The following documentation is intended for sites that plan to use the ACT Ontology Version 2.0.1 (CDM) to transmit covid patient data to N3C.
 
@@ -38,6 +38,7 @@ The most important thing to know: **We are here to help!** If you need support d
     * [Alternative Approach: SQL Scripts](#alternative)
 	* [The Manifest Table](#manifest)
 	* [Examples](#examples)
+* [Using a Local Phenotype](#local_phenotype)
 
 
 ## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
@@ -60,7 +61,7 @@ In order to provide the richest data to N3C, we highly recommend loading at leas
 
 **_2. Load COVID-related labs with qualitative results, if not already doing so._**
 
-We also highly recommend loading at least a subset of labs with qualitative results into your CDM database, if you are not already. If you are not able to load _all _labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to the ACT COVID CONCEPT_CDs, it is okay to leave this blank and just include the raw data in OBSERVATION_FACT.TVAL_CHAR. ACT has provided guidance on mapping COVID qualitative results, available in https://github.com/shyamvis/covid-phenotyping/blob/master/codes.md
+We also highly recommend loading at least a subset of labs with qualitative results into your CDM database, if you are not already. If you are not able to load _all _ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to the ACT COVID CONCEPT_CDs, it is okay to leave this blank and just include the raw data in OBSERVATION_FACT.TVAL_CHAR. ACT has provided guidance on mapping COVID qualitative results, available in https://github.com/shyamvis/covid-phenotyping/blob/master/codes.md
 
 **_3. Load the PATIENT_DIMENSION.ZIP_CD field, if not already doing so._**
 
@@ -76,10 +77,10 @@ If this rate of refresh is not feasible for your site, we will happily work with
 
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
-*	**Preferred Approach**: All sites are strongly encouraged to use the PythonExporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
-*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the PythonExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
+*	**Preferred Approach**: All sites are strongly encouraged to use the Python Exporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
+*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-_If you are interested in using the PythonExporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
+_If you are interested in using the Python Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
 
 **_Important Notes_**
 
@@ -91,15 +92,16 @@ PATIENT_NUM must remain consistently associated with the same patient over time 
 
 If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATIENT_NUM is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate OBSERVATION_FACT.PROVIDER_ID, replace it with a non-public ID.  
 
-### Preferred Approach: PythonExporter <a name="preferred"></a>
+### Preferred Approach: Python Exporter <a name="preferred"></a>
 
-Please attempt to run the PythonExporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the PythonExporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
+Please attempt to run the Python Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the Python Exporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
 
-The PythonExporter will: 
-1. Create the covid phenotype table.
-2. Export data from the CDM in a compliant format. 
-3. Create a zip file with compliant directory structure and naming conventions. 
-4. SFTP the zip file to N3C SFTP server and place in site folder. (Connection information will be provided by NCATS.)
+The Python Exporter will: 
+1. Run phenotype script.
+2. Run extract script, one at a time. 
+3. Extract results to individual files using our directory structure, naming conventions, file format. 
+4. Zip extract. 
+5. SFTP extract to N3C. (Connection information will be provided by NCATS.)
 
 Preparing to run the PythonExporter. 
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
@@ -107,7 +109,7 @@ Preparing to run the PythonExporter.
     *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
 4. Adjust the extract SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) 
-5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+5. In this GitHub repository, navigate to the Exporters folder and download or copy the Python Exporter. Please review the Python Exporter readme for further instructions.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
@@ -127,10 +129,10 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
     *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
     *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for visit_dimension should be  VISIT_DIMENSION.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
 6. Create directory structure as follows: 
-	*	Name directory as follows: site_cdm_yyyymmdd (Ex: UNC_ACT_20200504).
+	*	Name directory as follows: SITE_CDM_yyyymmdd (Ex: UNC_ACT_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
 7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
-8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: UNC_ACT_20200504.zip).
+8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: SITE_CDM_yyyymmdd.zip (Ex: UNC_ACT_20200504.zip).
 9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 
@@ -274,9 +276,6 @@ With each data payload, we need a table containing information about the sending
 
 Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
-**If you’re using a local phenotype…**
-
-[GUIDANCE TO COME]
 
 ### Examples <a name="examples"></a>
 
@@ -300,3 +299,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 3931399|9203|"CPT4:58563"|""|"2016-05-10 12:00:00"||"@"|"1"|"T"|"HOSP2"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
 3931399|9203|"CPT4:11200"|""|"2016-05-10 15:00:00"||"@"|"1"|"T"|"HOSP2"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
 3931357|9203|"CPT4:43239"|""|"2014-06-12 15:00:00"|"2014-06-13 11:00:00"|"@"|"1"|"T"|"HOSP1"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
+```
+## Using a Local Phenotype <a name="local_phenotype"></a>
+
+We recognize that some sites are already supporting COVID datamarts based on local phenotypes. We want to work with these sites to allow them to contribute data to N3C while also supporting the data consistency and transparency N3C strives for. If your site plans to use a local phenotype, please submit a GitHub Issue to let us know or talk to us about it during Office Hours. After we learn more about your local phenotype, we can advise how to proceed. 
