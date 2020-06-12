@@ -32,9 +32,20 @@ Conversion notes:
 
 The University of North Carolina at Chapel Hill is planning to validate this draft phenotype through chart review. Results of this validation effort will be made public once complete. Other sites are also encouraged to validate against patient charts, especially because there may be regional differences in phenotype performance.
 
-**#########################################**
+## Contents
+* [Phenotype Inclusion Criteria](#inclusion)
+* [Phenotype Categories for Downstream Analytics and Data Quality Checking](#categories)
+* [Code Lists](#code_lists)
+	* [Labs](#labs)
+	* [Diagnosis Codes](#diagnosis)
+	* [HCPCS/CPT Codes](#hcpcs_cpt)
+	* [SNOMED Codes](#snomed)
+	* [OMOP-only Codes](#omop)
+* [Change Log](#change_log)
 
-**Phenotype Inclusion Criteria:**
+---
+
+## Phenotype Inclusion Criteria: <a name="inclusion"></a>
 
 
 
@@ -55,9 +66,9 @@ The University of North Carolina at Chapel Hill is planning to validate this dra
 
     *   **TWO **or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_.
 
-**#########################################**
+---
 
-**Phenotype Categories for Downstream Analytics and Data Quality Checking:**
+## Phenotype Categories for Downstream Analytics and Data Quality Checking: <a name="categories"></a>
 
 **To identify “lab-confirmed positive cases”:**
 
@@ -90,9 +101,9 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 
 **A patient should only be in one category at any given point in time but may move between categories. (E.g., a patient could be a “suspected positive” on Monday when their test is sent out and move to “lab-confirmed positive” by Friday when their test result comes back.)**
 
-**#########################################**
+## Code Lists <a name="code_lists"></a>
 
-**Labs**
+### Labs <a name="labs"></a>
 
 
 <table>
@@ -665,7 +676,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>NULL*
+   <td>NULL &dagger;
    </td>
    <td>Upper(Name) LIKE ‘%COVID-19%’
    </td>
@@ -675,11 +686,11 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-*****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
+&dagger; For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
 
 **New LOINCs added in this phenotype version
 
-**Diagnosis Codes**
+### Diagnosis Codes <a name="diagnosis"></a>
 
 
 <table>
@@ -724,7 +735,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
    <td>2019-nCoV acute respiratory disease
    </td>
-   <td>PCORnet slide deck; <a href="https://www.who.int/classifications/icd/covid19/en/">https://www.who.int/classifications/icd/covid19/en/</a>
+   <td>PCORnet slide deck; <a href="https://www.who.int/classifications/icd/covid19/en/">WHO</a>
    </td>
    <td>Strong positive
    </td>
@@ -938,7 +949,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-**HCPCS/CPT Codes**
+### HCPCS/CPT Codes <a name="hcpcs_cpt"></a>
 
 
 <table>
@@ -1015,7 +1026,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-**SNOMED codes**
+### SNOMED codes <a name="snomed"></a>
 
 
 <table>
@@ -1312,7 +1323,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-**OMOP-only codes (“emergency codes” used as placeholders; only applies to OMOP)**
+### OMOP-only codes (“emergency codes” used as placeholders; only applies to OMOP) <a name="omop"></a>
 
 
 <table>
@@ -1399,7 +1410,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-**Changelog (from previous version):**
+## Changelog (from previous version): <a name="change_log"></a>
 
 
 
