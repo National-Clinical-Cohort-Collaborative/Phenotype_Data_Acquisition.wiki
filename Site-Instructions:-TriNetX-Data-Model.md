@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: TriNetX Data Model**
 
-Last updated 6/11/2020
+Last updated 6/12/2020
 
 The following documentation is intended for sites that plan to use TriNetX to transmit COVID-19 patient data to N3C.
 
@@ -35,6 +35,7 @@ The most important thing to know: **We are here to help!** If you need support f
 * [Technical Requirements and Recommendations](#tech_req)
 * [Data Submission Process Overview](#data_submission)
 	* [The Manifest Table](#manifest)
+* [Using a Local Phenotype](#local_phenotype)
 
 
 ## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
@@ -56,7 +57,7 @@ In order to provide the richest data to N3C, we highly recommend making at least
 
 **_2. Load COVID-related labs with qualitative results, if not already doing so._**
 
-We also highly recommend making at least a subset of labs with qualitative results available to TriNetX, if you are not already. If you are not able to load _all _labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to LOINC, it is okay to just provide the raw data with local codes. 
+We also highly recommend making at least a subset of labs with qualitative results available to TriNetX, if you are not already. If you are not able to load _all_ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). If you are not able to map your qualitative results to LOINC, it is okay to just provide the raw data with local codes. 
 
 **_3. Load actual dates (birth, death, service) and 5-digit ZIP codes, if not already doing so._**
 
@@ -110,6 +111,16 @@ With each data payload, we need a table containing information about the sending
    <td>Unique abbreviation for your site; will be provided by N3C
    </td>
    <td>“UNC”
+   </td>
+   <td>Static
+   </td>
+  </tr>
+   <tr>
+   <td>SITE_NAME
+   </td>
+   <td>Full name of your site
+   </td>
+   <td>“University of North Carolina at Chapel Hill”
    </td>
    <td>Static
    </td>
@@ -209,7 +220,7 @@ With each data payload, we need a table containing information about the sending
 
 Please review the content of this table with your TriNetX representative to ensure the necessary data for your site is reflected in the script before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
-**If you’re using a local phenotype…**
+## Using a Local Phenotype <a name="local_phenotype"></a>
 
-[GUIDANCE TO COME]
+We recognize that some sites are already supporting COVID datamarts based on local phenotypes. We want to work with these sites to allow them to contribute data to N3C while also supporting the data consistency and transparency N3C strives for. If your site plans to use a local phenotype, please submit a GitHub Issue to let us know or talk to us about it during Office Hours. After we learn more about your local phenotype, we can advise how to proceed. 
 
