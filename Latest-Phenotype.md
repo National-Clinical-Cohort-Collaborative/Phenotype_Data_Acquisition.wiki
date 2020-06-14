@@ -30,8 +30,6 @@ Conversion notes:
 
 **Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
 
-The University of North Carolina at Chapel Hill is planning to validate this draft phenotype through chart review. Results of this validation effort will be made public once complete. Other sites are also encouraged to validate against patient charts, especially because there may be regional differences in phenotype performance.
-
 ## Contents
 * [Phenotype Inclusion Criteria](#inclusion)
 * [Phenotype Categories for Downstream Analytics and Data Quality Checking](#categories)
@@ -52,19 +50,19 @@ The University of North Carolina at Chapel Hill is planning to validate this dra
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
 *   Patient must have:
-    *   **ONE **or more of the lab tests in the Labs table (below), regardless of result
+    *   **ONE** or more of the lab tests in the Labs table (below), regardless of result
 
         **OR**
 
-    *   **ONE **or more of the HCPCS/CPT codes in the HCPCS/CPT table (below)
+    *   **ONE** or more of the HCPCS/CPT codes in the HCPCS/CPT table (below)
 
         **OR**
 
-    *   **ONE **or more of the “Strong Positive” diagnosis codes from the ICD-10 or SNOMED tables (below)
+    *   **ONE** or more of the “Strong Positive” diagnosis codes from the ICD-10 or SNOMED tables (below)
 
         **OR**
 
-    *   **TWO **or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_.
+    *   **TWO** or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_.
 
 
 
