@@ -123,7 +123,7 @@ The R Exporter will:
 At this time, the R exporter does not automatically SFTP your output to NCATS--you will need to manually transmit the data. We hope to change this in an upcoming version. Regardless, connection information will be provided by NCATS.
 
 Preparing to run the R Exporter. 
-1. If not already installed, please download and install the latest version of Python (3.0 or higher).
+1. If not already installed, please download and install the latest version of R and/or RStudio.
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
 4. In this GitHub repository, navigate to the Exporters folder and download or copy the OMOPExporter. Please review the OMOPExporter readme for further instructions.
