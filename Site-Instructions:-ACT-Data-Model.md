@@ -78,7 +78,7 @@ If this rate of refresh is not feasible for your site, we will happily work with
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
 *	**Preferred Approach**: All sites are strongly encouraged to use the Python Exporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
-*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
+*	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
 _If you are interested in using the Python Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
 
@@ -103,7 +103,12 @@ The Python Exporter will:
 4. Zip extract. 
 5. SFTP extract to N3C. (Connection information will be provided by NCATS.)
 
-Preparing to run the PythonExporter. 
+ACT-specific prerequisite to complete BEFORE you run the exporter:
+If you open your extract SQL (see step #3 below), you will see the N3C_VOCAB_MAP table script. This table requires some adjustment on your part before you use it with our exporters. This table is necessary because of the fact that some ACT sites use their own prefixes before certain concepts rather than the ones ACT expects by default (e.g., UNC uses "MDCTN:" instead of "RXNORM:" before medication concepts). Filling in this table allows our scripts to map from your local prefixes to the defaults.
+
+Sites need to confirm that the values in “local_prefix” match with what is being used in the CONCEPT_CD for your facts in OBSERVATION_FACT. If you are using the default prefixes from ACT, no changes are required. If you are using any local prefixes, they must be included in this table or the facts for that domain will not be selected correctly. 
+
+Preparing to run the PythonExporter: 
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
     *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
@@ -115,6 +120,12 @@ Preparing to run the PythonExporter.
 
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
+ACT-specific prerequisite to complete BEFORE you run the scripts:
+If you open your extract SQL (see step #3 below), you will see the N3C_VOCAB_MAP table script. This table requires some adjustment on your part before you run it. This table is necessary because of the fact that some ACT sites use their own prefixes before certain concepts rather than the ones ACT expects by default (e.g., UNC uses "MDCTN:" instead of "RXNORM:" before medication concepts). Filling in this table allows our scripts to map from your local prefixes to the defaults.
+
+Sites need to confirm that the values in “local_prefix” match with what is being used in the CONCEPT_CD for your facts in OBSERVATION_FACT. If you are using the default prefixes from ACT, no changes are required. If you are using any local prefixes, they must be included in this table or the facts for that domain will not be selected correctly. 
+
+Steps to run the SQL scripts: 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
     *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
 2. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
