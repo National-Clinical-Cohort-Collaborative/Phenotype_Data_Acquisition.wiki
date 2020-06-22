@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: PCORnet Data Model**
 
-Last updated 6/12/2020
+Last updated 6/22/2020
 
 The following documentation is intended for sites that plan to use the PCORnet common data model (v 5.1) (CDM) to transmit covid patient data to N3C.
 
@@ -34,7 +34,8 @@ The most important thing to know: **We are here to help!** If you need support d
 * [Governance Prerequisites](#governance)
 * [Technical Requirements and Recommendations](#tech_req)
 * [Data Submission Process Overview](#data_submission)
-    * [Preferred Approach: Exporter](#preferred)
+    * [Preferred Approach 1: Python Exporter](#preferred1)
+    * [Preferred Approach 2: R Exporter](#preferred2)
     * [Alternative Approach: SQL Scripts](#alternative)
 	* [The Manifest Table](#manifest)
 	* [Examples](#examples)
@@ -75,10 +76,10 @@ If this rate of refresh is not feasible for your site, we will happily work with
 
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
-*	**Preferred Approach**: All sites are strongly encouraged to use the Python Exporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
+*	**Preferred Approach**: All sites are strongly encouraged to use the Python or R Exporter found in the Exporters folder. (The R Exporter is called the "OMOPExporter", but don't worry, you can use it with other data models.) This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-_If you are interested in using the Python Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
+_If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
 
 **_Important Notes_** 
 
@@ -91,7 +92,7 @@ PATID must remain consistently associated with the same patient over time and ac
 If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATID is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.  
 
 
-### Preferred Approach: Python Exporter <a name="preferred"></a>
+### Preferred Approach 1: Python Exporter <a name="preferred1"></a>
 
 Please attempt to run the Python Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the Python Exporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
 
@@ -106,8 +107,27 @@ Preparing to run the Python Exporter.
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
-4. Adjust the extract SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) 
-5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+4. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+
+
+### Preferred Approach 2: R Exporter <a name="preferred2"></a>
+
+Please attempt to run the R Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the R Exporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
+
+The R Exporter will: 
+1. Run phenotype script.
+2. Run extract script, one at a time. 
+3. Extract results to individual files using our directory structure, naming conventions, file format. 
+4. Zip extract. 
+
+At this time, the R exporter does not automatically SFTP your output to NCATS--you will need to manually transmit the data. We hope to change this in an upcoming version. Regardless, connection information will be provided by NCATS.
+
+Preparing to run the R Exporter. 
+1. If not already installed, please download and install the latest version of Python (3.0 or higher).
+2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
+3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+4. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
