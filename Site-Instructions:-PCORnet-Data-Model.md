@@ -77,7 +77,7 @@ If this rate of refresh is not feasible for your site, we will happily work with
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
 *	**Preferred Approach**: All sites are strongly encouraged to use the Python or R Exporter found in the Exporters folder. (The R Exporter is called the "OMOPExporter", but don't worry, you can use it with other data models.) This will ensure uniform data exports, which is critical to the data harmonization process. 
-*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
+*	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
 _If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
 
@@ -126,7 +126,7 @@ Preparing to run the R Exporter.
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
-4. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+4. In this GitHub repository, navigate to the Exporters folder and download or copy the OMOPExporter. Please review the OMOPExporter readme for further instructions.
 
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
