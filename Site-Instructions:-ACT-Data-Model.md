@@ -103,7 +103,8 @@ The Python Exporter will:
 4. Zip extract. 
 5. SFTP extract to N3C. (Connection information will be provided by NCATS.)
 
-ACT-specific prerequisite to complete BEFORE you run the exporter:
+**ACT-specific prerequisite to complete BEFORE you run the exporter:**
+
 If you open your extract SQL (see step #3 below), you will see the N3C_VOCAB_MAP table script. This table requires some adjustment on your part before you use it with our exporters. This table is necessary because of the fact that some ACT sites use their own prefixes before certain concepts rather than the ones ACT expects by default (e.g., UNC uses "MDCTN:" instead of "RXNORM:" before medication concepts). Filling in this table allows our scripts to map from your local prefixes to the defaults.
 
 Sites need to confirm that the values in “local_prefix” match with what is being used in the CONCEPT_CD for your facts in OBSERVATION_FACT. If you are using the default prefixes from ACT, no changes are required. If you are using any local prefixes, they must be included in this table or the facts for that domain will not be selected correctly. 
@@ -120,7 +121,8 @@ Preparing to run the PythonExporter:
 
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
-ACT-specific prerequisite to complete BEFORE you run the scripts:
+**ACT-specific prerequisite to complete BEFORE you run the scripts:**
+
 If you open your extract SQL (see step #3 below), you will see the N3C_VOCAB_MAP table script. This table requires some adjustment on your part before you run it. This table is necessary because of the fact that some ACT sites use their own prefixes before certain concepts rather than the ones ACT expects by default (e.g., UNC uses "MDCTN:" instead of "RXNORM:" before medication concepts). Filling in this table allows our scripts to map from your local prefixes to the defaults.
 
 Sites need to confirm that the values in “local_prefix” match with what is being used in the CONCEPT_CD for your facts in OBSERVATION_FACT. If you are using the default prefixes from ACT, no changes are required. If you are using any local prefixes, they must be included in this table or the facts for that domain will not be selected correctly. 
