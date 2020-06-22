@@ -35,7 +35,7 @@ The most important thing to know: **We are here to help!** If you need support d
 * [Governance Prerequisites](#governance)
 * [Technical Requirements and Recommendations](#tech_req)
 * [Data Submission Process Overview](#data_submission)
-    * [Preferred Approach: OMOP Exporter](#preferred1)
+    * [Preferred Approach: R Exporter](#preferred1)
     * [Preferred Approach: Python Exporter](#preferred2)
     * [Alternative Approach: SQL Scripts](#alternative)
 	* [The Manifest Table](#manifest)
