@@ -112,7 +112,7 @@ Sites need to confirm that the values in “local_prefix” match with what is b
 
 Preparing to run the Python Exporter. 
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
-2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
+2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
 4. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
 
