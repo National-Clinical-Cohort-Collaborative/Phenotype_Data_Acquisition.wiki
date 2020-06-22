@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: OMOP Data Model**
 
-Last updated 6/15/2020
+Last updated 6/22/2020
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit covid patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
@@ -35,7 +35,8 @@ The most important thing to know: **We are here to help!** If you need support d
 * [Governance Prerequisites](#governance)
 * [Technical Requirements and Recommendations](#tech_req)
 * [Data Submission Process Overview](#data_submission)
-    * [Preferred Approach: Exporter](#preferred)
+    * [Preferred Approach: OMOP Exporter](#preferred1)
+    * [Preferred Approach: Python Exporter](#preferred2)
     * [Alternative Approach: SQL Scripts](#alternative)
 	* [The Manifest Table](#manifest)
 	* [Examples](#examples)
@@ -87,8 +88,8 @@ The OMOP CDM stores verbatim data from the source across various clinical domain
 
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
-*	**Preferred Approach**: All sites are strongly encouraged to use the OMOP Exporter found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
-*	Alternative Approach: Alternatively, sites may run the phenotype and extract SQL independent of the OMOPExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
+*	**Preferred Approach**: All sites are strongly encouraged to use the OMOP or Python Exporters found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
+*	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the OMOPExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
 **Important Notes**
 
@@ -100,29 +101,40 @@ PERSON_ID must remain consistently associated with the same patient over time an
 
 If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PERSON_ID  is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.  
 
-### Preferred Approach: OMOP Exporter <a name="preferred"></a>
+### Preferred Approach 1: R Exporter <a name="preferred1"></a>
 
-Please attempt to run the OMOP Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the OMOPExporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
+Please attempt to run the R Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the R Exporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
 
-The OMOP Exporter will: 
-1. Run the phenotype script.
+The R Exporter will: 
+1. Run phenotype script.
 2. Run extract script, one at a time. 
 3. Extract results to individual files using our directory structure, naming conventions, file format. 
-4. Zip extract.
-5. (Coming soon) SFTP extract to N3C. (Connection information will be provided by NCATS.)
+4. Zip extract. 
 
-**Running the R OMOP Exporter**
-1. In this GitHub repository, we have prepared a R library to: 1) run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.) and  2) generate the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables. The benefit of this approach is that you do not have to translate the SQL for your local dialect of SQL. A function called [SqlRender](https://cran.r-project.org/web/packages/SqlRender/index.html) will do this for you.
-2. To install the library, you can navigate to the [README.md](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/blob/master/Exporters/OMOPExporter/README.MD) instructions.
-3. Note: you will need to adjust the SQL for the MANIFEST table to fit your site. This will require modifying the SQL statement before you `Build` the R library. (See “The Manifest Table” section below for details.) The extract scripts will generate one at a time, dumping the output of each statement to individual pipe-delimited (“|”) CSV files. A sample of the expected format can be found at the end of this document.
-    *   The first row should contain the names of the column headers. 
-    *   All data, regardless of data type, should be enclosed in double quotes.
-    *   The naming convention for each extract file should be: {table name}.csv. (Ex: OBSERVATION_PERIOD.csv.) The exceptions are the MANIFEST table and the DATA_COUNTS table, which should use those table names in the file name.
-    *   **Note:** We suggest scripting this step so that these extracts run automatically, to lessen the manual effort at your site. We have provided a Python script in the extract code folder that you can use for this purpose, but also feel free to use whatever local tools work best for you.
-4. Once all extracts are complete, there will be a function in the R library to zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: TUFTS_OMOP_20200504.zip).
-5. You may use the OhdsiSharing function to SFTP the zip file to the destination server. Connection information will be provided by NCATS.
+At this time, the R exporter does not automatically SFTP your output to NCATS--you will need to manually transmit the data. We hope to change this in an upcoming version. Regardless, connection information will be provided by NCATS.
 
+Preparing to run the R Exporter. 
+1. If not already installed, please download and install the latest version of R and/or RStudio.
+2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
+3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+4. In this GitHub repository, navigate to the Exporters folder and download or copy the OMOPExporter. Please review the OMOPExporter readme for further instructions.
 
+### Preferred Approach 2: Python Exporter <a name="preferred2"></a>
+
+Please attempt to run the Python Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the Python Exporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
+
+The Python Exporter will: 
+1. Run phenotype script.
+2. Run extract script, one at a time. 
+3. Extract results to individual files using our directory structure, naming conventions, file format. 
+4. Zip extract. 
+5. SFTP extract to N3C. (Connection information will be provided by NCATS.)
+
+Preparing to run the Python Exporter. 
+1. If not already installed, please download and install the latest version of Python (3.0 or higher).
+2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
+3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+4. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
