@@ -55,26 +55,28 @@ Before running these scripts and transmitting data, ensure that the following st
 
 In order for our scripts to run properly, the person running them will need enough access to your CDM database to issue a CREATE TABLE statement (e.g. read/write permissions to a schema in the same cluster you store your CDM). *Note: This can be done in scratch schema parallel to your CDM schema.* If this is not possible at your site, please put in a GitHub Issue, and we will assist.
 
-**_1. Load non-LOINC-coded COVID-related labs, if not already doing so._**
+**1. _Load non-LOINC-coded COVID-related labs, if not already doing so._**
 
 In order to provide the richest data to N3C, we highly recommend loading at least a subset of non-LOINC-coded labs into your MEASUREMENT table, if you are not already. Where possible, these codes should be translated from SOURCE_CONCEPTS into STANDARD_CONCEPTs. If you are not able to load _all_ non-LOINC-coded labs, the minimum set to load are non-LOINC-coded COVID-related tests. 
 
-**_2. Load COVID-related labs with qualitative results, if not already doing so._**
+**2. _Load COVID-related labs with qualitative results, if not already doing so._**
 
-We also highly recommend loading at least a subset of labs with qualitative results into your MEASUREMENT table, if you are not already. If you are not able to load _all _labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). Note that the phenotype utilizes VALUE_AS_CONCEPT fields to ascertain lab-confirmed diagnoses of COVID-19. For assistance loading data, consult the OHDSI community coding guidance issued here: [https://github.com/OHDSI/Covid-19/wiki/Release](https://github.com/OHDSI/Covid-19/wiki/Release). You may also reach out to the OHDSI EHR Working Group, who meet on Fridays at 10AM EST (Check: [https://forums.ohdsi.org/t/ehr-data-to-omop-cdm-work-group/5222/](The EHR Data to OMOP CDM Workgroup OHDSI Forum Thread) to know when the next meeting will occur), for additional guidance for newly released coding.
+We also highly recommend loading at least a subset of labs with qualitative results into your MEASUREMENT table, if you are not already. If you are not able to load _all_ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). Note that the phenotype utilizes VALUE_AS_CONCEPT fields to ascertain lab-confirmed diagnoses of COVID-19. For assistance loading data, consult the OHDSI community coding guidance issued here: [https://github.com/OHDSI/Covid-19/wiki/Release](https://github.com/OHDSI/Covid-19/wiki/Release). You may also reach out to the OHDSI EHR Working Group, who meet on Fridays at 10AM EST (Check: [The EHR Data to OMOP CDM Workgroup OHDSI Forum Thread](https://forums.ohdsi.org/t/ehr-data-to-omop-cdm-work-group/5222/) to know when the next meeting will occur), for additional guidance for newly released coding.
 
-**_3. Load the LOCATION  table, if not already doing so._**
+**3. _Load the LOCATION  table, if not already doing so._**
 
 N3C is designed to accept a HIPAA limited dataset, which can include 5-digit ZIPs, city, or state. If you are not already loading patient ZIPs (and/or city/state) into LOCATION table, we recommend at least loading the most current ZIP (and/or city/state) for patients in the data mart (not worrying about the history).
 
 **4. _Refresh the N3C subset of your CDM 2-3 times per week._**
 
-Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. Your ETL team should utilize ATHENA to understand when new OMOP vocabulary mappings will be released. At a minimum, vocabularies should be updated at least once a month. While you may choose to update your CDM at a more frequent rate (such as nightly), it is okay to update the vocabularies on a less frequent basis. It is unlikely that the OMOP vocabulary will be updated more frequently than every other week. It is at the site's discretion on what the cadence. Failure to update OMOP vocabularies may result in missing concepts and underreporting of case counts.
+Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. Your ETL team should utilize ATHENA to understand when new OMOP vocabulary mappings will be released. At a minimum, vocabularies should be updated at least once a month. 
+
+While you may choose to update your CDM at a more frequent rate (such as nightly), it is okay to update the vocabularies on a less frequent basis. It is unlikely that the OMOP vocabulary will be updated more frequently than every other week. It is at the site's discretion on what the cadence. Failure to update OMOP vocabularies may result in missing concepts and underreporting of case counts.
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
 
-**5.__Ensure you have populated the minimum necessary tables for the OMOP CDM.__**
-As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm531.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_exposure), [PROCEDURE-OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm531.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm531.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_era), and [DOSE_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#dose_era) tables.  
+**5. _Ensure you have populated the minimum necessary tables for the OMOP CDM._**
+As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm531.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_exposure), [PROCEDURE-OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm531.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm531.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_era), [DOSE_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#dose_era), and [DEATH](https://ohdsi.github.io/CommonDataModel/cdm531.html#death) tables.  
 
 If you are missing a table, we need you to create an empty shell table. Otherwise, the ingestion process will break.
 
@@ -88,8 +90,10 @@ The OMOP CDM stores verbatim data from the source across various clinical domain
 
 The following is the process for submitting data to N3C. Sites may choose from two approaches: 
 
-*	**Preferred Approach**: All sites are strongly encouraged to use the OMOP or Python Exporters found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
+*	**Preferred Approach**: All sites are strongly encouraged to use the OMOP (R) or Python Exporters found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the OMOPExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
+
+If you are interested in using the R or Python Exporter but have questions, please submit a GitHub Issue or ask us during our twice weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We'd be happy to help you out.
 
 **Important Notes**
 
@@ -138,6 +142,8 @@ Preparing to run the Python Exporter.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
+Before running the SQL scripts, please closely review the following documentation. It is important for all sites using the raw SQL to closely review and follow structure and formatting requirements outlined here. If you have any questions, please submit a GitHub Issue. 
+
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
@@ -146,9 +152,9 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
 4. Before you run the extract script, you will need to make the following adjustments: 
-	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
+	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) This includes adding your site name, contact information, CDM information, etc. 
 	* Replace @cdmDatabaseSchema and @resultsDatabaseSchema with your local schema details. 
-5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.A sample of the expected format can be found at the end of this document.
+5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process. A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
     *   All data, regardless of data type, should be enclosed in double quotes.
     *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
@@ -163,6 +169,8 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 ### The Manifest Table <a name="manifest"></a>
 
 With each data payload, we need a table containing information about the sending site, as well as some metadata about the extract. The table below defines the fields we are requesting that each site provide.
+
+Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
 
 <table>
@@ -300,7 +308,6 @@ With each data payload, we need a table containing information about the sending
 </table>
 
 
-Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
 ### Examples <a name="examples"></a>
 **Example of Required Directory Structure**
@@ -312,7 +319,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 **_Sub-Directory_**
 
-![Screenshot of Example Sub-Directory](https://imgur.com/ubrdNwA.png)
+![Screenshot of Example Sub-Directory](https://imgur.com/yCegGx5.png)
 
 
 **Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
