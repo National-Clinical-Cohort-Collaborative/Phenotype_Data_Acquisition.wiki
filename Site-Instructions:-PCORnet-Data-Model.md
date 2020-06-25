@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: PCORnet Data Model**
 
-Last updated 6/22/2020
+Last updated 6/24/2020
 
 The following documentation is intended for sites that plan to use the PCORnet common data model (v 5.1) (CDM) to transmit covid patient data to N3C.
 
@@ -79,7 +79,7 @@ The following is the process for submitting data to N3C. Sites may choose from t
 *	**Preferred Approach**: All sites are strongly encouraged to use the Python or R Exporter found in the Exporters folder. (The R Exporter is called the "OMOPExporter", but don't worry, you can use it with other data models.) This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-_If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
+_If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue or ask us during our twice weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We are happy to help get you set up._
 
 **_Important Notes_** 
 
@@ -131,6 +131,8 @@ Preparing to run the R Exporter.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
+Before running the SQL scripts, please closely review the following documentation. It is important for all sites using the raw SQL to closely review and follow structure and formatting requirements outlined here. If you have any questions, please submit a GitHub Issue.
+
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the PCORnet phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_pcornet_oracle.sql”)
@@ -139,7 +141,7 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
 4. Before you run the extract script, you will need to make the following adjustments: 
-	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
+	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) This includes adding your site name, contact information, CDM information, etc. 
 	* Replace @cdmDatabaseSchema and @resultsDatabaseSchema with your local schema details. 
 5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
@@ -158,6 +160,8 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 ### The Manifest Table <a name="manifest"></a>
 
 With each data payload, we need a table containing information about the sending site, as well as some metadata about the extract. The table below defines the fields we are requesting that each site provide.
+
+Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically.
 
 
 <table>
@@ -294,7 +298,6 @@ With each data payload, we need a table containing information about the sending
 </table>
 
 
-Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically.
  
 
 ### Examples <a name="examples"></a>
