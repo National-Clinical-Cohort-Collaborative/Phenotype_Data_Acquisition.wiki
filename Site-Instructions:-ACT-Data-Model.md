@@ -329,7 +329,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 ![Screenshot of Example Sub-Directory](https://imgur.com/LIwkcHI.png)
 
 
-**Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
+**Example of Required File Format for Submission: OBSERVATION_FACT table, 4 rows of data**
 
 ```
 "ENCOUNTER_NUM"|"PATIENT_NUM"|"CONCEPT_CD"|"PROVIDER_ID"|"START_DATE"|"END_DATE"|"MODIFIER_CD"|"INSTANCE_NUM"|"VALTYPE_CD"|"LOCATION_CD"|"TVAL_CHAR"|"NVAL_NUM"|"VALUEFLAG_CD"|"UNITS_CD"|"UPDATE_DATE"|"DOWNLOAD_DATE"|"IMPORT_DATE"|"SOURCESYSTEM_CD"|"UPLOAD_ID"
