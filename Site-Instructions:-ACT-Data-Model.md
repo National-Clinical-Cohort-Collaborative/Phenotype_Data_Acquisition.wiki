@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: ACT Data Model**
 
-Last updated 6/22/2020
+Last updated 6/26/2020
 
 The following documentation is intended for sites that plan to use the ACT Ontology Version 2.0.1 (CDM) to transmit covid patient data to N3C.
 
@@ -81,7 +81,7 @@ The following is the process for submitting data to N3C. Sites may choose from t
 *	**Preferred Approach**: All sites are strongly encouraged to use the Python or R Exporter found in the Exporters folder. (The R Exporter is called the "OMOPExporter", but don't worry, you can use it with other data models.) This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-_If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue. We are happy to help get you set up._
+_If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue or ask us during our twice weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We are happy to help get you set up._
 
 **_Important Notes_**
 
@@ -110,7 +110,7 @@ If you open your extract SQL (see step #3 below), you will see the N3C_VOCAB_MAP
 
 Sites need to confirm that the values in “local_prefix” match with what is being used in the CONCEPT_CD for your facts in OBSERVATION_FACT. If you are using the default prefixes from ACT, no changes are required. If you are using any local prefixes, they must be included in this table or the facts for that domain will not be selected correctly. 
 
-Preparing to run the Python Exporter. 
+**Preparing to run the Python Exporter.**
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
@@ -134,13 +134,15 @@ If you open your extract SQL (see step #3 below), you will see the N3C_VOCAB_MAP
 
 Sites need to confirm that the values in “local_prefix” match with what is being used in the CONCEPT_CD for your facts in OBSERVATION_FACT. If you are using the default prefixes from ACT, no changes are required. If you are using any local prefixes, they must be included in this table or the facts for that domain will not be selected correctly.
 
-Preparing to run the R Exporter. 
+**Preparing to run the R Exporter.** 
 1. If not already installed, please download and install the latest version of R and/or RStudio.
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
 3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
 4. In this GitHub repository, navigate to the Exporters folder and download or copy the OMOPExporter. Please review the OMOPExporter readme for further instructions.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
+
+Before running the SQL scripts, please closely review the following documentation. It is important for all sites using the raw SQL to closely review and follow structure and formatting requirements outlined here. If you have any questions, please submit a GitHub Issue.
 
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
@@ -150,14 +152,14 @@ If you open your extract SQL (see step #3 below), you will see the N3C_VOCAB_MAP
 
 Sites need to confirm that the values in “local_prefix” match with what is being used in the CONCEPT_CD for your facts in OBSERVATION_FACT. If you are using the default prefixes from ACT, no changes are required. If you are using any local prefixes, they must be included in this table or the facts for that domain will not be selected correctly. 
 
-Steps to run the SQL scripts: 
+**Steps to run the SQL scripts:** 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
     *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
 2. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
 3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
 4. Before you run the extract script, you will need to make the following adjustments: 
-	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.)
+	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) This includes adding your site name, contact information, CDM information, etc. 
 	* Replace @cdmDatabaseSchema and @resultsDatabaseSchema with your local schema details. 
 5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process.A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
@@ -167,7 +169,7 @@ Steps to run the SQL scripts:
 6. Create directory structure as follows: 
 	*	Name directory as follows: SITE_CDM_yyyymmdd (Ex: UNC_ACT_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
-7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
+7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. The following extracts should be exported to the root level: DATA_COUNTS, MANIFEST, ACT_STANDARD2LOCAL_CODE_MAP, N3C_VOCAB_MAP, and EXTRACT_VALIDATION. All other extracted tables should be placed within a subdirectory called "DATAFILES."
 8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: SITE_CDM_yyyymmdd.zip (Ex: UNC_ACT_20200504.zip).
 9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
@@ -175,6 +177,8 @@ Steps to run the SQL scripts:
 ### The Manifest Table <a name="manifest"></a>
 
 With each data payload, we need a table containing information about the sending site, as well as some metadata about the extract. The table below defines the fields we are requesting that each site provide.
+
+Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
 
 <table>
@@ -310,8 +314,6 @@ With each data payload, we need a table containing information about the sending
   </tr>
 </table>
 
-Please edit the SQL in the extract script to fill in the necessary data for your site before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
-
 
 ### Examples <a name="examples"></a>
 
@@ -319,7 +321,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 **_Parent Directory_**
 
-![Screenshot of Example Parent Directory](https://imgur.com/WCyATXx.png)
+![Screenshot of Example Parent Directory](https://imgur.com/XrXcPfK.png)
 
 
 **_Sub-Directory_**
