@@ -90,8 +90,8 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 
 *   Patient must _not_ be in the “lab-confirmed positive” or “lab-confirmed negative” categories and must have one or more of the following:
     *   One or more of the “strong positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED)
-    *   **OR **Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
-    *   **OR **One or more of the HCPCS/CPT codes in the HCPCS/CPT table below, without an accompanying result record (may be waiting on result return) 
+    *   **OR** Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
+    *   **OR** One or more of the HCPCS/CPT codes in the HCPCS/CPT table below, without an accompanying result record (may be waiting on result return) 
 
 **To identify “possible positive” cases:**
 
@@ -685,13 +685,32 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
   </tr>
 </table>
 
-
 *****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
 
 **New LOINCs added in this phenotype version
 
-**Diagnosis Codes**
+**OMOP-only Lab Codes**
 
+<table>
+  <tr>
+   <td><strong>OMOP Code</strong>
+   </td>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Provenance</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>756055
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)
+   </td>
+   <td><a href="athena.ohdsi.org">athena.ohdsi.org</a>
+   </td>
+  </tr>
+</table>
+
+**Diagnosis Codes**
 
 <table>
   <tr>
