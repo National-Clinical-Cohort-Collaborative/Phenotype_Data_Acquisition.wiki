@@ -57,7 +57,15 @@ Conversion notes:
 
 
 
-*   Patient was assigned code Z11.59 (viral screening code; used per [CDC guidance](https://www.cdc.gov/nchs/data/icd/COVID-19-guidelines-final.pdf) to indicate asymptomatic covid screening) on or after 4/1/2020, and does NOT also have a record of a positive covid test or a “strong positive” diagnosis code.
+*   Patient was assigned code Z11.59 (viral screening code; used per [CDC guidance](https://www.cdc.gov/nchs/data/icd/COVID-19-guidelines-final.pdf) to indicate asymptomatic covid screening) on or after 4/1/2020
+
+    **AND**
+
+*   Patient has a at least one covid test, regardless of result 
+
+    **AND**
+
+*   Patient does **NOT** also have a record of a _positive_ covid test **OR** a “strong positive” diagnosis code.
 
 **Major changes from version 1.X:**
 
