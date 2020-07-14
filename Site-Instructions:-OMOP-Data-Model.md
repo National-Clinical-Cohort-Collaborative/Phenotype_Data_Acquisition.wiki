@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: OMOP Data Model**
 
-Last updated 6/23/2020
+Last updated 7/14/2020
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit covid patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
@@ -120,8 +120,9 @@ At this time, the R exporter does not automatically SFTP your output to NCATS--y
 Preparing to run the R Exporter. 
 1. If not already installed, please download and install the latest version of R and/or RStudio.
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
-3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
-4. In this GitHub repository, navigate to the Exporters folder and download or copy the OMOPExporter. Please review the OMOPExporter readme for further instructions.
+3. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
+4. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+5. In this GitHub repository, navigate to the Exporters folder and download or copy the OMOPExporter. Please review the OMOPExporter readme for further instructions.
 
 ### Preferred Approach 2: Python Exporter <a name="preferred2"></a>
 
@@ -137,8 +138,9 @@ The Python Exporter will:
 Preparing to run the Python Exporter. 
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
-3. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
-4. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+3. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
+4. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
@@ -148,23 +150,24 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
     *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
-2. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
-3. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+2. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
+3. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
+4. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
-4. Before you run the extract script, you will need to make the following adjustments: 
+5. Before you run the extract script, you will need to make the following adjustments: 
 	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) This includes adding your site name, contact information, CDM information, etc. 
 	* Replace @cdmDatabaseSchema and @resultsDatabaseSchema with your local schema details. 
-5. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process. A sample of the expected format can be found at the end of this document.
+6. Review the following formatting requirements for the extract. It is imperative that the extract follows these specifications **exactly** to support the harmonization process. A sample of the expected format can be found at the end of this document.
     *   The first row should contain the names of the column headers. 
     *   All data, regardless of data type, should be enclosed in double quotes.
     *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
     *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for condition_occurrence should be  CONDITION_OCCURRENCE.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
-6. Create directory structure as follows: 
+7. Create directory structure as follows: 
 	*	Name directory as follows: site_cdm_yyyymmdd (Ex: UNC_OMOP_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
-7. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
-8.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: UNC_OMOP_20200504.zip).
-9. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
+8. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
+9.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_cdm_yyyymmdd.zip (Ex: UNC_OMOP_20200504.zip).
+10. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
 ### The Manifest Table <a name="manifest"></a>
 
