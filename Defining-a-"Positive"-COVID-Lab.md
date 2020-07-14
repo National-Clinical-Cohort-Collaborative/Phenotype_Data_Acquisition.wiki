@@ -23,7 +23,7 @@ Conversion notes:
 
 **Defining Positive Labs**
 
-As of phenotype 2.0, we are requiring sites to take one extra (one-time) step before running the phenotype code: define the different ways that a “positive” COVID lab test appears in your site’s data. COVID lab results are generally string/qualitative results, like “Positive,” “Detected,” etc.--but this is not necessarily consistent across sites. For this reason, we need your help to make this part of the code work for your data specifically.
+As of phenotype 2.0, we are requiring sites to take one extra step before running the phenotype code: define the different ways that a “positive” COVID lab test appears in your site’s data. COVID lab results are generally string/qualitative results, like “Positive,” “Detected,” etc.--but this is not necessarily consistent across sites. For this reason, we need your help to make this part of the code work for your data specifically.
 
 _This only applies to COVID labs;_ there is no requirement to map ALL of your string/qualitative labs in this way. 
 
@@ -43,7 +43,7 @@ covid_pos_list as (SELECT 'POSITIVE' as word FROM DUAL UNION SELECT 'DETECTED' a
 The general idea is that you either need to keep, replace, or add to the list of terms in this code block to reflect the variations that your site uses for a positive test. Above, we are looking for either “POSITIVE” or “DETECTED.” 
 
 
-If you are already mapping your COVID lab results to the controlled vocabulary in RESULT_QUAL, you’re good to go. If the only place that your qualitative lab results are stored is in the RAW_LAB_RESULT column, or if you’re not bringing in qualitative labs at all, please stop by [office hours](https://covid.cd2h.org/N3C_calendar).
+If you are already mapping your COVID lab results to the controlled vocabulary in RESULT_QUAL, you will most likely be able to run this without changing it. (It is probably still worth making sure that you do not have other variations of "positive" in your COVID lab data, just to be safe.) If the only place that your qualitative lab results are stored is in the RAW_LAB_RESULT column, or if you’re not bringing in qualitative labs at all, please stop by [office hours](https://covid.cd2h.org/N3C_calendar).
 
 **_OMOP Sites:_**
 
