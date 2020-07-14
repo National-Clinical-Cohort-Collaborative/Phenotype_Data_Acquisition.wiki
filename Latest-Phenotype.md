@@ -1,9 +1,9 @@
-<!-----
-Copy and paste the converted output.
+<!-- Copy and paste the converted output. -->
 
+<!-----
 NEW: Check the "Suppress top comment" option to remove this info from the output.
 
-Conversion time: 4.88 seconds.
+Conversion time: 4.231 seconds.
 
 
 Using this Markdown file:
@@ -15,14 +15,14 @@ Using this Markdown file:
 
 Conversion notes:
 
-* Docs to Markdown version 1.0β25
-* Fri Jun 05 2020 13:24:47 GMT-0700 (PDT)
+* Docs to Markdown version 1.0β28
+* Thu Jul 02 2020 10:56:55 GMT-0700 (PDT)
 * Source doc: CovidPhenotype_MarkdownVersion
 * Tables are currently converted to HTML tables.
 ----->
 
 
-**Covid-19 Phenotype Documentation, Version 1.6 (Last updated 6/5/2020)**
+**Covid-19 Phenotype Documentation, Version 2.0 (Last updated 7/2/2020)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
 
@@ -30,20 +30,9 @@ Conversion notes:
 
 **Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
 
-## Contents
-* [Phenotype Inclusion Criteria](#inclusion)
-* [Phenotype Categories for Downstream Analytics and Data Quality Checking](#categories)
-* [Code Lists](#code_lists)
-	* [Labs](#labs)
-	* [Diagnosis Codes](#diagnosis)
-	* [HCPCS/CPT Codes](#hcpcs_cpt)
-	* [SNOMED Codes](#snomed)
-	* [OMOP-only Codes](#omop)
-* [Change Log](#change_log)
+**#########################################**
 
----
-
-## Phenotype Inclusion Criteria: <a name="inclusion"></a>
+**Phenotype Inclusion Criteria:**
 
 
 
@@ -62,11 +51,32 @@ Conversion notes:
 
         **OR**
 
-    *   **TWO** or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_.
+    *   **TWO** or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_, on or prior to 5/1/2020
+
+**Phenotype Exclusion Criteria:**
 
 
 
-## Phenotype Categories for Downstream Analytics and Data Quality Checking: <a name="categories"></a>
+*   Patient was assigned code Z11.59 (viral screening code; used per [CDC guidance](https://www.cdc.gov/nchs/data/icd/COVID-19-guidelines-final.pdf) to indicate asymptomatic covid screening) on or after 4/1/2020
+
+    **AND**
+
+*   Patient has a at least one covid test, regardless of result 
+
+    **AND**
+
+*   Patient does **NOT** also have a record of a _positive_ covid test **OR** a “strong positive” diagnosis code.
+
+**Major changes from version 1.X:**
+
+
+
+*   Now only looking for weak diagnosis codes prior to May 1, 2020, as opposed to the present date.
+*   Now excluding asymptomatic patients who were tested _unless_ they end up testing positive, or if they are assigned a strong diagnosis code (suggesting covid infection at some point).
+
+**#########################################**
+
+**Phenotype Categories for Downstream Analytics and Data Quality Checking:**
 
 **To identify “lab-confirmed positive cases”:**
 
@@ -88,8 +98,8 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 
 *   Patient must _not_ be in the “lab-confirmed positive” or “lab-confirmed negative” categories and must have one or more of the following:
     *   One or more of the “strong positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED)
-    *   **OR **Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
-    *   **OR **One or more of the HCPCS/CPT codes in the HCPCS/CPT table below, without an accompanying result record (may be waiting on result return) 
+    *   **OR** Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
+    *   **OR** One or more of the HCPCS/CPT codes in the HCPCS/CPT table below, without an accompanying result record (may be waiting on result return) 
 
 **To identify “possible positive” cases:**
 
@@ -99,9 +109,9 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 
 **A patient should only be in one category at any given point in time but may move between categories. (E.g., a patient could be a “suspected positive” on Monday when their test is sent out and move to “lab-confirmed positive” by Friday when their test result comes back.)**
 
-## Code Lists <a name="code_lists"></a>
+**#########################################**
 
-### Labs <a name="labs"></a>
+**Labs**
 
 
 <table>
@@ -642,7 +652,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95406-5**
+   <td>95406-5
    </td>
    <td>SARS-CoV-2 RNA, nose
    </td>
@@ -650,7 +660,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95409-9**
+   <td>95409-9
    </td>
    <td>SARS-CoV-2 N gene, nose
    </td>
@@ -658,7 +668,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95410-7**
+   <td>95410-7
    </td>
    <td>SARS-CoV-2 neutralizing antibody, serum
    </td>
@@ -666,7 +676,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95411-5**
+   <td>95411-5
    </td>
    <td>SARS-CoV-2 neutralizing antibody, serum
    </td>
@@ -674,7 +684,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>NULL &dagger;
+   <td>NULL*
    </td>
    <td>Upper(Name) LIKE ‘%COVID-19%’
    </td>
@@ -683,13 +693,32 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
   </tr>
 </table>
 
-
-&dagger; For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
+*****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
 
 **New LOINCs added in this phenotype version
 
-### Diagnosis Codes <a name="diagnosis"></a>
+**OMOP-only Lab Codes**
 
+<table>
+  <tr>
+   <td><strong>OMOP Code</strong>
+   </td>
+   <td><strong>Name</strong>
+   </td>
+   <td><strong>Provenance</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>756055
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)
+   </td>
+   <td><a href="athena.ohdsi.org">athena.ohdsi.org</a>
+   </td>
+  </tr>
+</table>
+
+**Diagnosis Codes**
 
 <table>
   <tr>
@@ -733,11 +762,23 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
    <td>2019-nCoV acute respiratory disease
    </td>
-   <td>PCORnet slide deck; <a href="https://www.who.int/classifications/icd/covid19/en/">WHO</a>
+   <td>PCORnet slide deck; <a href="https://www.who.int/classifications/icd/covid19/en/">https://www.who.int/classifications/icd/covid19/en/</a>
    </td>
    <td>Strong positive
    </td>
    <td>Code effective as of 4/1/2020
+   </td>
+  </tr>
+  <tr>
+   <td>Z11.59
+   </td>
+   <td>Screening for viral diseases
+   </td>
+   <td>CDC coding guidance 4/1/2020
+   </td>
+   <td>Asymptomatic
+   </td>
+   <td>Code effective for this purpose as of 4/1/2020 (used to code screenings for other viruses as well, so not extremely specific.)
    </td>
   </tr>
   <tr>
@@ -947,7 +988,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-### HCPCS/CPT Codes <a name="hcpcs_cpt"></a>
+**HCPCS/CPT Codes**
 
 
 <table>
@@ -1024,7 +1065,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-### SNOMED codes <a name="snomed"></a>
+**SNOMED codes**
 
 
 <table>
@@ -1321,7 +1362,7 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-### OMOP-only codes (“emergency codes” used as placeholders; only applies to OMOP) <a name="omop"></a>
+**OMOP-only codes (“emergency codes” used as placeholders; only applies to OMOP)**
 
 
 <table>
@@ -1408,8 +1449,10 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-## Changelog (from previous version): <a name="change_log"></a>
+**Changelog (from previous version):**
 
 
 
-*   Several new LOINC codes added (see ** items). Coders, please add to phenotype code.
+*   Major version change
+*   Exclusion criteria added
+*   End date for weak diagnosis search added (5/1/2020)
