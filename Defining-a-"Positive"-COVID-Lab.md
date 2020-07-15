@@ -67,4 +67,39 @@ If you need assistance mapping your local COVID tests into the LOINC vocabulary,
 
 **_ACT Sites:_**
 
-[Details coming soon]
+The ACT scripts assume that the ACT_COVID ontology (https://github.com/shyamvis/ACT-COVID-Ontology/tree/master/ontology) has been implemented and all qualitative values have been mapped per ACT guidelines. In the phenotype script, look for the code block following the comment --MAPPING POSITIVE LAB VALUES. Below is an example:
+
+````
+--MAPPING POSITIVE LAB VALUES
+--patients with positive covid lab test
+--Option #1
+covid_lab_pos as
+(SELECT 
+    distinct OBSERVATION_FACT.PATIENT_NUM
+    FROM @cdmDatabaseSchema.OBSERVATION_FACT 
+    	WHERE OBSERVATION_FACT.START_DATE >= CAST('01-JAN-2020' as TIMESTAMP) AND  
+	(OBSERVATION_FACT.CONCEPT_CD like 'LOINC:% POSITIVE'
+		OR OBSERVATION_FACT.CONCEPT_CD = 'UMLS:C1335447' 
+		OR OBSERVATION_FACT.CONCEPT_CD = 'ACT|LOCAL|LAB:ANY POSITIVE ANTIBODY TEST')
+ ),
+--Option #2 if you have not mapped to the ACT COVID Ontology
+--Search TVAL_CHAR for your COVID labs for strings that mean Positive. YOu may need to increase the list in the 
+--WHERE clause below
+--covid_lab_pos as
+--(SELECT 
+--    DISTINCT OBSERVATION_FACT.PATIENT_NUM
+--    FROM @cdmDatabaseSchema.OBSERVATION_FACT 
+--	 JOIN COVID_LOINC ON LOINC = OBSERVATION_FACT.CONCEPT_CD
+--       WHERE (UPPER(OBSERVATION_FACT.TVAL_CHAR) like 'POSITIVE' OR UPPER(OBSERVATION_FACT.TVAL_CHAR) LIKE 'DETECT%')
+--        AND OBSERVATION_FACT.START_DATE >= CAST('01-JAN-2020' as TIMESTAMP) 
+--),
+
+````
+
+Above, Option #1 the query is looking for any CONCEPT_CDs that match a LOINC positive value or a derived positive antigen test (UMLS:C1335447) or derived positive antibody test (ACT|LOCAL|LAB:ANY POSITIVE ANTIBODY TEST) for labs that your site do not yet have definitive LOINC coding. 
+
+If you have not yet mapped to the ACT specification you can comment out option #1 and uncomment option #2. Option #2 will search concepts with LOINC values from the COVID_LOINC list (specified at the beginning of the script) AND TVAL_CHAR strings that match the list in the WHERE clause. In the default code it will look for the strings 'POSITIVE' and 'DETECT%'. If your site has other strings you will have to add to them to the where clause. 
+
+For more information on how to map COVID labs to the ACT Ontology see https://github.com/shyamvis/ACT-COVID-Ontology/blob/master/ontology/ExampleStepsForMappingLabs.md
+
+If you require assistance in determining the best way to map your qualitative lab results please stop by [office hours](https://covid.cd2h.org/N3C_calendar).
