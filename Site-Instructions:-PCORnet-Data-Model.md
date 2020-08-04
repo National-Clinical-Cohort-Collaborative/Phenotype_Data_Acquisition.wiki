@@ -66,9 +66,9 @@ We also highly recommend loading at least a subset of labs with qualitative resu
 
 N3C is designed to accept a HIPAA limited dataset, which can include 5-digit ZIPs, city, or state. If you are not already loading patient ZIPs (and/or city/state) into LDS_ADDRESS_HISTORY, we recommend at least loading the most current ZIP (and/or city/state) for patients in the datamart (not worrying about the history).
 
-**4. _Refresh the N3C subset of your CDM 2-3 times per week._**
+**4. _Refresh the N3C subset of your CDM weekly._**
 
-Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. If your site is participating in PCORnet’s COVID-specific datamart initiative (and are frequently refreshing that subset), it will work just fine to run N3C scripts in that environment.
+Ideally, sites will transmit data to N3C once per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. If your site is participating in PCORnet’s COVID-specific datamart initiative (and are frequently refreshing that subset), it will work just fine to run N3C scripts in that environment.
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
 
