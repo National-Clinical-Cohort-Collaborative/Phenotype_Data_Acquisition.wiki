@@ -63,9 +63,9 @@ We also highly recommend making at least a subset of labs with qualitative resul
 
 N3C is designed to accept a HIPAA limited dataset, which can include actual (not shifted) dates and 5-digit ZIPs, city, or state. If you are shifting your dates or are not already making patient ZIPs (and/or city/state) available to TriNetX, we recommend loading actual dates and providing at least the most current ZIP (and/or city/state) for your patients (not worrying about the history).
 
-**4. _Refresh the N3C subset of your data 2-3 times per week._**
+**4. _Refresh the N3C subset of your data weekly._**
 
-Ideally, sites will transmit data to N3C 2-3 times per week. It is not necessary to refresh the entirety of your data that often, if you are able to limit the refresh to the N3C subset. 
+Ideally, sites will transmit data to N3C once per week. It is not necessary to refresh the entirety of your data that often, if you are able to limit the refresh to the N3C subset. 
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
 ## Data Submission Process Overview <a name="data_submission"></a>
