@@ -3,7 +3,7 @@
 <!-----
 NEW: Check the "Suppress top comment" option to remove this info from the output.
 
-Conversion time: 4.231 seconds.
+Conversion time: 4.035 seconds.
 
 
 Using this Markdown file:
@@ -15,14 +15,14 @@ Using this Markdown file:
 
 Conversion notes:
 
-* Docs to Markdown version 1.0β28
-* Thu Jul 02 2020 10:56:55 GMT-0700 (PDT)
+* Docs to Markdown version 1.0β29
+* Tue Aug 04 2020 08:07:07 GMT-0700 (PDT)
 * Source doc: CovidPhenotype_MarkdownVersion
 * Tables are currently converted to HTML tables.
 ----->
 
 
-**Covid-19 Phenotype Documentation, Version 2.0 (Last updated 7/2/2020)**
+**Covid-19 Phenotype Documentation, Version 2.1 (Last updated 8/4/2020)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
 
@@ -57,22 +57,7 @@ Conversion notes:
 
 
 
-*   Patient was assigned code Z11.59 (viral screening code; used per [CDC guidance](https://www.cdc.gov/nchs/data/icd/COVID-19-guidelines-final.pdf) to indicate asymptomatic covid screening) on or after 4/1/2020
-
-    **AND**
-
-*   Patient has a at least one covid test, regardless of result 
-
-    **AND**
-
-*   Patient does **NOT** also have a record of a _positive_ covid test **OR** a “strong positive” diagnosis code.
-
-**Major changes from version 1.X:**
-
-
-
-*   Now only looking for weak diagnosis codes prior to May 1, 2020, as opposed to the present date.
-*   Now excluding asymptomatic patients who were tested _unless_ they end up testing positive, or if they are assigned a strong diagnosis code (suggesting covid infection at some point).
+*   Patient was assigned code Z11.59 (viral screening code; used per [CDC guidance](https://www.cdc.gov/nchs/data/icd/COVID-19-guidelines-final.pdf) to indicate asymptomatic covid screening) on or after 4/1/2020, and does NOT also have a record of a positive covid test or a “strong positive” diagnosis code.
 
 **#########################################**
 
@@ -90,7 +75,7 @@ Conversion notes:
 
 *   Patient must have a clear negative result from one or more of the labs listed in the Labs table, below.
 
-_Note: _If patient has _both _a negative and a positive result within the timeframe of a single “run” of the phenotype, consider them a “lab-confirmed positive” case for the purpose of the phenotype, though both results will appear in the data for use in downstream analytics.
+_Note:_ If patient has _both _a negative and a positive result within the timeframe of a single “run” of the phenotype, consider them a “lab-confirmed positive” case for the purpose of the phenotype, though both results will appear in the data for use in downstream analytics.
 
 **To identify “suspected positive” cases:**
 
@@ -99,7 +84,6 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 *   Patient must _not_ be in the “lab-confirmed positive” or “lab-confirmed negative” categories and must have one or more of the following:
     *   One or more of the “strong positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED)
     *   **OR** Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
-    *   **OR** One or more of the HCPCS/CPT codes in the HCPCS/CPT table below, without an accompanying result record (may be waiting on result return) 
 
 **To identify “possible positive” cases:**
 
@@ -684,6 +668,70 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
+   <td>95416-4**
+   </td>
+   <td>SARS-CoV-2 IgM Ab, DBS
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95424-8**
+   </td>
+   <td>SARS-CoV-2 RNA, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95425-5**
+   </td>
+   <td>SARS-CoV-2 N gene, saliva
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95427-1**
+   </td>
+   <td>SARS-CoV-2 IgA Ab, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95428-9**
+   </td>
+   <td>SARS-CoV-2 IgM Ab, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95429-7**
+   </td>
+   <td>SARS-CoV-2 IgG Ab, serum or plasma
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95521-1**
+   </td>
+   <td>SARS-CoV-2 N gene, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95522-9**
+   </td>
+   <td>SARS-CoV-2 N gene, respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
    <td>NULL*
    </td>
    <td>Upper(Name) LIKE ‘%COVID-19%’
@@ -693,32 +741,13 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
   </tr>
 </table>
 
+
 *****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
 
 **New LOINCs added in this phenotype version
 
-**OMOP-only Lab Codes**
-
-<table>
-  <tr>
-   <td><strong>OMOP Code</strong>
-   </td>
-   <td><strong>Name</strong>
-   </td>
-   <td><strong>Provenance</strong>
-   </td>
-  </tr>
-  <tr>
-   <td>756055
-   </td>
-   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)
-   </td>
-   <td><a href="athena.ohdsi.org">athena.ohdsi.org</a>
-   </td>
-  </tr>
-</table>
-
 **Diagnosis Codes**
+
 
 <table>
   <tr>
@@ -983,83 +1012,6 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
    <td>Weak positive
    </td>
    <td>
-   </td>
-  </tr>
-</table>
-
-
-**HCPCS/CPT Codes**
-
-
-<table>
-  <tr>
-   <td><strong>HCPCS/CPT Code</strong>
-   </td>
-   <td><strong>CPT Name</strong>
-   </td>
-   <td><strong>Provenance</strong>
-   </td>
-   <td><strong>Notes</strong>
-   </td>
-  </tr>
-  <tr>
-   <td>U0001
-   </td>
-   <td>Coronavirus testing using the Centers for Disease Control and Prevention (CDC) 2019 Novel Coronavirus Real Time RT-PCR Diagnostic Test Panel
-   </td>
-   <td>PCORnet
-   </td>
-   <td>Effective date 2/4/2020
-   </td>
-  </tr>
-  <tr>
-   <td>U0002
-   </td>
-   <td>Validated non-CDC laboratory tests for SARS-CoV-2/2019-nCoV (COVID-19)
-   </td>
-   <td>PCORnet
-   </td>
-   <td>Effective date 2/4/2020
-   </td>
-  </tr>
-  <tr>
-   <td>87635
-   </td>
-   <td>Infectious agent detection by nucleic acid (DNA or RNA); severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) (Coronavirus disease [COVID-19]), amplified probe technique.
-   </td>
-   <td>PCORnet
-   </td>
-   <td>Effective date 3/13/2020
-   </td>
-  </tr>
-  <tr>
-   <td>86318
-   </td>
-   <td>Infectious agent antibody
-   </td>
-   <td>American Medical Association
-   </td>
-   <td>Effective date 4/10/2020
-   </td>
-  </tr>
-  <tr>
-   <td>86328
-   </td>
-   <td>IA NFCT AB SARSCOV2 COVID19
-   </td>
-   <td>American Medical Association
-   </td>
-   <td>Effective date 4/10/2020
-   </td>
-  </tr>
-  <tr>
-   <td>86769
-   </td>
-   <td>SARS-COV-2 COVID-19 ANTIBODY
-   </td>
-   <td>American Medical Association
-   </td>
-   <td>Effective date 4/10/2020
    </td>
   </tr>
 </table>
@@ -1453,6 +1405,5 @@ _Note: _If patient has _both _a negative and a positive result within the timefr
 
 
 
-*   Major version change
-*   Exclusion criteria added
-*   End date for weak diagnosis search added (5/1/2020)
+*   New LOINC codes added
+*   Procedures (CPT/HCPCS) table removed
