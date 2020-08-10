@@ -43,7 +43,7 @@ Conversion notes:
 
         **OR**
 
-    *   **ONE** or more of the HCPCS/CPT codes in the HCPCS/CPT table (below)
+    *   <s>**ONE** or more of the HCPCS/CPT codes in the HCPCS/CPT table (below)</s> -- _**REMOVED as of V2.1**_
 
         **OR**
 
