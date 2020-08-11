@@ -39,8 +39,7 @@ Conversion notes:
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
 *   Patient must have:
-    *   **ONE** or more of the lab tests in the Labs table (below), regardless of result
-
+    *   **ONE** or more of the lab tests in the Labs table (below)
         **OR**
 
     *   <s>**ONE** or more of the HCPCS/CPT codes in the HCPCS/CPT table (below)</s> -- _**REMOVED as of V2.1**_
