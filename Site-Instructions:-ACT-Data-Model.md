@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: ACT Data Model**
 
-Last updated 7/14/2020
+Last updated 8/28/2020
 
 The following documentation is intended for sites that plan to use the ACT Ontology Version 2.0.1 (CDM) to transmit covid patient data to N3C.
 
@@ -101,6 +101,8 @@ The Python Exporter will:
 1. Run phenotype script.
 2. Run extract script, one at a time. 
 3. Extract results to individual files using our directory structure, naming conventions, file format. 
+	
+	Note: The file "EXTRACT_VALIDATION" _should_ be empty. This means you do not have duplicate primary keys. If it is not empty, this means you have duplicate primary keys that should be investigated.
 4. Zip extract. 
 5. SFTP extract to N3C. (Connection information will be provided by NCATS.)
 
@@ -125,6 +127,8 @@ The R Exporter will:
 1. Run phenotype script.
 2. Run extract script, one at a time. 
 3. Extract results to individual files using our directory structure, naming conventions, file format. 
+	
+	Note: The file "EXTRACT_VALIDATION" _should_ be empty. This means you do not have duplicate primary keys. If it is not empty, this means you have duplicate primary keys that should be investigated.
 4. Zip extract. 
 
 At this time, the R exporter does not automatically SFTP your output to NCATS--you will need to manually transmit the data. We hope to change this in an upcoming version. Regardless, connection information will be provided by NCATS.
@@ -173,6 +177,9 @@ Sites need to confirm that the values in “local_prefix” match with what is b
 	*	Name directory as follows: SITE_CDM_yyyymmdd (Ex: UNC_ACT_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
 8. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. The following extracts should be exported to the root level: DATA_COUNTS, MANIFEST, ACT_STANDARD2LOCAL_CODE_MAP, N3C_VOCAB_MAP, and EXTRACT_VALIDATION. All other extracted tables should be placed within a subdirectory called "DATAFILES."
+
+	Note: The file "EXTRACT_VALIDATION" _should_ be empty. This means you do not have duplicate primary keys. If it is not empty, this means you have duplicate primary keys that should be investigated.
+
 9.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: SITE_CDM_yyyymmdd.zip (Ex: UNC_ACT_20200504.zip).
 10. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
