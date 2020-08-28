@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: PCORnet Data Model**
 
-Last updated 7/14/2020
+Last updated 8/28/2020
 
 The following documentation is intended for sites that plan to use the PCORnet common data model (v 5.1) (CDM) to transmit covid patient data to N3C.
 
@@ -100,6 +100,9 @@ The Python Exporter will:
 1. Run phenotype script.
 2. Run extract script, one at a time. 
 3. Extract results to individual files using our directory structure, naming conventions, file format. 
+
+	Note: The file "EXTRACT_VALIDATION" _should_ be empty. This means you do not have duplicate primary keys. If it is not empty, this means you have duplicate primary keys that should be investigated.
+	
 4. Zip extract. 
 5. SFTP extract to N3C. (Connection information will be provided by NCATS.)
 
@@ -119,6 +122,9 @@ The R Exporter will:
 1. Run phenotype script.
 2. Run extract script, one at a time. 
 3. Extract results to individual files using our directory structure, naming conventions, file format. 
+
+	Note: The file "EXTRACT_VALIDATION" _should_ be empty. This means you do not have duplicate primary keys. If it is not empty, this means you have duplicate primary keys that should be investigated.
+	
 4. Zip extract. 
 
 At this time, the R exporter does not automatically SFTP your output to NCATS--you will need to manually transmit the data. We hope to change this in an upcoming version. Regardless, connection information will be provided by NCATS.
@@ -156,6 +162,9 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 	*	Name directory as follows: SITE_CDM_yyyymmdd (Ex: UNC_PCORNET_20200504).
 	*	Create subdirectory entitled "DATAFILES". 
 8. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
+	
+	Note: The file "EXTRACT_VALIDATION" _should_ be empty. This means you do not have duplicate primary keys. If it is not empty, this means you have duplicate primary keys that should be investigated.
+	
 9.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: SITE_CDM_yyyymmdd.zip (Ex: UNC_PCORNET_20200504.zip).
 10. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
