@@ -1334,7 +1334,7 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>756055**
+   <td>756055** (and descendants) 
    </td>
    <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)
    </td>
