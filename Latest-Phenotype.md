@@ -3,7 +3,7 @@
 <!-----
 NEW: Check the "Suppress top comment" option to remove this info from the output.
 
-Conversion time: 4.035 seconds.
+Conversion time: 4.214 seconds.
 
 
 Using this Markdown file:
@@ -16,19 +16,28 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β29
-* Tue Aug 04 2020 08:07:07 GMT-0700 (PDT)
+* Mon Sep 14 2020 07:53:57 GMT-0700 (PDT)
 * Source doc: CovidPhenotype_MarkdownVersion
 * Tables are currently converted to HTML tables.
 ----->
 
 
-**Covid-19 Phenotype Documentation, Version 2.1 (Last updated 8/4/2020)**
+**Covid-19 Phenotype Documentation, Version 2.2 (Last updated 9/14/2020)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
 
 **This phenotype will capture patients in four “tiers”:** “lab-confirmed positive,” “lab-confirmed negative,” “suspected positive,” and “possible positive.”
 
 **Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
+
+**#########################################**
+
+**Changelog (from version 2.1)**
+
+
+
+*   Some LOINC codes removed (see strikethroughs in LOINC table), due to the tests not being specific to SARS-CoV-2.
+*   Five new OMOP-only codes added
 
 **#########################################**
 
@@ -39,11 +48,7 @@ Conversion notes:
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
 *   Patient must have:
-    *   **ONE** or more of the lab tests in the Labs table (below)
-
-        **OR**
-
-    *   <s>**ONE** or more of the HCPCS/CPT codes in the HCPCS/CPT table (below)</s> -- _**REMOVED as of V2.1**_
+    *   **ONE** or more of the lab tests in the Labs table (below), regardless of result (unless negative and accompanied by a Z11.59; see exclusions)
 
         **OR**
 
@@ -75,7 +80,7 @@ Conversion notes:
 
 *   Patient must have a clear negative result from one or more of the labs listed in the Labs table, below.
 
-_Note:_ If patient has _both _a negative and a positive result within the timeframe of a single “run” of the phenotype, consider them a “lab-confirmed positive” case for the purpose of the phenotype, though both results will appear in the data for use in downstream analytics.
+_Note:_ If patient has _both_ a negative and a positive result within the timeframe of a single “run” of the phenotype, consider them a “lab-confirmed positive” case for the purpose of the phenotype, though both results will appear in the data for use in downstream analytics.
 
 **To identify “suspected positive” cases:**
 
@@ -140,11 +145,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94310-0
+   <td><del>94310-0</del>
    </td>
-   <td>SARS-like CoV N gene, unspecified specimen
+   <td><del>SARS-like CoV N gene, unspecified specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -164,11 +169,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94313-4
+   <td><del>94313-4</del>
    </td>
-   <td>SARS-like CoV N gene, unspecified specimen
+   <td><del>SARS-like CoV N gene, unspecified specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -180,11 +185,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94315-9
+   <td><del>94315-9</del>
    </td>
-   <td>SARS-CoV-2 E gene, unspecified specimen
+   <td><del>SARS-CoV-2 E gene, unspecified specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -204,11 +209,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94502-2
+   <td><del>94502-2</del>
    </td>
-   <td>SARS-related CoV, respiratory specimen
+   <td><del>SARS-related CoV, respiratory specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -260,11 +265,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94509-7
+   <td><del>94509-7</del>
    </td>
-   <td>SARS-CoV-2 E gene, unspecified specimen
+   <td><del>SARS-CoV-2 E gene, unspecified specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -292,11 +297,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94532-9
+   <td><del>94532-9</del>
    </td>
-   <td>SARS-related CoV + MERS, respiratory specimen
+   <td><del>SARS-related CoV + MERS, respiratory specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -436,11 +441,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94647-5
+   <td><del>94647-5</del>
    </td>
-   <td>SARS-related CoV, unspecified specimen
+   <td><del>SARS-related CoV, unspecified specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -500,11 +505,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94758-0
+   <td><del>94758-0</del>
    </td>
-   <td>SARS-CoV-2 E gene, any respiratory specimen
+   <td><del>SARS-CoV-2 E gene, any respiratory specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -556,11 +561,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>94765-5
+   <td><del>94765-5</del>
    </td>
-   <td>SARS-CoV-2 E gene, serum or plasma
+   <td><del>SARS-CoV-2 E gene, serum or plasma</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -628,11 +633,11 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95209-3
+   <td><del>95209-3</del>
    </td>
-   <td>SARS-CoV-2 RNA, respiratory specimen
+   <td><del>SARS-CoV-2 RNA, respiratory specimen</del>
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -668,7 +673,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95416-4**
+   <td>95416-4
    </td>
    <td>SARS-CoV-2 IgM Ab, DBS
    </td>
@@ -676,7 +681,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95424-8**
+   <td>95424-8
    </td>
    <td>SARS-CoV-2 RNA, respiratory specimen
    </td>
@@ -684,7 +689,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95425-5**
+   <td>95425-5
    </td>
    <td>SARS-CoV-2 N gene, saliva
    </td>
@@ -692,7 +697,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95427-1**
+   <td>95427-1
    </td>
    <td>SARS-CoV-2 IgA Ab, serum or plasma
    </td>
@@ -700,7 +705,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95428-9**
+   <td>95428-9
    </td>
    <td>SARS-CoV-2 IgM Ab, serum or plasma
    </td>
@@ -708,7 +713,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95429-7**
+   <td>95429-7
    </td>
    <td>SARS-CoV-2 IgG Ab, serum or plasma
    </td>
@@ -716,7 +721,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95521-1**
+   <td>95521-1
    </td>
    <td>SARS-CoV-2 N gene, respiratory specimen
    </td>
@@ -724,7 +729,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>95522-9**
+   <td>95522-9
    </td>
    <td>SARS-CoV-2 N gene, respiratory specimen
    </td>
@@ -742,7 +747,7 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-*****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
+*For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
 
 **New LOINCs added in this phenotype version
 
@@ -1323,9 +1328,59 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
    </td>
    <td><strong>Name</strong>
    </td>
-   <td><strong>Provenance</strong>
+   <td><strong>Provenance/Comment</strong>
    </td>
    <td><strong>Confidence Level</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>756029**
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Respiratory specimen
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756065**
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Unspecified specimen
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756084**
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Unspecified specimen
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756055**
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756085**
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Respiratory specimen
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
    </td>
   </tr>
   <tr>
@@ -1401,9 +1456,4 @@ _Note:_ If patient has _both _a negative and a positive result within the timefr
 </table>
 
 
-**Changelog (from previous version):**
-
-
-
-*   New LOINC codes added
-*   Procedures (CPT/HCPCS) table removed
+**New codes added in this phenotype version
