@@ -37,7 +37,7 @@ Conversion notes:
 
 
 *   Some LOINC codes removed (see strikethroughs in LOINC table), due to the tests not being specific to SARS-CoV-2.
-*   Five new OMOP-only codes added
+*   One new OMOP-only code added
 
 **#########################################**
 
@@ -1334,49 +1334,9 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>756029**
-   </td>
-   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Respiratory specimen
-   </td>
-   <td><em>Only count this if used in the measurement table.</em>
-   </td>
-   <td>N/A
-   </td>
-  </tr>
-  <tr>
-   <td>756065**
-   </td>
-   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Unspecified specimen
-   </td>
-   <td><em>Only count this if used in the measurement table.</em>
-   </td>
-   <td>N/A
-   </td>
-  </tr>
-  <tr>
-   <td>756084**
-   </td>
-   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Unspecified specimen
-   </td>
-   <td><em>Only count this if used in the measurement table.</em>
-   </td>
-   <td>N/A
-   </td>
-  </tr>
-  <tr>
    <td>756055**
    </td>
    <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)
-   </td>
-   <td><em>Only count this if used in the measurement table.</em>
-   </td>
-   <td>N/A
-   </td>
-  </tr>
-  <tr>
-   <td>756085**
-   </td>
-   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Respiratory specimen
    </td>
    <td><em>Only count this if used in the measurement table.</em>
    </td>
