@@ -292,7 +292,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
    </td>
    <td>Enter Y if your site is shifting dates prior to submission, otherwise enter N. Note: Date shifting is <b>not</b> required and, indeed, it is preferred for sites <b>not</b> to date shift prior to submission. 
    </td>
-   <td>“1.6”
+   <td>“Y”
    </td>
    <td> Static 
    </td>
