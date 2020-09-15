@@ -24,7 +24,7 @@ Conversion notes:
 
 **Site Instructions: OMOP Data Model**
 
-Last updated 8/28/2020
+Last updated 9/15/2020
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit covid patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
@@ -277,14 +277,34 @@ Please edit the SQL in the extract script to fill in the necessary data for your
    <td>Static
    </td>
   </tr>
-  <tr>
+<tr>
    <td>N3C_PHENOTYPE_VERSION
    </td>
-   <td>If using the N3C phenotype, which numbered version was used for this run? (Enter “NA” if not using the N3C phenotype)
+   <td>Numbered version of phenotype. (Change to “NA” if not using the N3C phenotype)
    </td>
    <td>“1.6”
    </td>
-   <td>Generally static but may need occasional updating
+   <td>Automatically populated from phenotype code
+   </td>
+  </tr>
+  <tr>
+   <td>SHIFT_DATE_YN
+   </td>
+   <td>Enter Y if your site is shifting dates prior to submission, otherwise enter N. Note: Date shifting is <b>not</b> required and, indeed, it is preferred for sites <b>not</b> to date shift prior to submission. 
+   </td>
+   <td>“1.6”
+   </td>
+   <td> Static 
+   </td>
+  </tr>
+  <tr>
+   <td>MAX_NUM_SHIFT_DAYS
+   </td>
+   <td>The maximum number of days that you are shifting dates. Write Unknown if you do not know and NA if you do not shift dates.
+   </td>
+   <td>“30”
+   </td>
+   <td> Static
    </td>
   </tr>
   <tr>
