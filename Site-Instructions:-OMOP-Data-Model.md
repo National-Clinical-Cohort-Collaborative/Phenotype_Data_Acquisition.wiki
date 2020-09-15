@@ -217,7 +217,6 @@ Please edit the SQL in the extract script to fill in the necessary data for your
    </td>
   </tr>
   <tr>
-  <tr>
    <td>CONTACT_NAME
    </td>
    <td>Full name of N3C technical contact at your site 
