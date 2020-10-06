@@ -56,6 +56,9 @@ The following are issues that may not prevent your data from being released into
 
 
 *   **Death data.** We ask that sites review the death data included in their submission for plausibility (e.g., there should be no deaths prior to Jan 2020, unless you are date shifting). If your site does not provide any death data, we may check in to see if it’s possible to provide in future payloads. This may include discharge disposition for data models that support that information (OMOP, PCORnet). 
+*   **Visit concepts/types**. Knowing whether a visit is inpatient/outpatient/emergency can be important for many research questions. If your site has a high percentage of null or non-standard values in this field, we may reach out to see if additional information can be mapped in future payloads.
 *   **End dates**. End dates are generally not required fields in models other than OMOP. But, they can be useful. 
-    *   **For non-OMOP sites:** Despite the fact that they are not required, end dates for _visits, _particularly inpatient visits, are really important for being able to calculate things like length of stay. If most or all of your visit end dates are null, we will likely reach out and ask whether this can be rectified. 
+    *   **For non-OMOP sites:** Despite the fact that they are not required, end dates for _visits,_ particularly inpatient visits, are really important for being able to calculate things like length of stay. If most or all of your visit end dates are null, we will likely reach out and ask whether this can be rectified. 
     *   **For OMOP sites:** Many OMOP sites fill in null end dates (which are required) with “dummy” dates like 1/1/1800. We are able to work around this, but note that this convention may cause some researchers to calculate somewhat bizarre lengths of stay for your site until they understand the cause.
+
+**Note that if _both_ visit concepts/types AND end dates are frequently missing/non-standard, that may qualify as a dealbreaker. We really need one or the other in order to appropriately classify encounters during analysis.**
