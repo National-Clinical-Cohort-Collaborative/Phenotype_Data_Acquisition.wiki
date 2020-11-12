@@ -22,7 +22,7 @@ Conversion notes:
 ----->
 
 
-**COVID-19 Phenotype Documentation, Version 3.0 (Last updated 11/11/2020)**
+**COVID-19 Phenotype Documentation, Version 3.0 (Last updated 11/12/2020)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of COVID-19, and demographically match those cases to controls who have tested negative/equivocal for COVID-19, at a ratio of 1:2 (cases:controls).
 
@@ -66,6 +66,7 @@ Conversion notes:
 *   Use 1/1/2020 as the start date.
 *   Patient must have **ONE** or more of the lab tests in the Labs table (below), with a _non-positive _result. 
 *   Patient must **NOT** have qualified as a case.
+*   There must be at least 10 days between patient's minimum and maximum encounter date in the EHR. (Eliminates patients who have _only_ been seen for a COVID test.)
 
 **#########################################**
 
