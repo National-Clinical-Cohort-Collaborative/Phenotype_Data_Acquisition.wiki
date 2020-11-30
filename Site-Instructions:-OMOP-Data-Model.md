@@ -1,32 +1,10 @@
-<!-----
-NEW: Your output is on the clipboard!
-
-NEW: Check the "Suppress top comment" option to remove this info from the output.
-
-Conversion time: 1.782 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β24
-* Thu May 14 2020 07:25:17 GMT-0700 (PDT)
-* Source doc: Site Instructions: OMOP Data Model
-* Tables are currently converted to HTML tables.
------>
-
-
 **Site Instructions: OMOP Data Model**
 
-Last updated 9/15/2020
+Last updated 12/1/2020
 
-The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit covid patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
+The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit COVID patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
+
+By choosing to submit in the OMOP CDM, you are also choosing to uphold [OHDSI THEMIS conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html). As such, you may receive notifications from the Data Ingestion & Harmonization team for non-compliance with OMOP convention. Some may be permissible but others, such as the omission of required tables, may be deal breakers in getting your payload included in the Enclave release set. We appreciate your help in resolving these errors and contributing to this important research project.
 
 The most important thing to know: **We are here to help!** If you need support during any part of the phenotyping, data extraction, or data submission process, please put in a GitHub Issue. We are committed to responding to these issues within one business day.
 
@@ -57,11 +35,73 @@ In order for our scripts to run properly, the person running them will need enou
 
 **1. _Load non-LOINC-coded COVID-related labs, if not already doing so._**
 
-In order to provide the richest data to N3C, we highly recommend loading at least a subset of non-LOINC-coded labs into your MEASUREMENT table, if you are not already. Where possible, these codes should be translated from SOURCE_CONCEPTS into STANDARD_CONCEPTs. If you are not able to load _all_ non-LOINC-coded labs, the minimum set to load are non-LOINC-coded COVID-related tests. 
+In order to provide the richest data to N3C, we highly recommend loading at least a subset of non-LOINC-coded labs into your [MEASUREMENT table](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), if you are not already. Where possible, these codes should be translated from SOURCE_CONCEPTS into STANDARD_CONCEPTs. If you are not able to load _all_ non-LOINC-coded labs, the minimum set to load are non-LOINC-coded COVID-related tests. 
 
 **2. _Load COVID-related labs with qualitative results, if not already doing so._**
 
-We also highly recommend loading at least a subset of labs with qualitative results into your MEASUREMENT table, if you are not already. If you are not able to load _all_ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). Note that the phenotype utilizes VALUE_AS_CONCEPT fields to ascertain lab-confirmed diagnoses of COVID-19. For assistance loading data, consult the OHDSI community coding guidance issued here: [https://github.com/OHDSI/Covid-19/wiki/Release](https://github.com/OHDSI/Covid-19/wiki/Release). You may also reach out to the OHDSI EHR Working Group, who meet on Fridays at 10AM EST (Check: [The EHR Data to OMOP CDM Workgroup OHDSI Forum Thread](https://forums.ohdsi.org/t/ehr-data-to-omop-cdm-work-group/5222/) to know when the next meeting will occur), for additional guidance for newly released coding.
+We also highly recommend loading at least a subset of labs with qualitative results into your [MEASUREMENT table](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), if you are not already. If you are not able to load _all_ labs with qualitative results, the minimum set to load are COVID-related tests (which will generally have qualitative results). Note that the phenotype utilizes VALUE_AS_CONCEPT fields to ascertain lab-confirmed diagnoses of COVID-19. _The [VALUE_AS_CONCEPT field](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement) is intended to be the field where categorical test results are mapped to standard concepts in the [‘Meas Value’ domain](https://athena.ohdsi.org/search-terms/terms?domain=Meas+Value)._ Below are a list of categorical results that can be mapped to VALUE_AS_CONCEPT_IDs:
+<table>
+<tr>
+<td><strong>VALUE_AS_CONCEPT_ID</strong>
+</td>
+<td><strong>Description</strong>
+</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/4126681">4126681</a></td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45877985">45877985</a></td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45884084">45884084</a></td>
+<td>Positive</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/9191">9191</a></td>
+<td>Positive</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/4181412">4181412</a></td>
+<td>Present</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45879438">45879438</a></td>
+<td>Present</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45881802">45881802</a></td>
+<td>Reactive</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45878583">45878583</a></td>
+<td>Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/9189">9189</a></td>
+<td>Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45876469">45876469</a></td>
+<td>Confirm Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45876469">45876469</a></td>
+<td>Confirm Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45880296">45880296</a></td>
+<td>Not detected</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/9190">9190</a></td>
+<td>Not detected</td>
+</tr>
+</table>
+
+For additional assistance during ETL, consult the OHDSI community coding guidance issued here: [https://github.com/OHDSI/Covid-19/wiki/Release](https://github.com/OHDSI/Covid-19/wiki/Release). You may also reach out to the OHDSI EHR Working Group, who meet every other Friday at 10AM EST (Check: [The EHR Data to OMOP CDM Workgroup OHDSI Forum Thread](https://forums.ohdsi.org/t/ehr-data-to-omop-cdm-work-group/5222/) to know when the next meeting will occur), for additional guidance and to discuss questions around newly released coding.
 
 **3. _Load the LOCATION  table, if not already doing so._**
 
@@ -76,15 +116,15 @@ While you may choose to update your CDM at a more frequent rate (such as nightly
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
 
 **5. _Ensure you have populated the minimum necessary tables for the OMOP CDM._**
-As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm531.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_exposure), [PROCEDURE-OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm531.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm531.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_era), [DOSE_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#dose_era), and [DEATH](https://ohdsi.github.io/CommonDataModel/cdm531.html#death) tables.  
+As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm531.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_exposure), [PROCEDURE-OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm531.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm531.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_era), and [DEATH](https://ohdsi.github.io/CommonDataModel/cdm531.html#death) tables.  
 
-If you are missing a table, we need you to create an empty shell table. Otherwise, the ingestion process will break.
+If you are missing a table, **we need you to create an empty shell table**. Otherwise, the ingestion process will break and you will receive a notice from the DI&H team.
 
 Sites often ask if the OBSERVATION_PERIOD table is required. The OBSERVATION_PERIOD is a table that is required for downstream analytics. It establishes, as best as we are able, a valid period of time that someone is observed in a database. Since each data asset/data partner usually has different understandings of how their patients move in and out of their system we don't have a good "rule of thumb" for how to define an observation period in mass. Essentially, it should be the time period where you are reasonably confident that any interaction with the health care system would be captured in the data. Therefore, we really want sites to do this themselves because they know their data best. If this is not possible or you are missing other tables, please reach out to the Phenotype & Data Acquisition team.
 
 **6. _Ensure your ERA tables are populated._**
 
-The OMOP CDM stores verbatim data from the source across various clinical domains, such as records for conditions, drugs, procedures, and measurements. In addition, to assist the analyst, the CDM also provides some derived tables, based on commonly used analytic procedures. For example, the [Condition_era](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_ERA) table is derived from the [Condition_occurrence](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_OCCURRENCE) table and both the [Drug_era](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_ERA) and [Dose_era](https://github.com/OHDSI/CommonDataModel/wiki/DOSE_ERA) tables are derived from the [Drug_exposure](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_EXPOSURE) table. An era is defined as a span of time when a patient is assumed to have a given condition or exposure to a particular active ingredient. For network research, such as the N3C Program, it is essential to populate ERA tables such that downstream analytical methods/tools can utilize this information (e.g. ERA tables are required for using [FeatureExtraction](https://github.com/OHDSI/FeatureExtraction)). It is suggested to run ERA scripts at the time of your latest ETL. If processing time is limited, you may choose to omit the Dose_era tables. The N3C Extract Scripts are written to consume ERA tables directly from the CDM holders. It is our belief that the derivation process should happen as close to the source as possible. If you need assistance populating your ERA tables, please reach out. There are [scripts available from the OHDSI community](https://github.com/OHDSI/CommonDataModel/tree/master/CodeExcerpts/DerivedTables). We appreciate your assistance in populating these tables for network studies.
+The OMOP CDM stores verbatim data from the source across various clinical domains, such as records for conditions, drugs, procedures, and measurements. In addition, to assist the analyst, the CDM also provides some derived tables, based on commonly used analytic procedures. For example, the [Condition_era](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_ERA) table is derived from the [Condition_occurrence](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_OCCURRENCE) table and the [Drug_era](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_ERA)  is derived from the [Drug_exposure](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_EXPOSURE) table. An era is defined as a span of time when a patient is assumed to have a given condition or exposure to a particular active ingredient. For network research, such as the N3C Program, it is essential to populate ERA tables such that downstream analytical methods/tools can utilize this information (e.g. ERA tables are required for using [FeatureExtraction](https://github.com/OHDSI/FeatureExtraction)). It is suggested to run ERA scripts at the time of your latest ETL. The N3C Extract Scripts are written to consume ERA tables directly from the OMOP CDM holders. It is our belief that the derivation process should happen as close to the source as possible. If you need assistance populating your ERA tables, there are [scripts available from the OHDSI community](https://github.com/OHDSI/CommonDataModel/tree/master/CodeExcerpts/DerivedTables). We appreciate your assistance in populating these tables for network research.
 
 ## Data Submission Process Overview <a name="data_submission"></a>
 
