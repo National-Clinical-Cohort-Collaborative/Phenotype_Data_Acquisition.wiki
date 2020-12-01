@@ -164,7 +164,7 @@ Preparing to run the R Exporter.
 2. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
 3. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
 4. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
-5. In this GitHub repository, navigate to the Exporters folder and download or copy the OMOPExporter. Please review the OMOPExporter readme for further instructions.
+5. In this GitHub repository, navigate to the Exporters folder and download or copy the RExporter. Please review the RExporter readme for further instructions.
 
 ### Preferred Approach 2: Python Exporter <a name="preferred2"></a>
 
