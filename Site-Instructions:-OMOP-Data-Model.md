@@ -31,8 +31,7 @@ Before running these scripts and transmitting data, ensure that the following st
 
 ## Technical Requirements and Recommendations prior to Running Data Scripts <a name="tech_req"></a>
 
-In order for our scripts to run properly, the person running them will need enough access to your CDM database to issue a CREATE TABLE statement (e.g. read/write permissions to a schema in the same cluster you store your CDM). *Note: This can be done in scratch schema parallel to your CDM schema.* If this is not possible at your site, please put in a GitHub Issue, and we will assist.
-
+In order for our scripts to run properly, the person running them will need enough access to your CDM database to issue a CREATE TABLE statement (e.g. read/write permissions to a schema in the same cluster you store your CDM). *Note: This can be done in scratch schema parallel to your CDM schema.* 
 **1. _Load non-LOINC-coded COVID-related labs, if not already doing so._**
 
 In order to provide the richest data to N3C, we highly recommend loading at least a subset of non-LOINC-coded labs into your [MEASUREMENT table](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), if you are not already. Where possible, these codes should be translated from SOURCE_CONCEPTS into STANDARD_CONCEPTs. If you are not able to load _all_ non-LOINC-coded labs, the minimum set to load are non-LOINC-coded COVID-related tests. 
@@ -109,7 +108,7 @@ N3C is designed to accept a HIPAA limited dataset, which can include 5-digit ZIP
 
 **4. _Refresh the N3C subset of your CDM weekly._**
 
-Ideally, sites will transmit data to N3C once per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. Your ETL team should utilize ATHENA to understand when new OMOP vocabulary mappings will be released. At a minimum, vocabularies should be updated at least once a month. 
+Ideally, sites will transmit data to N3C once per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. Your ETL team should utilize [ATHENA](https://athena.ohdsi.org/) to understand when new OMOP vocabulary mappings will be released. At a minimum, vocabularies should be updated at least once a month. 
 
 While you may choose to update your CDM at a more frequent rate (such as nightly), it is okay to update the vocabularies on a less frequent basis. It is unlikely that the OMOP vocabulary will be updated more frequently than every other week. It is at the site's discretion on what the cadence. Failure to update OMOP vocabularies may result in missing concepts and underreporting of case counts.
 
@@ -118,7 +117,7 @@ If this rate of refresh is not feasible for your site, we will happily work with
 **5. _Ensure you have populated the minimum necessary tables for the OMOP CDM._**
 As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm531.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_exposure), [PROCEDURE-OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm531.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm531.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_era), and [DEATH](https://ohdsi.github.io/CommonDataModel/cdm531.html#death) tables.  
 
-If you are missing a table, **we need you to create an empty shell table**. Otherwise, the ingestion process will break and you will receive a notice from the DI&H team.
+**WARNING:** If you are missing a table, **we need you to create an empty shell table**. Otherwise, the ingestion process will break and you will receive a notice from the DI&H team.
 
 Sites often ask if the OBSERVATION_PERIOD table is required. The OBSERVATION_PERIOD is a table that is required for downstream analytics. It establishes, as best as we are able, a valid period of time that someone is observed in a database. Since each data asset/data partner usually has different understandings of how their patients move in and out of their system we don't have a good "rule of thumb" for how to define an observation period in mass. Essentially, it should be the time period where you are reasonably confident that any interaction with the health care system would be captured in the data. Therefore, we really want sites to do this themselves because they know their data best. If this is not possible or you are missing other tables, please reach out to the Phenotype & Data Acquisition team.
 
@@ -390,7 +389,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 **_Sub-Directory_**
 
-![Screenshot of Example Sub-Directory](https://imgur.com/yCegGx5.png)
+![Screenshot of Example Sub-Directory](https://i.imgur.com/37Qbz1T.png)
 
 
 **Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
