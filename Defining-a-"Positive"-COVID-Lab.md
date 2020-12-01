@@ -47,19 +47,94 @@ If you are already mapping your COVID lab results to the controlled vocabulary i
 
 **_OMOP Sites:_**
 
-In the phenotype script,  look for this code block (lines 126-131 in Oracle, lines 140-145 in MS SQL Server, lines 140-145 in Postgres, lines 144-149 in Redshift, lines 135-140 in Google BigQuery), this happens to be in the MS SQL version:
+In the phenotype script,  look for this code block (lines 180-198 in Oracle, lines 148-168 in MS SQL Server, lines 141-156 in Postgres, lines 137-156 in Google BigQuery), this happens to be in the MS SQL version:
 
 ````
-WHERE C.measurement_date >= DATEFROMPARTS(2020, 01, 01)
-AND (
-	C.value_as_concept_id in (4126681,45877985,45884084,9191,4181412,45879438)
-	OR
-	C.value_source_value in ('Positive', 'Present', 'Detected')
-	)
--- End Measurement Criteria
+		AND measurement_date >= DATEFROMPARTS(2020, 01, 01)
+		AND (
+			-- The value_as_concept field is where we store standardized qualitative results
+			-- The concept ids here represent LOINC or SNOMED codes for standard ways to code a lab that is positive
+			value_as_concept_id IN (
+				4126681 -- Detected
+				,45877985 -- Detected
+				,45884084 -- Positive
+				,9191 --- Positive 
+				,4181412 -- Present
+				,45879438 -- Present
+				,45881802 -- Reactive
+				)
+			-- To be exhaustive, we also look for Positive strings in the value_source_value field
+			OR value_source_value IN (
+				'Positive'
+				,'Present'
+				,'Detected'
+				,'Reactive'
+				)
 ````
 
-Above, the query is first looking for these qualitative values in the [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement) VALUE_AS_A_CONCEPT field (where you would normally store the standardized version of your qualitative results). If you have not mapped your VALUE_SOURCE_VALUE field (where you would normally store the source version of your qualitative results), we have included a query to looking for either “POSITIVE”, "PRESENT" or “DETECTED" strings in this field. The general idea is that you either need to keep, replace, or add to the list of terms in this code block to reflect the variations that your site uses for a positive test. 
+Above, the query is first looking for these qualitative values in the [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement) VALUE_AS_A_CONCEPT field (where you would normally store the standardized version of your qualitative results). Below are a list of categorical results that can be mapped to VALUE_AS_CONCEPT_IDs:
+<table>
+<tr>
+<td><strong>VALUE_AS_CONCEPT_ID</strong>
+</td>
+<td><strong>Description</strong>
+</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/4126681">4126681</a></td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45877985">45877985</a></td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45884084">45884084</a></td>
+<td>Positive</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/9191">9191</a></td>
+<td>Positive</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/4181412">4181412</a></td>
+<td>Present</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45879438">45879438</a></td>
+<td>Present</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45881802">45881802</a></td>
+<td>Reactive</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45878583">45878583</a></td>
+<td>Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/9189">9189</a></td>
+<td>Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45876469">45876469</a></td>
+<td>Confirm Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45876469">45876469</a></td>
+<td>Confirm Negative</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/45880296">45880296</a></td>
+<td>Not detected</td>
+</tr>
+<tr>
+<td><a href="https://athena.ohdsi.org/search-terms/terms/9190">9190</a></td>
+<td>Not detected</td>
+</tr>
+</table>
+
+If you have not mapped your VALUE_SOURCE_VALUE field (where you would normally store the source version of your qualitative results), we have included a query to looking for either “POSITIVE”, "PRESENT" or “DETECTED" strings in this field. The general idea is that you either need to keep, replace, or add to the list of terms in this code block to reflect the variations that your site uses for a positive test. 
 
 If the only place that your qualitative lab results are stored is in the VALUE_SOURCE_VALUE column, or if you’re not bringing in qualitative labs at all, please stop by [office hours](https://covid.cd2h.org/N3C_calendar) to discuss ways to modify this query for your data.
 
