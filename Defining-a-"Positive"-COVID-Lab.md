@@ -134,7 +134,7 @@ Above, the query is first looking for these qualitative values in the [MEASUREME
 </tr>
 </table>
 
-If you have not mapped your VALUE_SOURCE_VALUE field (where you would normally store the source version of your qualitative results), we have included a query to looking for either “POSITIVE”, "PRESENT" or “DETECTED" strings in this field. The general idea is that you either need to keep, replace, or add to the list of terms in this code block to reflect the variations that your site uses for a positive test. 
+If you have not mapped your VALUE_SOURCE_VALUE field (where you would normally store the source version of your qualitative results), we have included a query to looking for either “POSITIVE”, "PRESENT", “DETECTED", or "REACTIVE" strings in this field. The general idea is that you either need to keep, replace, or add to the list of terms in this code block to reflect the variations that your site uses for a positive test. 
 
 If the only place that your qualitative lab results are stored is in the VALUE_SOURCE_VALUE column, or if you’re not bringing in qualitative labs at all, please stop by [office hours](https://covid.cd2h.org/N3C_calendar) to discuss ways to modify this query for your data.
 
