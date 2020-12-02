@@ -3,7 +3,7 @@
 <!-----
 NEW: Check the "Suppress top comment" option to remove this info from the output.
 
-Conversion time: 4.214 seconds.
+Conversion time: 3.835 seconds.
 
 
 Using this Markdown file:
@@ -16,39 +16,39 @@ Using this Markdown file:
 Conversion notes:
 
 * Docs to Markdown version 1.0β29
-* Mon Sep 14 2020 07:53:57 GMT-0700 (PDT)
+* Wed Nov 11 2020 12:54:41 GMT-0800 (PST)
 * Source doc: CovidPhenotype_MarkdownVersion
 * Tables are currently converted to HTML tables.
 ----->
 
 
-**Covid-19 Phenotype Documentation, Version 2.2 (Last updated 9/14/2020)**
+**COVID-19 Phenotype Documentation, Version 3.0 (Last updated 11/12/2020)**
 
-**Objective**: To identify lab-confirmed, suspected, and possible cases of covid-19.
-
-**This phenotype will capture patients in four “tiers”:** “lab-confirmed positive,” “lab-confirmed negative,” “suspected positive,” and “possible positive.”
+**Objective**: To identify lab-confirmed, suspected, and possible cases of COVID-19, and demographically match those cases to controls who have tested negative/equivocal for COVID-19, at a ratio of 1:2 (cases:controls).
 
 **Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
 
 **#########################################**
 
-**Changelog (from version 2.1)**
+**Changelog (from version 2.2)**
 
 
 
-*   Some LOINC codes removed (see strikethroughs in LOINC table), due to the tests not being specific to SARS-CoV-2.
-*   One new OMOP-only code added
+*   Asymptomatic controls (patients with a negative/equivocal test and a Z11.59 diagnosis code) have been reintroduced to the pool of potential controls.
+*   We are no longer pulling all patients with negative/equivocal tests, but rather a subset. Patients who test negative/equivocal are now matched to positive and presumptive positive cases based on age, sex, race, and ethnicity. Demographically matched controls are randomly sampled until each case has two matching controls. 
 
 **#########################################**
 
 **Phenotype Inclusion Criteria:**
+
+**Cases:**
 
 
 
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
 *   Patient must have:
-    *   **ONE** or more of the lab tests in the Labs table (below), regardless of result (unless negative and accompanied by a Z11.59; see exclusions)
+    *   **ONE** or more of the lab tests in the Labs table (below), with a _positive_ result. (Different institutions use different terms/values for “positive”; see [this article](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for more details.
 
         **OR**
 
@@ -58,45 +58,15 @@ Conversion notes:
 
     *   **TWO** or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_, on or prior to 5/1/2020
 
-**Phenotype Exclusion Criteria:**
+**Controls:**
 
 
 
-*   Patient was assigned code Z11.59 (viral screening code; used per [CDC guidance](https://www.cdc.gov/nchs/data/icd/COVID-19-guidelines-final.pdf) to indicate asymptomatic covid screening) on or after 4/1/2020, and does NOT also have a record of a positive covid test or a “strong positive” diagnosis code.
-
-**#########################################**
-
-**Phenotype Categories for Downstream Analytics and Data Quality Checking:**
-
-**To identify “lab-confirmed positive cases”:**
-
-
-
-*   Patient must have clear positive result from one or more of the labs listed in the Labs table, below.
-
-**To identify “lab-confirmed negative cases”:**
-
-
-
-*   Patient must have a clear negative result from one or more of the labs listed in the Labs table, below.
-
-_Note:_ If patient has _both_ a negative and a positive result within the timeframe of a single “run” of the phenotype, consider them a “lab-confirmed positive” case for the purpose of the phenotype, though both results will appear in the data for use in downstream analytics.
-
-**To identify “suspected positive” cases:**
-
-
-
-*   Patient must _not_ be in the “lab-confirmed positive” or “lab-confirmed negative” categories and must have one or more of the following:
-    *   One or more of the “strong positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED)
-    *   **OR** Unclear (null, uncertain, or incomplete) result from one or more of the labs listed in the Labs table, below.
-
-**To identify “possible positive” cases:**
-
-
-
-*   Patient must _not _be in the “lab-confirmed positive,” “lab-confirmed negative,” or “suspected positive” category and must have two or more different “weak positive” diagnosis codes from the Diagnosis table below (ICD or SNOMED), _in the same encounter OR on the same date_.
-
-**A patient should only be in one category at any given point in time but may move between categories. (E.g., a patient could be a “suspected positive” on Monday when their test is sent out and move to “lab-confirmed positive” by Friday when their test result comes back.)**
+*   No age or demographic restrictions.
+*   Use 1/1/2020 as the start date.
+*   Patient must have **ONE** or more of the lab tests in the Labs table (below), with a _non-positive _result. 
+*   Patient must **NOT** have qualified as a case.
+*   There must be at least 10 days between patient's minimum and maximum encounter date in the EHR. (Eliminates patients who have _only_ been seen for a COVID test.)
 
 **#########################################**
 
@@ -145,14 +115,6 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td><del>94310-0</del>
-   </td>
-   <td><del>SARS-like CoV N gene, unspecified specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
-   </td>
-  </tr>
-  <tr>
    <td>94311-8
    </td>
    <td>SARS-CoV-2 N gene, unspecified specimen
@@ -169,27 +131,11 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td><del>94313-4</del>
-   </td>
-   <td><del>SARS-like CoV N gene, unspecified specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
-   </td>
-  </tr>
-  <tr>
    <td>94314-2
    </td>
    <td>SARS-CoV-2 RdRp gene, unspecified specimen
    </td>
    <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td><del>94315-9</del>
-   </td>
-   <td><del>SARS-CoV-2 E gene, unspecified specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -206,14 +152,6 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    <td>SARS-CoV-2 RNA, respiratory specimen
    </td>
    <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td><del>94502-2</del>
-   </td>
-   <td><del>SARS-related CoV, respiratory specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -265,14 +203,6 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td><del>94509-7</del>
-   </td>
-   <td><del>SARS-CoV-2 E gene, unspecified specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
-   </td>
-  </tr>
-  <tr>
    <td>94510-5
    </td>
    <td>SARS-CoV-2 N gene, unspecified specimen
@@ -294,14 +224,6 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    <td>SARS coronavirus 2 RNA panel, respiratory specimen
    </td>
    <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td><del>94532-9</del>
-   </td>
-   <td><del>SARS-related CoV + MERS, respiratory specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -441,14 +363,6 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td><del>94647-5</del>
-   </td>
-   <td><del>SARS-related CoV, unspecified specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
-   </td>
-  </tr>
-  <tr>
    <td>94660-8
    </td>
    <td>SARS-CoV-2 RNA, serum/plasma
@@ -505,14 +419,6 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td><del>94758-0</del>
-   </td>
-   <td><del>SARS-CoV-2 E gene, any respiratory specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
-   </td>
-  </tr>
-  <tr>
    <td>94759-8
    </td>
    <td>SARS-CoV-2 N overall result, nasopharyngeal specimen
@@ -558,14 +464,6 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    <td>SARS-CoV-2 whole genome
    </td>
    <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td><del>94765-5</del>
-   </td>
-   <td><del>SARS-CoV-2 E gene, serum or plasma</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -627,17 +525,9 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
   <tr>
    <td>95125-1
    </td>
-   <td>SARS-CoV-2 RNA, serum or plasma
+   <td>SARS-CoV-2 IgA+IgM, serum or plasma
    </td>
    <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td><del>95209-3</del>
-   </td>
-   <td><del>SARS-CoV-2 RNA, respiratory specimen</del>
-   </td>
-   <td><del><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a></del>
    </td>
   </tr>
   <tr>
@@ -747,7 +637,7 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
 </table>
 
 
-*For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
+*****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
 
 **New LOINCs added in this phenotype version
 
@@ -864,7 +754,7 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>R06.0.X
+   <td>R06.0X
    </td>
    <td>Dyspnea
    </td>
@@ -1334,9 +1224,49 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
   <tr>
-   <td>756055** (and descendants) 
+   <td>756029
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Respiratory specimen
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756065
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) in Unspecified specimen
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756084
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Unspecified specimen
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756055
    </td>
    <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)
+   </td>
+   <td><em>Only count this if used in the measurement table.</em>
+   </td>
+   <td>N/A
+   </td>
+  </tr>
+  <tr>
+   <td>756085
+   </td>
+   <td>Measurement of Severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) using Nucleic acid amplification technique in Respiratory specimen
    </td>
    <td><em>Only count this if used in the measurement table.</em>
    </td>
@@ -1414,6 +1344,3 @@ _Note:_ If patient has _both_ a negative and a positive result within the timefr
    </td>
   </tr>
 </table>
-
-
-**New codes added in this phenotype version
