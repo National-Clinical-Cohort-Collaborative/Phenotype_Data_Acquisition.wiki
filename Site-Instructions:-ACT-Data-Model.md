@@ -1,30 +1,6 @@
-<!-----
-NEW: Your output is on the clipboard!
-
-NEW: Check the "Supress top comment" to remove this info from the output.
-
-Conversion time: 1.243 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β23
-* Mon May 11 2020 10:10:23 GMT-0700 (PDT)
-* Source doc: Site Instructions: ACT Data Model
-* Tables are currently converted to HTML tables.
------>
-
-
 **Site Instructions: ACT Data Model**
 
-Last updated 9/15/2020
+Last updated 12/8/2020
 
 The following documentation is intended for sites that plan to use the ACT Ontology Version 2.0.1 (CDM) to transmit covid patient data to N3C.
 
@@ -34,12 +10,12 @@ The most important thing to know: **We are here to help!** If you need support d
 * [Governance Prerequisites](#governance)
 * [Technical Requirements and Recommendations](#tech_req)
 * [Data Submission Process Overview](#data_submission)
-    * [Preferred Approach 1: Python Exporter](#preferred1)
+    * [Important Notes for Preparing Your Submission](#important)
+	* [Preferred Approach 1: Python Exporter](#preferred1)
     * [Preferred Approach 2: R Exporter](#preferred2)
     * [Alternative Approach: SQL Scripts](#alternative)
 	* [The Manifest Table](#manifest)
 	* [Examples](#examples)
-* [Using a Local Phenotype](#local_phenotype)
 
 
 ## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
@@ -68,7 +44,11 @@ We also highly recommend loading at least a subset of labs with qualitative resu
 
 N3C is designed to accept a HIPAA limited dataset, which can include 5-digit ZIPs, city, or state. If you are not already loading patient ZIPs (and/or city/state) into PATIENT_DIMENSION.ZIP_CD, we recommend at least loading the most current ZIP (and/or city/state) for patients in the datamart (not worrying about the history).
 
-**4. _Refresh the N3C subset of your CDM weekly._**
+**4. _Ensure data meets the definition of a HIPAA limited dataset and obfuscate data that could identify your site._**
+
+If your CDM contains any HIPAA identifiers other than dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATIENT_NUM is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate OBSERVATION_FACT.PROVIDER_ID, replace it with a non-public ID.  
+
+**5. _Refresh the N3C subset of your CDM weekly._**
 
 Ideally, sites will transmit data to N3C once per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. If your site is participating in ACT COVID-specific datamart initiative (and are frequently refreshing that subset), it will work just fine to run N3C scripts in that environment.
 
@@ -81,17 +61,20 @@ The following is the process for submitting data to N3C. Sites may choose from t
 *	**Preferred Approach**: All sites are strongly encouraged to use the Python or R Exporter found in the Exporters folder. (The R Exporter is called the "OMOPExporter", but don't worry, you can use it with other data models.) This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the Python Exporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-_If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue or ask us during our twice weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We are happy to help get you set up._
+_If you are interested in using the Python or R Exporter but need support, let us know by submitting a GitHub Issue or ask us during our weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We are happy to help get you set up._
 
-**_Important Notes_**
+### Important Notes for Preparing Your Submission <a name="important"></a>
 
-Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require you to update the scripts you’re using.
+*	Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require you to update the scripts you’re using.
 
-Each time you run the scripts, you will re-run the entire cohort, and export all the data for the whole cohort back to 1/1/2018 (a full truncate and reload). That is to say, we will not do incremental loads, where you’re only loading records that have changed since the prior run.
+*	The first time you run phenotype 3.0 you must manually drop your existing N3C_COHORT table. (Just the first time—then you never have to think of it again.)
 
-PATIENT_NUM must remain consistently associated with the same patient over time and across refreshes. 
+*	**The N3C_CONTROL_MAP table must be maintained from week to week - do not drop or truncate this table.** If you accidentally drop or truncate it, you will not be able to recreate it yourself (so please don’t try!)—just let us know if this happens, and N3C can securely transmit a copy of your prior week’s CONTROL_MAP table back to you so that you can reload it from CSV.
 
-If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATIENT_NUM is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate OBSERVATION_FACT.PROVIDER_ID, replace it with a non-public ID.  
+*	PATIENT_NUM must remain consistently associated with the same patient over time and across refreshes. 
+
+*	Each time you run the scripts, you will export all the data for the whole cohort back to 1/1/2018 (a full truncate and reload for all N3C tables _other than the N3C_CONTROL_MAP_, which must be maintained from week to week). That is to say, we will not do incremental loads, where you’re only loading records that have changed since the prior run.
+
 
 ### Preferred Approach: Python Exporter <a name="preferred1"></a>
 
@@ -160,9 +143,9 @@ Sites need to confirm that the values in “local_prefix” match with what is b
 
 **Steps to run the SQL scripts:** 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the ACT phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_act_oracle.sql”)
-    *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
 2. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
-3. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
+3. Run the phenotype code in your CDM. The result will be a new table called N3C_CONTROL_MAP. 
+	*	**Reminder:** This table should be maintained from week to week - do not drop or truncate this table. If you accidentally drop or truncate it, you will not be able to recreate it yourself (so please don’t try!)—just let us know if this happens, and N3C can securely transmit a copy of your prior week’s CONTROL_MAP table back to you so that you can reload it from CSV.
 4. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
 5. Before you run the extract script, you will need to make the following adjustments: 
@@ -275,7 +258,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
   <tr>
    <td>N3C_PHENOTYPE_YN
    </td>
-   <td>Enter Y if you are using the N3C phenotype code to define your cohort; enter N if you are using a local definition
+   <td>Enter Y if you are using the N3C phenotype code to define your cohort; enter N if you are using a local definition (rare)
    </td>
    <td>“Y”
    </td>
@@ -355,7 +338,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 **_Sub-Directory_**
 
-![Screenshot of Example Sub-Directory](https://imgur.com/LIwkcHI.png)
+![Screenshot of Example Sub-Directory](https://imgur.com/ERQ1X06.png)
 
 
 **Example of Required File Format for Submission: OBSERVATION_FACT table, 4 rows of data**
@@ -367,6 +350,3 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 3931399|9203|"CPT4:11200"|""|"2016-05-10 15:00:00"||"@"|"1"|"T"|"HOSP2"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
 3931357|9203|"CPT4:43239"|""|"2014-06-12 15:00:00"|"2014-06-13 11:00:00"|"@"|"1"|"T"|"HOSP1"|""|""|""|""|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"2020-05-08 12:00:00"|"EDW"|"20180612"
 ```
-## Using a Local Phenotype <a name="local_phenotype"></a>
-
-We recognize that some sites are already supporting COVID datamarts based on local phenotypes. We want to work with these sites to allow them to contribute data to N3C while also supporting the data consistency and transparency N3C strives for. If your site plans to use a local phenotype, please submit a GitHub Issue to let us know or talk to us about it during Office Hours. After we learn more about your local phenotype, we can advise how to proceed. 
