@@ -1,6 +1,6 @@
 **Site Instructions: OMOP Data Model**
 
-Last updated 12/1/2020
+Last updated 12/8/2020
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit COVID patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
@@ -13,12 +13,12 @@ The most important thing to know: **We are here to help!** If you need support d
 * [Governance Prerequisites](#governance)
 * [Technical Requirements and Recommendations](#tech_req)
 * [Data Submission Process Overview](#data_submission)
-    * [Preferred Approach: R Exporter](#preferred1)
+    * [Important Notes for Preparing Your Submission](#important)
+	* [Preferred Approach: R Exporter](#preferred1)
     * [Preferred Approach: Python Exporter](#preferred2)
     * [Alternative Approach: SQL Scripts](#alternative)
 	* [The Manifest Table](#manifest)
 	* [Examples](#examples)
-* [Using a Local Phenotype](#local_phenotype)
 
 ## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
 
@@ -32,6 +32,7 @@ Before running these scripts and transmitting data, ensure that the following st
 ## Technical Requirements and Recommendations prior to Running Data Scripts <a name="tech_req"></a>
 
 In order for our scripts to run properly, the person running them will need enough access to your CDM database to issue a CREATE TABLE statement (e.g. read/write permissions to a schema in the same cluster you store your CDM). *Note: This can be done in scratch schema parallel to your CDM schema.* 
+
 **1. _Load non-LOINC-coded COVID-related labs, if not already doing so._**
 
 In order to provide the richest data to N3C, we highly recommend loading at least a subset of non-LOINC-coded labs into your [MEASUREMENT table](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), if you are not already. Where possible, these codes should be translated from SOURCE_CONCEPTS into STANDARD_CONCEPTs. If you are not able to load _all_ non-LOINC-coded labs, the minimum set to load are non-LOINC-coded COVID-related tests. 
@@ -106,7 +107,11 @@ For additional assistance during ETL, consult the OHDSI community coding guidanc
 
 N3C is designed to accept a HIPAA limited dataset, which can include 5-digit ZIPs, city, or state. If you are not already loading patient ZIPs (and/or city/state) into LOCATION table, we recommend at least loading the most current ZIP (and/or city/state) for patients in the data mart (not worrying about the history).
 
-**4. _Refresh the N3C subset of your CDM weekly._**
+**4. _Ensure data meets the definition of a HIPAA limited dataset and obfuscate data that could identify your site._**
+
+If your CDM contains any HIPAA identifiers other than dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PERSON_ID  is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.   
+
+**5. _Refresh the N3C subset of your CDM weekly._**
 
 Ideally, sites will transmit data to N3C once per week. It is not necessary to refresh your entire CDM that often, if you are able to limit the refresh to the N3C subset. Your ETL team should utilize [ATHENA](https://athena.ohdsi.org/) to understand when new OMOP vocabulary mappings will be released. At a minimum, vocabularies should be updated at least once a month. 
 
@@ -114,7 +119,7 @@ While you may choose to update your CDM at a more frequent rate (such as nightly
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
 
-**5. _Ensure you have populated the minimum necessary tables for the OMOP CDM._**
+**6. _Ensure you have populated the minimum necessary tables for the OMOP CDM._**
 
 As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm531.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_exposure), [PROCEDURE-OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm531.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm531.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm531.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm531.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm531.html#condition_era), and [DEATH](https://ohdsi.github.io/CommonDataModel/cdm531.html#death) tables.  
 
@@ -122,7 +127,7 @@ As you build your OMOP CDM, we understand that some OMOP domains/tables may not 
 
 Sites often ask if the OBSERVATION_PERIOD table is required. The OBSERVATION_PERIOD is a table that is required for downstream analytics. It establishes, as best as we are able, a valid period of time that someone is observed in a database. Since each data asset/data partner usually has different understandings of how their patients move in and out of their system we don't have a good "rule of thumb" for how to define an observation period in mass. Essentially, it should be the time period where you are reasonably confident that any interaction with the health care system would be captured in the data. Therefore, we really want sites to do this themselves because they know their data best. If this is not possible or you are missing other tables, please reach out to the Phenotype & Data Acquisition team.
 
-**6. _Ensure your ERA tables are populated._**
+**7. _Ensure your ERA tables are populated._**
 
 The OMOP CDM stores verbatim data from the source across various clinical domains, such as records for conditions, drugs, procedures, and measurements. In addition, to assist the analyst, the CDM also provides some derived tables, based on commonly used analytic procedures. For example, the [Condition_era](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_ERA) table is derived from the [Condition_occurrence](https://github.com/OHDSI/CommonDataModel/wiki/CONDITION_OCCURRENCE) table and the [Drug_era](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_ERA)  is derived from the [Drug_exposure](https://github.com/OHDSI/CommonDataModel/wiki/DRUG_EXPOSURE) table. An era is defined as a span of time when a patient is assumed to have a given condition or exposure to a particular active ingredient. For network research, such as the N3C Program, it is essential to populate ERA tables such that downstream analytical methods/tools can utilize this information (e.g. ERA tables are required for using [FeatureExtraction](https://github.com/OHDSI/FeatureExtraction)). It is suggested to run ERA scripts at the time of your latest ETL. The N3C Extract Scripts are written to consume ERA tables directly from the OMOP CDM holders. It is our belief that the derivation process should happen as close to the source as possible. If you need assistance populating your ERA tables, there are [scripts available from the OHDSI community](https://github.com/OHDSI/CommonDataModel/tree/master/CodeExcerpts/DerivedTables). We appreciate your assistance in populating these tables for network research.
 
@@ -133,17 +138,19 @@ The following is the process for submitting data to N3C. Sites may choose from t
 *	**Preferred Approach**: All sites are strongly encouraged to use the OMOP (R) or Python Exporters found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the OMOPExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-If you are interested in using the R or Python Exporter but have questions, please submit a GitHub Issue or ask us during our twice weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We'd be happy to help you out.
+If you are interested in using the R or Python Exporter but have questions, please submit a GitHub Issue or ask us during our weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We'd be happy to help you out.
 
-**Important Notes**
+### Important Notes for Preparing Your Submission <a name="important"></a>
 
-Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require you to update the scripts you’re using.
+*	Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require you to update the scripts you’re using.
 
-Each time you run the scripts, you will re-run the entire cohort, and export all the data for the whole cohort back to 1/1/2018 (a full truncate and reload). That is to say, consistent with THEMIS conventions, we will not do incremental loads, where you’re only loading records that have changed since the prior run.
+*	The first time you run phenotype 3.0 you must manually drop your existing N3C_COHORT table. (Just the first time—then you never have to think of it again.)
 
-PERSON_ID must remain consistently associated with the same patient over time and across refreshes. 
+*	**The N3C_CONTROL_MAP table must be maintained from week to week - do not drop or truncate this table.** If you accidentally drop or truncate it, you will not be able to recreate it yourself (so please don’t try!)—just let us know if this happens, and N3C can securely transmit a copy of your prior week’s CONTROL_MAP table back to you so that you can reload it from CSV.
 
-If your CDM contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PERSON_ID  is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.  
+*	PERSON_ID must remain consistently associated with the same patient over time and across refreshes. 
+
+*	Each time you run the scripts, you will export all the data for the whole cohort back to 1/1/2018 (a full truncate and reload for all N3C tables _other than the N3C_CONTROL_MAP_, which must be maintained from week to week). That is to say, consistent with THEMIS conventions, we will not do incremental loads, where you’re only loading records that have changed since the prior run.
 
 ### Preferred Approach 1: R Exporter <a name="preferred1"></a>
 
@@ -195,9 +202,9 @@ Before running the SQL scripts, please closely review the following documentatio
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
 1. In this GitHub repository, navigate to the PhenotypeScripts folder and download or copy the OMOP phenotype script with _your_ RDBMS’s name in the filename. (E.g., if I use Oracle for my CDM, I would download “N3C_phenotype_omop_oracle.sql”)
-    *   **Note**: If your site plans to use a local covid phenotype for N3C instead of the N3C phenotype code you can skip this step. Skim down to “If you’re using a local phenotype” in this document for further instructions.
 2. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
-3. Run the phenotype code in your CDM. The result will be a new table called N3C_COHORT. (You may need to drop the existing N3C_COHORT table first, if you already have one from a prior run.)
+3. Run the phenotype code in your CDM. The result will be a new table called N3C_CONTROL_MAP. 
+	*	**Reminder:** This table should be maintained from week to week - do not drop or truncate this table. If you accidentally drop or truncate it, you will not be able to recreate it yourself (so please don’t try!)—just let us know if this happens, and N3C can securely transmit a copy of your prior week’s CONTROL_MAP table back to you so that you can reload it from CSV.
 4. Back in GitHub, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
 5. Before you run the extract script, you will need to make the following adjustments: 
@@ -309,7 +316,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
   <tr>
    <td>N3C_PHENOTYPE_YN
    </td>
-   <td>Enter Y if you are using the N3C phenotype code to define your cohort; enter N if you are using a local definition
+   <td>Enter Y if you are using the N3C phenotype code to define your cohort; enter N if you are using a local definition (rare)
    </td>
    <td>“Y”
    </td>
@@ -390,7 +397,7 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 
 **_Sub-Directory_**
 
-![Screenshot of Example Sub-Directory](https://i.imgur.com/37Qbz1T.png)
+![Screenshot of Example Sub-Directory](https://imgur.com/3gLKLA7.png)
 
 
 **Example of Required File Format for Submission: DIAGNOSIS table, 4 rows of data**
@@ -399,6 +406,3 @@ Please edit the SQL in the extract script to fill in the necessary data for your
 "1"|"1"|"2008-01-03"|"2010-11-05"|"44814722"|"2"|"2"|"2008-10-04"|"2010-11-01"|"44814722"|"3"|"3"|"2008-01-19"|"2010-10-10"|"44814722"|"4"|"4"|"2009-06-24"|"2010-08-10"|"44814722"|
 ```
 
-## Using a Local Phenotype <a name="local_phenotype"></a>
-
-The OHDSI community suggests you begin with documenting your local phenotype definition using ATLAS. If you do not have a local ATLAS instance, you may utilize the public ATLAS (atlas-covid19.ohdsi.org) to access the latest vocabularies, inclusive of newly loaded LOINC codes. Through the use of a common framework like ATLAS, you can easily share a JSON specification of your phenotype algorithm and numerous forms of SQL which can be inventoried and cataloged in the N3C Phenotype Library for fully transparent, reproducible analyses. Your ATLAS definition should be run in your local SQL dialect such that a local phenotype script should end in creation of a N3C_COHORT table which can then be consumed by the Extract table and Python scripts.
