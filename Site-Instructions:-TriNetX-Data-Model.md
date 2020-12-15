@@ -63,7 +63,7 @@ The following is the process for submitting data to N3C.
 
 *	Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require your TriNetX representative to update the scripts being used. TriNetX will be monitoring these communications and will be making the necessary adjustments.
 
-*	**The N3C_CONTROL_MAP table must be maintained from week to week - TriNetX will maintain this table on your behalf.** If the table is accidentally drop or truncate it, neither you or TriNetX will not be able to recreate it yourself (so please don’t try!)—just let us know if this happens, and N3C can securely transmit a copy of your prior week’s CONTROL_MAP table back to you so that you can reload it from CSV.  
+*	**The N3C_CONTROL_MAP table must be maintained from week to week - TriNetX will maintain this table on your behalf.** If the table is accidentally drop or truncate it, neither you nor TriNetX will be able to recreate it yourself (so please don’t try!)—just let us know if this happens, and N3C can securely transmit a copy of your prior week’s CONTROL_MAP table back to you so that you can reload it from CSV.  
 
 *	Your patient IDs must remain consistently associated with the same patient over time and across refreshes. 
 
