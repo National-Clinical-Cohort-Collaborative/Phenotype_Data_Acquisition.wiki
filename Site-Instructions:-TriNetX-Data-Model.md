@@ -1,30 +1,6 @@
-<!-----
-NEW: Your output is on the clipboard!
-
-NEW: Check the "Supress top comment" to remove this info from the output.
-
-Conversion time: 1.336 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β23
-* Mon May 11 2020 09:12:42 GMT-0700 (PDT)
-* Source doc: Site Instructions: TriNetX Data Model
-* Tables are currently converted to HTML tables.
------>
-
-
 **Site Instructions: TriNetX Data Model**
 
-Last updated 9/15/2020
+Last updated 12/15/2020
 
 The following documentation is intended for sites that plan to use TriNetX to transmit COVID-19 patient data to N3C.
 
@@ -34,8 +10,8 @@ The most important thing to know: **We are here to help!** If you need support f
 * [Governance Prerequisites](#governance)
 * [Technical Requirements and Recommendations](#tech_req)
 * [Data Submission Process Overview](#data_submission)
+	* [Important Notes for Preparing Your Submission](#important)
 	* [The Manifest Table](#manifest)
-* [Using a Local Phenotype](#local_phenotype)
 
 
 ## Governance Prerequisites for Running Data Scripts <a name="governance"></a>
@@ -63,15 +39,19 @@ We also highly recommend making at least a subset of labs with qualitative resul
 
 N3C is designed to accept a HIPAA limited dataset, which can include actual (not shifted) dates and 5-digit ZIPs, city, or state. If you are shifting your dates or are not already making patient ZIPs (and/or city/state) available to TriNetX, we recommend loading actual dates and providing at least the most current ZIP (and/or city/state) for your patients (not worrying about the history).
 
-**4. _Refresh the N3C subset of your data weekly._**
+**4. _Ensure data meets the definition of a HIPAA limited dataset and obfuscate data that could identify your site._**
+
+If your data contains any HIPAA identifiers other than dates and zip code, please remove or obfuscate them prior to transmitting data. For example, if PATID is populated with an identifier, replace it with an encrypted ID. Additionally, if you use National Provider Identifier (NPI) to populate PROVIDERID, replace it with a non-public ID.  
+
+**5. _Refresh the N3C subset of your data weekly._**
 
 Ideally, sites will transmit data to N3C once per week. It is not necessary to refresh the entirety of your data that often, if you are able to limit the refresh to the N3C subset. 
 
 If this rate of refresh is not feasible for your site, we will happily work with you on that--please contact us.
+
 ## Data Submission Process Overview <a name="data_submission"></a>
 
 The following is the process for submitting data to N3C. 
-
 
 
 1. Your TriNetX representative will execute the latest version of Phenotype and Extract scripts, generate the necessary CSV files, and prepare the zip archive compliant with N3C requirements onboard the TriNetX appliance on your behalf.
@@ -79,15 +59,15 @@ The following is the process for submitting data to N3C.
 3. You will download the zip archive from the “download” folder on the TriNetX appliance via SSH/rsync. Please contact your TriNetX representative by e-mail at [N3C@trinetx.com](mailto:N3C@trinetx.com) if you have any issues with accessing this folder.
 4. SFTP the zip file to the destination server. Connection information will be provided by NCATS.
 
-**Important Notes**
+### Important Notes for Preparing Your Submission <a name="important"></a>
 
-Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require your TriNetX representative to update the scripts being used. TriNetX will be monitoring these communications and will be making the necessary adjustments.
+*	Phenotype and extract scripts may change over time--we will send out communications when a change has been made that will require your TriNetX representative to update the scripts being used. TriNetX will be monitoring these communications and will be making the necessary adjustments.
 
-Each time the scripts are executed, the entire patient cohort is generated, and all the data for the whole cohort is exported back to 1/1/2018 (a full truncate and reload). That is to say, we will not do incremental loads, where you’re only loading records that have changed since the prior run.
+*	**The N3C_CONTROL_MAP table must be maintained from week to week - TriNetX will maintain this table on your behalf.** If the table is accidentally drop or truncate it, neither you or TriNetX will not be able to recreate it yourself (so please don’t try!)—just let us know if this happens, and N3C can securely transmit a copy of your prior week’s CONTROL_MAP table back to you so that you can reload it from CSV.  
 
-Your patient IDs must remain consistently associated with the same patient over time and across refreshes. 
+*	Your patient IDs must remain consistently associated with the same patient over time and across refreshes. 
 
-If your data contains any HIPAA identifiers except dates and zip code, please remove or obfuscate them prior to transmitting data. For example, a synthetic identifier should be used for patient ID. Additionally, if you use National Provider Identifier (NPI) to populate provider ID, replace it with a non-public ID.  
+*	Each time the scripts are executed, all the data for the whole cohort is exported back to 1/1/2018 (a full truncate and reload for all N3C tables _other than the N3C_CONTROL_MAP_, which must be maintained from week to week). That is to say, we will not do incremental loads, where you’re only loading records that have changed since the prior run.
 
 ### The Manifest Table <a name="manifest"></a>
 
@@ -240,7 +220,4 @@ With each data payload, we need a table containing information about the sending
 
 Please review the content of this table with your TriNetX representative to ensure the necessary data for your site is reflected in the script before running the extract. For many of the fields, you’ll be able to submit the same information each time. Other fields should be able to be updated dynamically. 
 
-## Using a Local Phenotype <a name="local_phenotype"></a>
-
-We recognize that some sites are already supporting COVID datamarts based on local phenotypes. We want to work with these sites to allow them to contribute data to N3C while also supporting the data consistency and transparency N3C strives for. If your site plans to use a local phenotype, please submit a GitHub Issue to let us know or talk to us about it during Office Hours. After we learn more about your local phenotype, we can advise how to proceed. 
 
