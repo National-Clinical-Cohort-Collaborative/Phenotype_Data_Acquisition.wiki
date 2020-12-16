@@ -1,4 +1,4 @@
-**Site Instructions: ACT Data Model**
+**Instructions for Sites: ACT Data Model**
 
 Last updated 12/8/2020
 
