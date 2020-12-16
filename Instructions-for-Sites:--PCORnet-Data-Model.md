@@ -1,28 +1,4 @@
-<!-----
-NEW: Your output is on the clipboard!
-
-NEW: Check the "Supress top comment" to remove this info from the output.
-
-Conversion time: 1.375 seconds.
-
-
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β23
-* Thu May 07 2020 06:31:01 GMT-0700 (PDT)
-* Source doc: Site Instructions: PCORnet Data Model
-* Tables are currently converted to HTML tables.
------>
-
-
-**Site Instructions: PCORnet Data Model**
+**Instructions for Sites: PCORnet Data Model**
 
 Last updated 12/8/2020
 
