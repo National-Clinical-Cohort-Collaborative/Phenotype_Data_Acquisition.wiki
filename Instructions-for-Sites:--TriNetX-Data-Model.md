@@ -1,4 +1,4 @@
-**Site Instructions: TriNetX Data Model**
+Instructions for Sites: TriNetX Data Model**
 
 Last updated 12/15/2020
 
