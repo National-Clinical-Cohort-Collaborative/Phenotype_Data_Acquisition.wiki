@@ -22,20 +22,12 @@ Conversion notes:
 ----->
 
 
-**COVID-19 Phenotype Documentation, Version 3.0 (Last updated 11/12/2020)**
+**COVID-19 Phenotype Documentation, Version 3.1 (Last updated 2/9/2021)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of COVID-19, and demographically match those cases to controls who have tested negative/equivocal for COVID-19, at a ratio of 1:2 (cases:controls).
 
 **Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
 
-**#########################################**
-
-**Changelog (from version 2.2)**
-
-
-
-*   Asymptomatic controls (patients with a negative/equivocal test and a Z11.59 diagnosis code) have been reintroduced to the pool of potential controls.
-*   We are no longer pulling all patients with negative/equivocal tests, but rather a subset. Patients who test negative/equivocal are now matched to positive and presumptive positive cases based on age, sex, race, and ethnicity. Demographically matched controls are randomly sampled until each case has two matching controls. 
 
 **#########################################**
 
@@ -627,6 +619,14 @@ Conversion notes:
    </td>
   </tr>
   <tr>
+   <td>95209-3**
+   </td>
+   <td>SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
    <td>NULL*
    </td>
    <td>Upper(Name) LIKE ‘%COVID-19%’
@@ -691,6 +691,30 @@ Conversion notes:
    <td>Strong positive
    </td>
    <td>Code effective as of 4/1/2020
+   </td>
+  </tr>
+<tr>
+   <td>J12.82**
+   </td>
+   <td>Pneumonia due to coronavirus disease 2019
+   </td>
+   <td>
+   </td>
+   <td>Strong positive
+   </td>
+   <td>Code effective as of 1/1/2021
+   </td>
+  </tr>
+<tr>
+   <td>M35.81**
+   </td>
+   <td>Multisystem inflammatory syndrome
+   </td>
+   <td>
+   </td>
+   <td>Strong positive
+   </td>
+   <td>Code effective as of 1/1/2021
    </td>
   </tr>
   <tr>
@@ -1208,6 +1232,7 @@ Conversion notes:
   </tr>
 </table>
 
+**New ICD-10s added in this phenotype version
 
 **OMOP-only codes (“emergency codes” used as placeholders; only applies to OMOP)**
 
