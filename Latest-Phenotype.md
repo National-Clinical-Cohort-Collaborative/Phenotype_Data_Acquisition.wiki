@@ -22,7 +22,7 @@ Conversion notes:
 ----->
 
 
-**COVID-19 Phenotype Documentation, Version 3.1 (Last updated 2/9/2021)**
+**COVID-19 Phenotype Documentation, Versions 3.1 and 3.2 (Last updated 3/17/2021)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of COVID-19, and demographically match those cases to controls who have tested negative/equivocal for COVID-19, at a ratio of 1:2 (cases:controls).
 
