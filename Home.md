@@ -6,10 +6,11 @@ If you have comments on the phenotype, the phenotype code, the extraction code, 
 
 **Looking for documentation? Pick your data model below.**
 
-[PCORnet documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-PCORnet-Data-Model)
+[PCORnet documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Instructions-for-Sites:--PCORnet-Data-Model)
 
-[OMOP documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-OMOP-Data-Model)
 
-[TriNetX Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-TriNetX-Data-Model)
+[OMOP documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Instructions-for-Sites:-OMOP-Data-Model)
 
-[ACT Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Site-Instructions:-ACT-Data-Model)
+[TriNetX Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Instructions-for-Sites:--TriNetX-Data-Model)
+
+[ACT Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Instructions-for-Sites:-ACT-Data-Model)
