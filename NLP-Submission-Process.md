@@ -24,8 +24,11 @@ Conversion notes:
 
 **If you are reading this, you are** an N3C site that has either already agreed to take part in the optional natural language processing (NLP) component of data extraction, or a site that is curious about the steps necessary to participate. Either way, welcome!
 
-**First thing’s first:** If you have not already contacted the Mayo Clinic OHNLP team leading the NLP effort to express your interest in participating, please reach out to RSTNLP&lt;at>mayo.edu  as soon as possible. The Mayo team can set up an orientation meeting for you and your team to get you started.
+**First thing’s first:** If you have not already contacted the Mayo Clinic OHNLP team leading the NLP effort to express your interest in participating, please reach out to RSTNLP&lt;at>mayo.edu  as soon as possible. The Mayo team can set up an orientation meeting for you and your team to get you started. 
 
+The process will work as shown in this flow chart; detailed descriptions of each step can be found below.
+
+![Flow diagram](https://imgur.com/YyMkYsq.png)
 
 ## **Detailed Steps**
 
