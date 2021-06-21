@@ -22,7 +22,7 @@ Conversion notes:
 ----->
 
 
-**COVID-19 Phenotype Documentation, Versions 3.1 and 3.2 (Last updated 3/17/2021)**
+**COVID-19 Phenotype Documentation, Version 3.3 (Last updated 6/4/2021)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of COVID-19, and demographically match (on age group, sex, race, and ethnicity) those cases to controls who have tested negative/equivocal for COVID-19, at a ratio of 1:2 (cases:controls).
 
@@ -619,9 +619,137 @@ Conversion notes:
    </td>
   </tr>
   <tr>
-   <td>95209-3**
+   <td>95209-3
    </td>
    <td>SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95542-7**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood 
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95608-6**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95609-4**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory specimen 
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95824-9**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1ab region [Presence] in Saliva (oral fluid)
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95825-6**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in DBS
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95826-4**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA panel - Saliva
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95970-0**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) specific TCRB gene rearrangements [Presence] in Blood
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95971-8**
+   </td>
+   <td>SARS-CoV-2 stimulated gamma interferon [Presence] in Blood
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95972-6**
+   </td>
+   <td>SARS-CoV-2 stimulated gamma interferon release by T-cells [Units/volume]
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>95973-4**
+   </td>
+   <td>SARS-CoV-2 stimulated gamma interferon release by T-cells [Units/volume] in Blood
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>96091-4**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Saliva (oral fluid)
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>96119-3**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>96120-1**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Lower respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>96123-5**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Upper respiratory specimen
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>96448-6**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Saliva (oral fluid) 
+   </td>
+   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   </td>
+  </tr>
+  <tr>
+   <td>96603-6**
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S protein RBD neutralizing antibody [Presence] in Serum or Plasma
    </td>
    <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
    </td>
@@ -694,7 +822,7 @@ Conversion notes:
    </td>
   </tr>
 <tr>
-   <td>J12.82**
+   <td>J12.82
    </td>
    <td>Pneumonia due to coronavirus disease 2019
    </td>
@@ -706,7 +834,7 @@ Conversion notes:
    </td>
   </tr>
 <tr>
-   <td>M35.81**
+   <td>M35.81
    </td>
    <td>Multisystem inflammatory syndrome
    </td>
