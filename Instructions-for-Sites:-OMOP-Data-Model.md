@@ -1,6 +1,6 @@
 Instructions for Sites: OMOP Data Model**
 
-Last updated 12/8/2020
+Last updated 9/24/2021
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit COVID patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
@@ -121,7 +121,7 @@ If this rate of refresh is not feasible for your site, we will happily work with
 
 **6. _Ensure you have populated the minimum necessary tables for the OMOP CDM._**
 
-As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm53.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm53.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm53.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm53.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm53.html#drug_exposure), [PROCEDURE-OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm53.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm53.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm531.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm53.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm531.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm53.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm53.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm53.html#condition_era), and [DEATH](https://ohdsi.github.io/CommonDataModel/cdm53.html#death) tables.  
+As you build your OMOP CDM, we understand that some OMOP domains/tables may not be applicable to your site-level use cases. In the extract script, we are pulling the [PERSON](https://ohdsi.github.io/CommonDataModel/cdm53.html#person), [OBSERVATION_PERIOD](https://ohdsi.github.io/CommonDataModel/cdm53.html#observation_period), [VISIT_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm53.html#visit_occurrence), [CONDITION_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm53.html#condition_occurrence), [DRUG_EXPOSURE](https://ohdsi.github.io/CommonDataModel/cdm53.html#drug_exposure), [PROCEDURE_OCCURRENCE](https://ohdsi.github.io/CommonDataModel/cdm53.html#procedure_occurrence), [MEASUREMENT](https://ohdsi.github.io/CommonDataModel/cdm53.html#measurement), [OBSERVATION](https://ohdsi.github.io/CommonDataModel/cdm53.html#observation), [LOCATION](https://ohdsi.github.io/CommonDataModel/cdm53.html#location), [CARE_SITE](https://ohdsi.github.io/CommonDataModel/cdm53.html#care_site), [PROVIDER](https://ohdsi.github.io/CommonDataModel/cdm53.html#provider), [DRUG_ERA](https://ohdsi.github.io/CommonDataModel/cdm53.html#drug_era), [CONDITION_ERA](https://ohdsi.github.io/CommonDataModel/cdm53.html#condition_era), and [DEATH](https://ohdsi.github.io/CommonDataModel/cdm53.html#death) tables.  
 
 **WARNING:** If you are missing a table, **we need you to create an empty shell table**. Otherwise, the ingestion process will break and you will receive a notice from the DI&H team.
 
