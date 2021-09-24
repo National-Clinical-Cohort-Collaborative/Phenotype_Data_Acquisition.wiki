@@ -138,7 +138,7 @@ The following is the process for submitting data to N3C. Sites may choose from t
 *	**Preferred Approach**: All sites are strongly encouraged to use the OMOP (R) or Python Exporters found in the Exporters folder. This will ensure uniform data exports, which is critical to the data harmonization process. 
 *	**Alternative Approach**: Alternatively, sites may run the phenotype and extract SQL independent of the OMOPExporter script. If your site chooses this option, please closely review and follow the export specifications outlined in this documentation.
 
-If you are interested in using the R or Python Exporter but have questions, please submit a GitHub Issue or ask us during our weekly office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We'd be happy to help you out.
+If you are interested in using the R or Python Exporter but have questions, please submit a GitHub Issue or ask us during Phenotype & Data Acquisition office hours ([See N3C Calendar](https://covid.cd2h.org/N3C_calendar)). We'd be happy to help you out.
 
 ### Important Notes for Preparing Your Submission <a name="important"></a>
 
