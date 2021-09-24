@@ -1,4 +1,4 @@
-Instructions for Sites: OMOP Data Model**
+**Instructions for Sites: OMOP Data Model**
 
 Last updated 9/24/2021
 
