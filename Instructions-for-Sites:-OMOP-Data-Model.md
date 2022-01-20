@@ -1,6 +1,6 @@
 **Instructions for Sites: OMOP Data Model**
 
-Last updated 9/24/2021
+Last updated 1/20/2022
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3) (CDM) to transmit COVID patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions.
 
@@ -101,7 +101,7 @@ We also highly recommend loading at least a subset of labs with qualitative resu
 </tr>
 </table>
 
-For additional assistance during ETL, consult the OHDSI community coding guidance issued here: [https://github.com/OHDSI/Covid-19/wiki/Release](https://github.com/OHDSI/Covid-19/wiki/Release). You may also reach out to the OHDSI EHR Working Group, who meet every other Friday at 10AM EST (Check: [The EHR Data to OMOP CDM Workgroup OHDSI Forum Thread](https://forums.ohdsi.org/t/ehr-data-to-omop-cdm-work-group/5222/) to know when the next meeting will occur), for additional guidance and to discuss questions around newly released coding.
+For additional assistance during ETL, consult the OHDSI community coding guidance issued here: [https://github.com/OHDSI/Covid-19/wiki/Release](https://github.com/OHDSI/Covid-19/wiki/Release). You may also reach out to the OHDSI Healthcare Systems Interest Group (formerly Electronic Health Record WG), who meet every other Monday at 10AM EST (Check: [Upcoming Working Group Calls](https://www.ohdsi.org/upcoming-working-group-calls/)) to know when the next meeting will occur), for additional guidance and to discuss questions around newly released coding.
 
 **3. _Load the LOCATION  table, if not already doing so._**
 
