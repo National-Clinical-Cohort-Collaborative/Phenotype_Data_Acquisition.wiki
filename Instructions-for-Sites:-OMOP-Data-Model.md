@@ -2,7 +2,7 @@
 
 Last updated 1/20/2022
 
-The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3) (CDM) to transmit COVID patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions. (*NOTE: If you are planning to migrate to V5.4 and use the N3C extract code as-is, there should be no issues in continuing to send your payloads.*)
+The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3) (CDM) to transmit COVID patient data to N3C. If you are on v5.2, please reach out to confirm the small tweaks between these two versions. (*NOTE: If you are planning to migrate to V5.4 and use the N3C extract code as-is, there should be minimal issues in continuing to send your payloads.*)
 
 By choosing to submit in the OMOP CDM, you are also choosing to uphold [OHDSI THEMIS conventions](https://ohdsi.github.io/CommonDataModel/dataModelConventions.html). As such, you may receive notifications from the Data Ingestion & Harmonization team for non-compliance with OMOP convention. Some may be permissible but others, such as the omission of required tables, may be deal breakers in getting your payload included in the Enclave release set. We appreciate your help in resolving these errors and contributing to this important research project.
 
