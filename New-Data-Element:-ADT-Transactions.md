@@ -1,4 +1,10 @@
-**NOTE - This version is currently under review. Final version expected to be published by EOD 2/2/2022. **
+In service of our goal to provide the richest possible dataset to support COVID-19 and long-COVID research, we are seeking sites willing to add new data elements to their common data models (and therefore N3C payloads). It is unlikely that you are supporting any of the below data elements already (though let us know if you are!); for this reason, we are providing guidance for extracting and mapping data elements and templates that you can use to store these data in your local CDMs, which will then flow through to your N3C payloads.
+
+**So that we can process everyone’s payloads consistently, we ask that you use these design templates if you are going to provide these data elements.**
+
+Have questions? Need to discuss how to apply this guidance at your site? Please reach out via the PASC Slack in the #data-enhancements channel.
+
+Important Note on Privacy & Source/Raw Fields: These specifications require the inclusion of source/raw fields in some instances. Sites should verify these data fields do not include personally identifiable information before submitting data to N3C. 
 
 ## Contents
 * [Overview](#overview)
@@ -241,7 +247,7 @@ _OBS_GEN Template for ADT Transactions_
    </td>
    <td>{datetime of transfer in event}
    </td>
-   <td>{time of transfer in event
+   <td>{time of transfer in event}
    </td>
    <td>{datetime of transfer out event}
    </td>
