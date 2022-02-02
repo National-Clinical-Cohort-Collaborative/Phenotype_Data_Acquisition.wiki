@@ -1,40 +1,27 @@
-<!-- Output copied to clipboard! -->
+In service of our goal to provide the richest possible dataset to support COVID-19 and long-COVID research, we are seeking sites willing to add new data elements to their common data models (and therefore N3C payloads). It is unlikely that you are supporting any of the below data elements already (though let us know if you are!); for this reason, we are providing guidance for extracting and mapping data elements and templates that you can use to store these data in your local CDMs, which will then flow through to your N3C payloads.
 
-<!-----
-NEW: Check the "Suppress top comment" option to remove this info from the output.
+**So that we can process everyone’s payloads consistently, we ask that you use these design templates if you are going to provide these data elements.**
 
-Conversion time: 0.756 seconds.
+Have questions? Need to discuss how to apply this guidance at your site? Please reach out via the PASC Slack in the #data-enhancements channel.
 
+## Contents
+* [Overview](#overview)
+* [How should we structure the data?](#how)
+	* [OMOP](#omop)
+	* [PCORnet](#pcornet)
+	* [i2b2/ACT](#act)
+	* [TriNetX](#tri)
 
-Using this Markdown file:
-
-1. Paste this output into your source file.
-2. See the notes and action items below regarding this conversion run.
-3. Check the rendered output (headings, lists, code blocks, tables) for proper
-   formatting and use a linkchecker before you publish this page.
-
-Conversion notes:
-
-* Docs to Markdown version 1.0β31
-* Thu Dec 02 2021 14:54:34 GMT-0800 (PST)
-* Source doc: New Row Design Wiki Draft
-* Tables are currently converted to HTML tables.
------>
-
-
-In service of our goal to provide the richest possible dataset to support COVID-19 and long-COVID research, we are seeking sites willing to add new data elements to their common data models (and therefore N3C payloads). It is unlikely that you are supporting any of the below data elements already (though let us know if you are!); for this reason, we are providing design templates that you can use to store these data in your local CDMs, which will then flow through to your N3C payloads.
-
-So that we can process everyone’s payloads consistently, we ask that you use these design templates if you are going to provide these data elements. If there are barriers to using these designs at your site and you need an alternative, please reach out via Slack, office hours, or email.
-
-**<span style="text-decoration:underline;">New Data Element: Long-COVID Clinic Visits</span>**
+# Overview <a name="overview"></a>
 
 **Why is this important?** If your site has a long-COVID specialty clinic, knowing which patients visit that clinic and when will help improve our understanding of long-COVID care trajectories and patterns.
 
 **What sites should implement this?** Sites with long-COVID specialty clinics. (Sites without such clinics should skip this data element.)
 
-**How should we structure the data?** We have separate instructions for each data model below. 
+# How should we structure the data? <a name="how"></a>
+We have separate instructions for each data model below. 
 
-**_OMOP_**
+## OMOP <a name="omop"></a>
 
 OMOP sites will use the OBSERVATION table to store this information. We have created a custom N3C concept_id to reflect a long-COVID clinic visit (concept_id = 2004207791). That concept_id has been added to the N3C OMOP vocabulary tables inside the enclave. The ID number chosen was arbitrary. If it collides with a custom concept_id that you use locally, please let us know.  
 
@@ -120,7 +107,7 @@ _Example_
 </table>
 
 
-**_PCORnet_**
+## PCORnet<a name="pcornet"></a>
 
 PCORnet sites will use the OBS_GEN table to store this information. We have created an OBSGEN_TYPE and OBSGEN_CODE to reflect a long-COVID clinic visit.
 
@@ -204,7 +191,7 @@ _Example_
 </table>
 
 
-**_i2b2/ACT_**
+## i2b2/ACT <a name="act"></a>
 
 ACT sites will use the OBSERVATION_FACT table to store this information. We have created a custom N3C concept_cd to reflect a long-COVID clinic visit (concept_cd =N3C:long-covid clinic). Please reserve the “N3C:” scheme for all N3C custom codes in the future.
 
@@ -262,6 +249,6 @@ _Example_
   </tr>
 </table>
 
-**_TriNetX_**
+## TriNetX <a name="tri"></a>
 
 If you are populating your TriNetX data from one of the data models above, the best approach would be to use one of the above approaches in your upstream data, and then allow those data to flow through to TriNetX. If you are populating TriNetX directly from your EHR or a custom data warehouse, please reach out to {n3c at trinetx dot com}. It is also helpful if you let the N3C team know (via Slack, email, or GitHub issue) if and when you plan to add this enriched data, so that we know to look out for it.
