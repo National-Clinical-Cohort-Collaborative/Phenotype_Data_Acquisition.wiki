@@ -1,5 +1,3 @@
-** This version is under review. A final version will be made available shortly **
-
 In service of our goal to provide the richest possible dataset to support COVID-19 and long-COVID research, we are seeking sites willing to add new data elements to their common data models (and therefore N3C payloads). It is unlikely that you are supporting any of the below data elements already (though let us know if you are!); for this reason, we are providing guidance for extracting and mapping data elements and templates that you can use to store these data in your local CDMs, which will then flow through to your N3C payloads.
 
 **So that we can process everyone’s payloads consistently, we ask that you use these design templates if you are going to provide these data elements.**
@@ -11,7 +9,7 @@ Have questions? Need to discuss how to apply this guidance at your site? Please 
 * [Mapping SDOH Data](#mapping)
 	* [Shared Community Mappings](#shared)
 	* [Mapping SDOH to LOINC](#loinc)
-        * [Example](#example)
+	* [Example LOINC Question and Answer Mappings](#example)   
 	* [Difficulty Finding Mappings?](#difficulty)
 * [How should we structure the data?](#how)
 	* [OMOP](#omop)
@@ -69,7 +67,7 @@ Source SDOH responses should be mapped to LOINC Answer codes. The selected LOINC
 The most straightforward way to find valid LOINCs is to simply search for your local question on the [LOINC website](https://loinc.org/) or [Athena](https://athena.ohdsi.org/) tool. When checking for valid LOINC answers, be sure you are looking at the [full list of LOINC answers](https://loinc.org/answer-file/). 
 
 
-### Example LOINC Question and Answer Mappings <a name="example"></a>
+## Example LOINC Question and Answer Mappings <a name="example"></a>
 
 First, find a LOINC code match for the question in your source data. 
 
