@@ -14,3 +14,13 @@ If you have comments on the phenotype, the phenotype code, the extraction code, 
 [TriNetX Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Instructions-for-Sites:--TriNetX-Data-Model)
 
 [ACT Documentation](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Instructions-for-Sites:-ACT-Data-Model)
+
+**Looking for guidance on 2022 Data Enhancements?**
+
+[Long COVID Clinic](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/New-Data-Element:-Long-COVID-Clinic)
+
+[ADT Transaction](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/New-Data-Element:-ADT-Transactions)
+
+[Social Determinants of Health](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/New-Data-Element:-Social-Determinants-of-Health)
+
+Ventilator/Oxygen Data - Coming soon
