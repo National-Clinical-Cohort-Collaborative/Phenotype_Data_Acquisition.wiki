@@ -51,7 +51,7 @@ In order to ensure usability in the N3C Enclave, SDOH variables must be mapped t
 
 ## Shared Community Mappings <a name="shared"></a>
 
-We have created a [shared mappings spreadsheet](https://docs.google.com/spreadsheets/d/1hvBT-Kd2PqmyFcldlnBmJvQw8YMXsNdoLDNIuzGxJDM/edit?usp=sharing) for sites to reference and contribute to. At the time of publication, this spreadsheet is primarily driven by the Epic SDOH module. As you identify additional mappings for other EHRs or homegrown SDOH modules, please add your mappings to this list. Your additions will be important for downstream data harmonization.
+We have created a [shared mappings spreadsheet](https://docs.google.com/spreadsheets/d/1hvBT-Kd2PqmyFcldlnBmJvQw8YMXsNdoLDNIuzGxJDM/edit?usp=sharing) for sites to reference and contribute to. At the time of publication, this spreadsheet is primarily driven by the Epic SDOH module. **As you identify additional mappings for other EHRs or homegrown SDOH modules, please add your mappings to this list.** Your additions will be important for downstream data harmonization.
 
 We also ask that sites add to our list of Unmappable SDOH in this spreadsheet. This will allow us to identify areas that may require custom mappings. As we better understand the variation in SDOH across sites and limitations of mapping to LOINC, we will work with the community to develop custom, but consistent, codes if needed. 
 
