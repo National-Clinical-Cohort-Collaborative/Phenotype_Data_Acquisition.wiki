@@ -414,7 +414,7 @@ _OBSERVATION_FACT Example for SDOH Facts_
    </td>
    <td>T
    </td>
-   <td>LA32-8
+   <td>LOINC:LA32-8
    </td>
   </tr>
 </table>
