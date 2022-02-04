@@ -340,7 +340,7 @@ _OBS_GEN Example for SDOH_
 
  
 
-ACT sites will use the OBSERVATION_FACT table to record SDOH facts. The N3C SDOH facts will use  standardized coding for both the question and answers (typically LOINC as described abvoe). The code representing the question will be stored in the concept_cd column and the answer will be stored as a standardized code, usually representing an enumerated type, in the valueflag_cd column. The valtype_cd will be ‘T’ indicating that the fact will be an enumerated type or text. All other i2b2 ETL fact rules apply including corresponding visit_dimension and patient_dimension row entries.  (Fields not shown in the example are not required for N3C and may be _null_.) 
+ACT sites will use the OBSERVATION_FACT table to record SDOH facts. The N3C SDOH facts will use  standardized coding for both the question and answers (typically LOINC as described above). The code representing the question will be stored in the concept_cd column and the answer will be stored as a standardized code, usually representing an enumerated type, in the valueflag_cd column. The valtype_cd will be ‘T’ indicating that the fact will be an enumerated type or text. Remember that the modifier_cd must be set to '@' to enable query by value in i2b2. All other i2b2 ETL fact rules apply including corresponding visit_dimension and patient_dimension row entries.  (Fields not shown in the example are not required for N3C and may be _null_.) 
 
 _OBSERVATION_FACT Template for SDOH Facts_
 
@@ -357,6 +357,8 @@ _OBSERVATION_FACT Template for SDOH Facts_
    </td>
    <td>concept_cd
    </td>
+   <td>modifier_cd
+   </td>
    <td>valtype_cd
    </td>
    <td>valueflag_cd
@@ -372,6 +374,8 @@ _OBSERVATION_FACT Template for SDOH Facts_
    <td>{patient attached to the visit}
    </td>
    <td>{question LOINC code}
+   </td>
+   <td>@
    </td>
    <td>T
    </td>
@@ -396,6 +400,8 @@ _OBSERVATION_FACT Example for SDOH Facts_
    </td>
    <td>concept_cd
    </td>
+   <td>modifier_cd
+   </td>
    <td>valtype_cd
    </td>
    <td>valueflag_cd
@@ -411,6 +417,8 @@ _OBSERVATION_FACT Example for SDOH Facts_
    <td>3456789
    </td>
    <td>LOINC:93033-9
+   </td>
+   <td>@
    </td>
    <td>T
    </td>
