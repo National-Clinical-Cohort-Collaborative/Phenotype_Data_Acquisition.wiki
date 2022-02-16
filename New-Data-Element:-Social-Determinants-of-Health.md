@@ -37,6 +37,7 @@ Sites that routinely collect SDOH information from patients. Often this will be 
 
 * SDOH-related questions and responses from patients collected in a standardized manner (often in an SDOH module). 
 * Though there are many SDOH, we have focused on six for inclusion: financial resource strain, food insecurity, social connectedness, stress, transportation, and housing. Sites should submit data in all areas for which they have source data available. 
+* Please retain raw/source values for SDOH questions and answers in the appropriate fields in your CDM. There may be a future need to include these data in the extract. Additional guidance will be provided if this happens. 
 * This SDOH data enhancement does not include area-level variables, social history variables (e.g., alcohol use, drug use), nor demographic variables collected elsewhere (e.g., race, ethnicity).  
 
 **Sourcing SDOH Data**
