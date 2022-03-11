@@ -22,7 +22,7 @@ Conversion notes:
 ----->
 
 
-**COVID-19 Phenotype Documentation, Version 3.3 (Last updated 6/4/2021)**
+**COVID-19 Phenotype Documentation, Version 4.0 (Last updated 3/11/2022)**
 
 **Objective**: To identify lab-confirmed, suspected, and possible cases of COVID-19, and demographically match (on age group, sex, race, and ethnicity) those cases to controls who have tested negative/equivocal for COVID-19, at a ratio of 1:2 (cases:controls).
 
@@ -62,560 +62,16 @@ Conversion notes:
 
 **#########################################**
 
-**Labs**
-
+**Labs:**
+This list has changed significantly from prior versions of the phenotype. As of Phenotype 4.0, we are no longer including labs with a quantitative result, as those labs would never match our “Positive” result criteria and just add to processing time unnecessarily. We also exclude panels, variants, lineage, SARS-related coronavirus tests not specific to SARS-CoV-2. Note that these excluded labs _will still flow into N3C_–they will just not be used as selection criteria.
 
 <table>
   <tr>
-   <td><strong>LOINC Code</strong>
+   <td>LOINC Code
    </td>
-   <td><strong>Name</strong>
+   <td>Long Common Name
    </td>
-   <td><strong>Provenance</strong>
-   </td>
-  </tr>
-  <tr>
-   <td>94306-8
-   </td>
-   <td>SARS coronavirus 2 RNA panel, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94307-6
-   </td>
-   <td>SARS-CoV-2 N gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94308-4
-   </td>
-   <td>SARS-CoV-2 N gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94309-2
-   </td>
-   <td>SARS-CoV-2 RNA, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94311-8
-   </td>
-   <td>SARS-CoV-2 N gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94312-6
-   </td>
-   <td>SARS-CoV-2 N gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94314-2
-   </td>
-   <td>SARS-CoV-2 RdRp gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94316-7
-   </td>
-   <td>SARS-CoV-2 N gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94500-6
-   </td>
-   <td>SARS-CoV-2 RNA, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94503-0
-   </td>
-   <td>SARS coronavirus 2 IgG and IgM panel, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94504-8
-   </td>
-   <td>SARS coronavirus 2 IgG and IgM panel, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94505-5
-   </td>
-   <td>SARS-CoV-2 IgG, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94506-3
-   </td>
-   <td>SARS-CoV-2 IgM, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94507-1
-   </td>
-   <td>SARS-CoV-2 IgG, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94508-9
-   </td>
-   <td>SARS-CoV-2 IgM, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94510-5
-   </td>
-   <td>SARS-CoV-2 N gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94511-3
-   </td>
-   <td>SARS-CoV-2 ORF1ab region, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94531-1
-   </td>
-   <td>SARS coronavirus 2 RNA panel, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94533-7
-   </td>
-   <td>SARS-CoV-2 N gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94534-5
-   </td>
-   <td>SARS-CoV-2 RdRp gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94547-7
-   </td>
-   <td>SARS-CoV-2 IgG + IgM, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94558-4
-   </td>
-   <td>SARS-CoV-2 Ag, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94559-2
-   </td>
-   <td>SARS-CoV-2 ORF1ab region, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94562-6
-   </td>
-   <td>SARS-CoV-2 IgA, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94563-4
-   </td>
-   <td>SARS-CoV-2 IgG, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94564-2
-   </td>
-   <td>SARS-CoV-2 IgM, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94565-9
-   </td>
-   <td>SARS-CoV-2 RNA, nasopharyngeal specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94639-2
-   </td>
-   <td>SARS-CoV-2 ORF1ab region, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94640-0
-   </td>
-   <td>SARS-CoV-2 S gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94641-8
-   </td>
-   <td>SARS-CoV-2 S gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94642-6
-   </td>
-   <td>SARS-CoV-2 S gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94643-4
-   </td>
-   <td>SARS-CoV-2 S gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94644-2
-   </td>
-   <td>SARS-CoV-2 ORF1ab region, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94645-9
-   </td>
-   <td>SARS-CoV-2 RdRp gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94646-7
-   </td>
-   <td>SARS-CoV-2 RdRp gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94660-8
-   </td>
-   <td>SARS-CoV-2 RNA, serum/plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94661-6
-   </td>
-   <td>SARS-CoV-2 antibody interpretation
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94720-0
-   </td>
-   <td>SARS-CoV-2 IgA, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94745-7
-   </td>
-   <td>SARS-CoV-2 RNA, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94746-5
-   </td>
-   <td>SARS-CoV-2 RNA, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94756-4
-   </td>
-   <td>SARS-CoV-2 N gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94757-2
-   </td>
-   <td>SARS-CoV-2 N gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94759-8
-   </td>
-   <td>SARS-CoV-2 N overall result, nasopharyngeal specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94760-6
-   </td>
-   <td>SARS-CoV-2 N gene result, nasopharyngeal specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94761-4
-   </td>
-   <td>SARS-CoV-2 IgG Ab, DBS
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94762-2
-   </td>
-   <td>SARS-CoV-2 Ab qualitative
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94763-0
-   </td>
-   <td>SARS-CoV-2, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94764-8
-   </td>
-   <td>SARS-CoV-2 whole genome
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94766-3
-   </td>
-   <td>SARS-CoV-2 N gene, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94767-1
-   </td>
-   <td>SARS-CoV-2 S gene, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94768-9
-   </td>
-   <td>SARS-CoV-2 IgA, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94769-7
-   </td>
-   <td>SARS-CoV-2 IgA, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94819-0
-   </td>
-   <td>SARS-CoV-2 N gene, unspecified specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94822-4
-   </td>
-   <td>SARS-CoV-2 RNA, saliva
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>94845-5
-   </td>
-   <td>SARS-CoV-2 RNA, saliva
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95125-1
-   </td>
-   <td>SARS-CoV-2 IgA+IgM, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95406-5
-   </td>
-   <td>SARS-CoV-2 RNA, nose
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95409-9
-   </td>
-   <td>SARS-CoV-2 N gene, nose
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95410-7
-   </td>
-   <td>SARS-CoV-2 neutralizing antibody, serum
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95411-5
-   </td>
-   <td>SARS-CoV-2 neutralizing antibody, serum
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95416-4
-   </td>
-   <td>SARS-CoV-2 IgM Ab, DBS
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95424-8
-   </td>
-   <td>SARS-CoV-2 RNA, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95425-5
-   </td>
-   <td>SARS-CoV-2 N gene, saliva
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95427-1
-   </td>
-   <td>SARS-CoV-2 IgA Ab, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95428-9
-   </td>
-   <td>SARS-CoV-2 IgM Ab, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95429-7
-   </td>
-   <td>SARS-CoV-2 IgG Ab, serum or plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95521-1
-   </td>
-   <td>SARS-CoV-2 N gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95522-9
-   </td>
-   <td>SARS-CoV-2 N gene, respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>LOINC Version
    </td>
   </tr>
   <tr>
@@ -623,154 +79,604 @@ Conversion notes:
    </td>
    <td>SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.68
    </td>
   </tr>
   <tr>
-   <td>95542-7**
+   <td>94763-0
    </td>
-   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood 
+   <td>SARS-CoV-2 (COVID-19) [Presence] in Specimen by Organism specific culture
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95608-6**
-   </td>
-   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.68
    </td>
   </tr>
   <tr>
-   <td>95609-4**
+   <td>94762-2
    </td>
-   <td>SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory specimen 
+   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma by Immunoassay
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95824-9**
-   </td>
-   <td>SARS-CoV-2 (COVID-19) ORF1ab region [Presence] in Saliva (oral fluid)
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.68
    </td>
   </tr>
   <tr>
-   <td>95825-6**
+   <td>94558-4
    </td>
-   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in DBS
+   <td>SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95826-4**
-   </td>
-   <td>SARS-CoV-2 (COVID-19) RNA panel - Saliva
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.68
    </td>
   </tr>
   <tr>
-   <td>95970-0**
+   <td>94562-6
    </td>
-   <td>SARS-CoV-2 (COVID-19) specific TCRB gene rearrangements [Presence] in Blood
+   <td>SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum or Plasma by Immunoassay
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.68
    </td>
   </tr>
   <tr>
-   <td>95971-8**
+   <td>94768-9
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>95125-1
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgA+IgM [Presence] in Serum or Plasma by Immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94761-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgG Ab [Presence] in DBS by Immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94563-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94507-1
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94547-7
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>95416-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgM Ab [Presence] in DBS by Immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94564-2
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgM Ab [Presence] in Serum or Plasma by Immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94508-9
+   </td>
+   <td>SARS-CoV-2 (COVID-19) IgM Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94760-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Nasopharynx by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>95409-9
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Nose by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94533-7
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94756-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Respiratory specimen by Nucleic acid amplification using CDC primer-probe set N1
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94757-2
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Respiratory specimen by Nucleic acid amplification using CDC primer-probe set N2
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94766-3
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Serum or Plasma by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94316-7
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94307-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by Nucleic acid amplification using CDC primer-probe set N1
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94308-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by Nucleic acid amplification using CDC primer-probe set N2
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>95411-5
+   </td>
+   <td>SARS-CoV-2 (COVID-19) neutralizing antibody [Presence] in Serum by pVNT
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94559-2
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1ab region [Presence] in Respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94639-2
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1ab region [Presence] in Specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94534-5
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94314-2
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94565-9
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with non-probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94759-8
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>95406-5
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Nose by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94500-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94845-5
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Saliva (oral fluid) by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94822-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Saliva (oral fluid) by Sequencing
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94660-8
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Serum or Plasma by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94309-2
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94640-0
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94767-1
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S gene [Presence] in Serum or Plasma by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>94641-8
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S gene [Presence] in Specimen by NAA with probe detection
+   </td>
+   <td>2.68
+   </td>
+  </tr>
+  <tr>
+   <td>95825-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in DBS by Immunoassay
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95542-7
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>96119-3
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95425-5
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Saliva (oral fluid) by NAA with probe detection
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>96448-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Saliva (oral fluid) by Nucleic acid amplification using CDC primer-probe set N1
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95824-9
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1ab region [Presence] in Saliva (oral fluid) by NAA with probe detection
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>96120-1
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Lower respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>96091-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Saliva (oral fluid) by NAA with probe detection
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>96123-5
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Upper respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95608-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen by NAA with non-probe detection
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95424-8
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen by Sequencing
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95609-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory specimen by Sequencing
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>96603-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S protein RBD neutralizing antibody [Presence] in Serum or Plasma by sVNT
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95970-0
+   </td>
+   <td>SARS-CoV-2 (COVID-19) specific TCRB gene rearrangements [Presence] in Blood by Sequencing
+   </td>
+   <td>2.69
+   </td>
+  </tr>
+  <tr>
+   <td>95971-8
    </td>
    <td>SARS-CoV-2 stimulated gamma interferon [Presence] in Blood
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.69
    </td>
   </tr>
   <tr>
-   <td>95972-6**
+   <td>96121-9
    </td>
-   <td>SARS-CoV-2 stimulated gamma interferon release by T-cells [Units/volume]
+   <td>SARS-related coronavirus E gene [Presence] in Lower respiratory specimen by NAA with probe detection
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>95973-4**
-   </td>
-   <td>SARS-CoV-2 stimulated gamma interferon release by T-cells [Units/volume] in Blood
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.69
    </td>
   </tr>
   <tr>
-   <td>96091-4**
+   <td>95823-1
    </td>
-   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Saliva (oral fluid)
+   <td>SARS-related coronavirus E gene [Presence] in Saliva (oral fluid) by NAA with probe detection
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>96119-3**
-   </td>
-   <td>SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.69
    </td>
   </tr>
   <tr>
-   <td>96120-1**
+   <td>96122-7
    </td>
-   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Lower respiratory specimen
+   <td>SARS-related coronavirus E gene [Presence] in Upper respiratory specimen by NAA with probe detection
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>96123-5**
-   </td>
-   <td>SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Upper respiratory specimen
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.69
    </td>
   </tr>
   <tr>
-   <td>96448-6**
+   <td>97097-0
    </td>
-   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Saliva (oral fluid) 
+   <td>SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay
    </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
-   </td>
-  </tr>
-  <tr>
-   <td>96603-6**
-   </td>
-   <td>SARS-CoV-2 (COVID-19) S protein RBD neutralizing antibody [Presence] in Serum or Plasma
-   </td>
-   <td><a href="https://loinc.org/sars-coronavirus-2/">https://loinc.org/sars-coronavirus-2/</a>
+   <td>2.7
    </td>
   </tr>
   <tr>
-   <td>NULL*
+   <td>96763-8
    </td>
-   <td>Upper(Name) LIKE ‘%COVID-19%’
+   <td>SARS-CoV-2 (COVID-19) E gene [Presence] in Respiratory specimen by NAA with probe detection
    </td>
-   <td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>96957-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) M gene [Presence] in Upper respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>96986-5
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Nose by NAA with non-probe detection
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>96958-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N gene [Presence] in Saliva (oral fluid) by Nucleic acid amplification using CDC primer-probe set N2
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>97098-8
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Nsp2 gene [Presence] in Upper respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>96797-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Oropharyngeal wash by NAA with probe detection
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>96829-7
+   </td>
+   <td>SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen from Donor by NAA with probe detection
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>96765-3
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S gene [Presence] in Saliva (oral fluid) by NAA with probe detection
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>96752-1
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S gene mutation [Presence] in Specimen by Molecular genetics method
+   </td>
+   <td>2.7
+   </td>
+  </tr>
+  <tr>
+   <td>98069-8
+   </td>
+   <td>SARS-CoV-2 (COVID-19) Ab [Presence] in Saliva (oral fluid) by Rapid immunoassay
+   </td>
+   <td>2.71
+   </td>
+  </tr>
+  <tr>
+   <td>98132-4
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1a region [Presence] in Respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.71
+   </td>
+  </tr>
+  <tr>
+   <td>98494-8
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1a region [Presence] in Saliva (oral fluid) by NAA with probe detection
+   </td>
+   <td>2.71
+   </td>
+  </tr>
+  <tr>
+   <td>98131-6
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1b region [Presence] in Respiratory specimen by NAA with probe detection
+   </td>
+   <td>2.71
+   </td>
+  </tr>
+  <tr>
+   <td>98493-0
+   </td>
+   <td>SARS-CoV-2 (COVID-19) ORF1b region [Presence] in Saliva (oral fluid) by NAA with probe detection
+   </td>
+   <td>2.71
+   </td>
+  </tr>
+  <tr>
+   <td>99596-9
+   </td>
+   <td>SARS-CoV-2 (COVID-19) N protein IgG Ab [Presence] in Serum or Plasma by Immunoassay
+   </td>
+   <td>2.72
+   </td>
+  </tr>
+  <tr>
+   <td>99597-7
+   </td>
+   <td>SARS-CoV-2 (COVID-19) S protein IgG Ab [Presence] in Serum or Plasma by Immunoassay
+   </td>
+   <td>2.72
+   </td>
+  </tr>
+  <tr>
+   <td>99772-6
+   </td>
+   <td>SARS-CoV-2 stimulated gamma interferon [Interpretation] in Blood Qualitative
+   </td>
+   <td>2.72
    </td>
   </tr>
 </table>
 
-
-*****For non-LOINC-coded covid lab tests at your institution, the string pattern to match in the name may be different then the one shown here. We encourage you to try different combinations per the naming practices at your site (“coronavirus,” “ncov,” “sars-cov,” etc.).
-
-**New LOINCs added in this phenotype version
-
 **Diagnosis Codes**
-
 
 <table>
   <tr>
@@ -843,6 +749,18 @@ Conversion notes:
    <td>Strong positive
    </td>
    <td>Code effective as of 1/1/2021
+   </td>
+  </tr>
+<tr>
+   <td>U09.9
+   </td>
+   <td>Post-COVID-19 condition, unspecified
+   </td>
+   <td>
+   </td>
+   <td>Strong positive
+   </td>
+   <td>Code effective as of 10/1/2021
    </td>
   </tr>
   <tr>
