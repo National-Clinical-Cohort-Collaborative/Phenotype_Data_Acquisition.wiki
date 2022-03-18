@@ -459,6 +459,7 @@ To provide this data element, adjust your ETL to identify all ADT encounters, an
 
 * If the ADT encounters link directly to a visit recorded in your VISIT_DIMENSION use the same ENCOUNTER_NUM  in the OBSERVATION_FACT table. 
 * If the ADT records do not share the encounter_num with the VISIT DIMENSION table generate encounter_num for each unique ADT id. Make sure that it is not possible for the visit ids and ADT ids to overlap unless that is by design within your data warehouse. Optionally, to keep VISIT_DIMENSION and OBSERVATION_FACT in sync, you may create corresponding VISIT_DIMENSION records. Review the size impact this will have on your CDM and make the best decision for your environment. 
+* ADT facts may export the raw source data. The modifier_cd field must be set to the value *RAW* for these data elements.
 
 Please place the source value in the OBSERVATION_BLOB field. This field will be used for validation and harmonization purposes and will not be exposed to end users in the N3C Enclave. 
 
@@ -477,6 +478,8 @@ _OBSERVATION_FACT Template for ADT Transactions_
    </td>
    <td>concept_cd
    </td>
+   <td>modifier_cd
+   </td>
    <td>observation_blob
    </td>
   </tr>
@@ -490,6 +493,8 @@ _OBSERVATION_FACT Template for ADT Transactions_
    <td>{patient attached to the visit}
    </td>
    <td>{N3C custom ADT concept codes - N3C:ADT_ED, N3C:ADT_ICU, N3C:ADT_OTHER}
+   </td>
+   <td>RAW
    </td>
    <td>{raw source value, before mapping to concept codes}
    </td>
@@ -512,6 +517,8 @@ _OBSERVATION_FACT Example for ADT Transactions_
    </td>
    <td>concept_cd
    </td>
+   <td>modifier_cd
+   </td>
    <td>observation_blob
    </td>
   </tr>
@@ -525,6 +532,8 @@ _OBSERVATION_FACT Example for ADT Transactions_
    <td>3456789
    </td>
    <td>N3C:ADT_ED
+   </td>
+   <td>RAW
    </td>
    <td>Emergency
    </td>
@@ -540,6 +549,8 @@ _OBSERVATION_FACT Example for ADT Transactions_
    </td>
    <td>N3C:ADT_ICU
    </td>
+   <td>RAW
+   </td>
    <td>PICU
    </td>
   </tr>
@@ -553,6 +564,8 @@ _OBSERVATION_FACT Example for ADT Transactions_
    <td>3456789
    </td>
    <td>N3C:ADT_OTHER
+   </td>
+   <td>RAW
    </td>
    <td>Pulm Unit
    </td>
