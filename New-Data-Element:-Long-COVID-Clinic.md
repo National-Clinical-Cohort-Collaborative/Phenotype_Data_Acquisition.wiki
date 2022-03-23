@@ -251,4 +251,6 @@ _Example_
 
 ## TriNetX <a name="tri"></a>
 
-If you are populating your TriNetX data from one of the data models above, the best approach would be to use one of the above approaches in your upstream data, and then allow those data to flow through to TriNetX. If you are populating TriNetX directly from your EHR or a custom data warehouse, please reach out to {n3c at trinetx dot com}. It is also helpful if you let the N3C team know (via Slack, email, or GitHub issue) if and when you plan to add this enriched data, so that we know to look out for it.
+Data will be flagged as long COVID in the encounter extract. This will most likely be based off specific locations or the encounter type. If you are populating your TriNetX data from one of the data models above, the best approach would be to use one of the above approaches in your upstream data, and then allow those data to flow through to TriNetX. If you are populating TriNetX directly from your EHR or a custom data warehouse, please reach out to <n3c@trinetx.com>. 
+
+It is also helpful if you let the N3C team know (via Slack, email, or GitHub issue) if and when you plan to add this enriched data, so that we know to look out for it.
