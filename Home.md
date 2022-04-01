@@ -23,4 +23,4 @@ If you have comments on the phenotype, the phenotype code, the extraction code, 
 
 [Social Determinants of Health](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/New-Data-Element:-Social-Determinants-of-Health)
 
-Ventilator/Oxygen Data - Coming soon
+[O2 Device (Tier 1)](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/New-Data-Element:-O2-Device-(Tier-1))
