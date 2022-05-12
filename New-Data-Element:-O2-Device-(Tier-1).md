@@ -567,7 +567,7 @@ A DEVICE_EXPOSURE record with a custom ROOM_AIR record would look like this:
    </td>
    <td>NULL
    </td>
-   <td>01-03-2022
+   <td>NULL
    </td>
    <td>NULL
    </td>
@@ -647,9 +647,9 @@ _OBS_GEN Template for Tier 1: O<sub>2</sub> Devices_
    </td>
    <td>{start time}
    </td>
-   <td>{stop date}
+   <td>{stop date, if available}
    </td>
-   <td>{stop time}
+   <td>{stop time, if available}
    </td>
    <td>UD_N3C_O2_DEVICE {custom type}
    </td>
@@ -675,9 +675,9 @@ _OBS_GEN Template for Tier 1: O<sub>2</sub> Devices_
    </td>
    <td>{start time}
    </td>
-   <td>{stop date}
+   <td>{stop date, if available}
    </td>
-   <td>{stop time}
+   <td>{stop time, if available}
    </td>
    <td>{vocabulary used, most often will be SNOMED}
    </td>
@@ -738,9 +738,9 @@ _OBS_GEN Example for Tier 1: O<sub>2</sub> Devices_
    </td>
    <td>00:00
    </td>
-   <td> 5/12/2021
+   <td> NULL
    </td>
-   <td> 00:00
+   <td> NULL
    </td>
    <td>UD_N3C_O2_DEVICE
    </td>
@@ -766,9 +766,9 @@ _OBS_GEN Example for Tier 1: O<sub>2</sub> Devices_
    </td>
    <td>00:00
    </td>
-   <td> 5/13/2021
+   <td> NULL
    </td>
-   <td> 00:00
+   <td> NULL
    </td>
    <td>UD_N3C_O2_DEVICE
    </td>
@@ -794,9 +794,9 @@ _OBS_GEN Example for Tier 1: O<sub>2</sub> Devices_
    </td>
    <td>06:05
    </td>
-   <td> 5/11/2021
+   <td> NULL
    </td>
-   <td> 11:59
+   <td> NULL
    </td>
    <td>SM
    </td>
