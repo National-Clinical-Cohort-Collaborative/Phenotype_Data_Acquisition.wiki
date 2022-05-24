@@ -578,12 +578,12 @@ _OBSERVATION_FACT Example for ADT Transactions_
 
 ADT data being fed into N3C is supported through a supplemental file provided to TriNetX. As this is a supplemental file, the formatting of the file is flexible. The following data elements are supported, but we will require patient ID, encounter ID, start datetime, end datetime, and at least one of the supporting ADT fields.
 <table>
- <th>
-  <td>Column</td>
-  <td>Data Type</td>
-  <td>Format</td>
-  <td>Note</td>
- </th>
+ <tr>
+  <th>Column</th>
+  <th>Data Type</th>
+  <th>Format</th>
+  <th>Note</th>
+ </tr>
  <tr>
   <td>Patient ID</td>
   <td>varchar</td>
