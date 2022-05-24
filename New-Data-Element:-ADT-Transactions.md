@@ -576,6 +576,66 @@ _OBSERVATION_FACT Example for ADT Transactions_
 
 ## TriNetX <a name="tri"></a>
 
-If you are populating your TriNetX data from one of the data models above, the best approach would be to use one of the above approaches in your upstream data, and then allow those data to flow through to TriNetX. If you are populating TriNetX directly from your EHR or a custom data warehouse, please reach out to {n3c at trinetx dot com}. It is also helpful if you let the N3C team know (via Slack) if and when you plan to add this enriched data, so that we know to look out for it.
+ADT data being fed into N3C is supported through a supplemental file provided to TriNetX. As this is a supplemental file, the formatting of the file is flexible. The following data elements are supported, but we will require patient ID, encounter ID, start datetime, end datetime, and at least one of the supporting ADT fields.
+<table>
+ <th>
+  <td>Column</td>
+  <td>Data Type</td>
+  <td>Format</td>
+  <td>Note</td>
+ </th>
+ <tr>
+  <td>Patient ID</td>
+  <td>varchar</td>
+  <td></td>
+  <td>Patient ID should match the patient ID provided to TriNetX through your standard data submission.</td>
+ </tr>
+ <tr>
+  <td>Encounter ID</td>
+  <td>varchar</td>
+  <td></td>
+  <td>Encounter ID should match to an encounter provided to TriNetX through your standard data submission.</td>
+ </tr>
+ <tr>
+  <td>Start Date Time</td>
+  <td>datetime</td>
+  <td>YYYYmmdd HH:mm:ss</td>
+  <td>Starting date and time of ADT information</td>
+ </tr>
+ <tr>
+  <td>End Date Time</td>
+  <td>datetime</td>
+  <td>YYYYmmdd HH:mm:ss</td>
+  <td>Ending date and time of ADT information</td>
+ </tr>
+ <tr>
+  <td>Location</td>
+  <td>varchar</td>
+  <td></td>
+  <td>An ID or description of where the patient was. This can be more detailed than the typical location shared to TriNetX (e.g. - department, department specialty, room, bed, etc.).</td>
+ </tr>
+ <tr>
+  <td>Service</td>
+  <td>varchar</td>
+  <td></td>
+  <td>A description of the patient or medical service.</td>
+ </tr>
+ <tr>
+  <td>Accommodation Code</td>
+  <td>varchar</td>
+  <td></td>
+  <td>This typically flags something to do with the bed or room (e.g. - semi-private, ICU, etc.).</td>
+ </tr>
+ <tr>
+  <td>Level of Care</td>
+  <td>varchar</td>
+  <td></td>
+  <td>An indication of the level of care provided to the patient.</td>
+ </tr>
+</table>
+
+Based on the information provided, inform TriNetX what flags an encounter as either ICU or ED.
+
+For additional questions, please reach out to {n3c@trinetx.com}. It is also helpful if you let the N3C team know (via Slack) if and when you plan to add this enriched data, so that we know to look out for it.
 
 
