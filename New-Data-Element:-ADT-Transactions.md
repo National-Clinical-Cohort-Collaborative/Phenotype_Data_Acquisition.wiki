@@ -190,7 +190,8 @@ _VISIT_DETAIL Example for ADT Transactions_
   </tr>
 </table>
 
-
+When exporting the OMOP VISIT_DETAIL table for your N3C payload, you will need to use the [ADT Extract Scripts](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/tree/master/ADTExtracts).
+Instructions for using multiple extract scripts can be found in the [Python Exporter](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/tree/master/Exporters/PythonExporter) and [R Exporter](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/tree/master/Exporters/RExporter) documentation.
 
 ## PCORnet <a name="pcornet"></a>
 
