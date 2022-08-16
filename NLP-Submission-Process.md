@@ -42,7 +42,7 @@ The process will work as shown in this flow chart; detailed descriptions of each
 
 
 
-1. You could start pulling notes into your CDM during your regular CDM ETL process for use in N3C and other projects. Note that ACT, PCORnet, and TriNetX do not have tables intended to store notes, so if you use one of those models you’ll need to define your own structure or use the [OMOP NOTE table](https://ohdsi.github.io/CommonDataModel/cdm531.html#NOTE). (The latter is a good idea for N3C, as that’s the structure we will ask you to use.)
+1. You could start pulling notes into your CDM during your regular CDM ETL process for use in N3C and other projects. Note that ACT, PCORnet, and TriNetX do not have tables intended to store notes, so if you use one of those models you’ll need to define your own structure or use the [OMOP NOTE table] v5.3.1 (https://ohdsi.github.io/CommonDataModel/cdm531.html#NOTE). (The latter is a good idea for N3C, as that’s the structure we will ask you to use.)
 2. If you have write access to your note database (e.g., Epic Clarity), you can create an ID crosswalk table in that database that you populate each time you re-run the N3C phenotype. This will enable you to pull notes for that cohort, with the correct IDs.
 3. If you can use the same database client to cross-query your CDM and your note database, you can do suggestion #2 even without write access to your note database.
 
