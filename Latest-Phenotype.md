@@ -30,10 +30,10 @@ Conversion notes:
 
 
 
-Phenotype Inclusion Criteria:
+Phenotype Inclusion Criteria
 ==========================================
 
-## Cases:
+## Cases
 
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
@@ -48,7 +48,7 @@ Phenotype Inclusion Criteria:
 
     *   **TWO** or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_, on or prior to 5/1/2020
 
-## Controls:
+## Controls
 
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
@@ -58,7 +58,7 @@ Phenotype Inclusion Criteria:
 
 **#########################################**
 
-Labs:
+Labs
 ==========================================
 
 This list has changed significantly from prior versions of the phenotype. As of Phenotype 4.0, we are no longer including labs with a quantitative result, as those labs would never match our “Positive” result criteria and just add to processing time unnecessarily. We also exclude panels, variants, lineage, SARS-related coronavirus tests not specific to SARS-CoV-2. Note that these excluded labs _will still flow into N3C_–they will just not be used as selection criteria.
