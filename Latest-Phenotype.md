@@ -29,13 +29,11 @@ Conversion notes:
 **Note**: The phenotype is specifically designed to include criteria that would be queryable in most clinical common data models (CDMs), including OMOP, PCORnet, ACT, and TriNetX. _This may not enable inclusion of certain criteria that would otherwise be available_ (e.g., in a local data warehouse), such as temperature, O2 sat measurements, isolation flags, and information gleaned from clinical notes.
 
 
-**#########################################**
 
-**Phenotype Inclusion Criteria:**
+Phenotype Inclusion Criteria:
+==========================================
 
-**Cases:**
-
-
+## Cases:
 
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
@@ -50,9 +48,7 @@ Conversion notes:
 
     *   **TWO** or more of the “Weak Positive” diagnosis codes from the ICD-10 or SNOMED tables (below) _during the same encounter or on the same date_, on or prior to 5/1/2020
 
-**Controls:**
-
-
+## Controls:
 
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
@@ -62,7 +58,9 @@ Conversion notes:
 
 **#########################################**
 
-**Labs:**
+Labs:
+==========================================
+
 This list has changed significantly from prior versions of the phenotype. As of Phenotype 4.0, we are no longer including labs with a quantitative result, as those labs would never match our “Positive” result criteria and just add to processing time unnecessarily. We also exclude panels, variants, lineage, SARS-related coronavirus tests not specific to SARS-CoV-2. Note that these excluded labs _will still flow into N3C_–they will just not be used as selection criteria.
 
 <table>
@@ -676,7 +674,10 @@ This list has changed significantly from prior versions of the phenotype. As of 
   </tr>
 </table>
 
-**Diagnosis Codes**
+Diagnosis Codes
+==========================================
+
+## ICD-10CM
 
 <table>
   <tr>
@@ -981,9 +982,7 @@ This list has changed significantly from prior versions of the phenotype. As of 
   </tr>
 </table>
 
-
-**SNOMED codes**
-
+## SNOMED codes
 
 <table>
   <tr>
@@ -1280,7 +1279,9 @@ This list has changed significantly from prior versions of the phenotype. As of 
 
 **New ICD-10s added in this phenotype version
 
-**OMOP-only codes (“emergency codes” used as placeholders; only applies to OMOP)**
+## OMOP-only codes 
+
+(“emergency codes” used as placeholders; only applies to OMOP)
 
 
 <table>
