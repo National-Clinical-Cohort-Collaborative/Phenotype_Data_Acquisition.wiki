@@ -56,7 +56,7 @@ Conversion notes:
 
 *   No age or demographic restrictions.
 *   Use 1/1/2020 as the start date.
-*   Patient must have **ONE** or more of the lab tests in the Labs table (below), with a _non-positive _result. 
+*   Patient must have **ONE** or more of the lab tests in the Labs table (below), with a _non-positive_ result. 
 *   Patient must **NOT** have qualified as a case.
 *   There must be at least 10 days between patient's minimum and maximum encounter date in the EHR. (Eliminates patients who have _only_ been seen for a COVID test.)
 
