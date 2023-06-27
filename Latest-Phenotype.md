@@ -56,8 +56,6 @@ Phenotype Inclusion Criteria
 *   Patient must **NOT** have qualified as a case.
 *   There must be at least 10 days between patient's minimum and maximum encounter date in the EHR. (Eliminates patients who have _only_ been seen for a COVID test.)
 
-**#########################################**
-
 Labs
 ==========================================
 
